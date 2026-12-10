@@ -2,7 +2,7 @@
 
 Liga privada de EA FC entre seis amigos: Jorge, Galera, Pablo, Mario, Nico y Jaime.
 
-**Web y app:** https://freeprior777.github.io/fifa-league/
+**Web y app:** https://freeprior777.github.io/fifa-league/ (también en Render: https://apudes-league.onrender.com/). Las dos direcciones comparten la misma liga.
 
 - Fase regular de 10 jornadas a doble vuelta (3 partidos por jornada, todos contra todos en casa y fuera).
 - Clasificación automática: victoria 3, empate 1, derrota 0. Desempates: diferencia de goles, goles a favor y enfrentamiento directo.
@@ -25,7 +25,7 @@ Sin configurar nada, cada dispositivo guarda sus propios resultados (con copia d
 2. **Firestore Database** › Crear base de datos › modo producción › ubicación en Europa.
 3. **Firestore Database › Reglas:** pega el contenido de [`firestore.rules`](firestore.rules), pon los correos de Google que pueden apuntar resultados y pulsa **Publicar**.
 4. **Authentication** › Comenzar › proveedor **Google** › Habilitar.
-5. **Authentication › Configuración › Dominios autorizados** › añade `freeprior777.github.io`.
+5. **Authentication › Configuración › Dominios autorizados** › añade `freeprior777.github.io` y `apudes-league.onrender.com`.
 6. **Configuración del proyecto** › Tus apps › icono web `</>` › registra la app y copia el objeto `firebaseConfig` en [`firebase-config.js`](firebase-config.js).
 
 Todo el mundo puede ver la liga; para apuntar resultados hay que pulsar **Entrar para editar** con una cuenta de la lista.
@@ -37,4 +37,4 @@ Todo el mundo puede ver la liga; para apuntar resultados hay que pulsar **Entrar
 | `index.html` | La web completa (diseño, lógica y datos) |
 | `firebase-config.js` | Conexión con Firebase (vacía = guardado en cada dispositivo) |
 | `firestore.rules` | Plantilla de reglas de seguridad de Firestore |
-| `manifest.webmanifest`, `sw.js`, `icons/` | Lo que la convierte en app instalable y offline |
+| `manifest.json`, `sw.js`, `icons/` | Lo que la convierte en app instalable y offline |

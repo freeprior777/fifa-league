@@ -1,7 +1,7 @@
 // Service worker de FIFA LEAGUE: permite instalar la app y abrirla sin conexión.
 // Los archivos propios van primero a la red (para recibir las actualizaciones) y, sin conexión, salen de la caché.
-const CACHE = 'fifa-league-v1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './firebase-config.js', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon.svg'];
+const CACHE = 'fifa-league-v2';
+const SHELL = ['./', './index.html', './manifest.json', './firebase-config.js', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon.svg'];
 const CDN = ['fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com'];
 
 self.addEventListener('install', e => {
