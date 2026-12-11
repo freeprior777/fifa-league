@@ -5,7 +5,8 @@ rules_version = '2';
 //  - Todo el mundo puede ver la liga: resultados y recompensas.
 //  - Cada amigo entra con Google y elige su jugador; el organizador lo confirma desde Mi perfil.
 //  - Los jugadores confirmados y el organizador pueden apuntar resultados.
-//  - Lo privado de cada jugador (su plantilla y sus ajustes de monedas) solo lo ve él.
+//  - Lo privado de cada jugador (su plantilla, sus apuestas y sus ajustes de monedas) solo lo ve él.
+//  - Solo se puede apostar a partidos sin resultado y con las apuestas abiertas.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -44,19 +45,38 @@ service cloud.firestore {
     }
     function recompensasValidas() {
       let d = request.resource.data;
-      return d.keys().hasOnly(['start', 'win', 'draw', 'loss', 'sf', 'champ', 'cap', 'size', 'gold', 'goldMax', 'goldWins', 't'])
+      return d.keys().hasOnly(['start', 'win', 'draw', 'loss', 'sf', 'champ', 'cap', 'size', 'gold', 'goldMax', 'goldWins', 'betMax', 'betOwn', 't'])
+        && monedas(d.betMax) && entre(d.betOwn, 0, 1)
         && monedas(d.start) && monedas(d.win) && monedas(d.draw)
         && monedas(d.loss) && monedas(d.sf) && monedas(d.champ) && monedas(d.cap)
         && entre(d.size, 1, 60) && entre(d.gold, 0, 60) && entre(d.goldMax, 75, 99) && entre(d.goldWins, 0, 50);
+    }
+
+    function partidoId(m) {
+      return m is string && m.matches('^(j(0[1-9]|10)-[1-3]|sf1|sf2|final)$');
+    }
+    // Un partido admite apuestas si todavía no tiene resultado y nadie ha cerrado sus apuestas.
+    function apuestasAbiertas(m) {
+      return !exists(/databases/$(database)/documents/matches/$(m))
+        && !exists(/databases/$(database)/documents/locks/$(m));
     }
 
     // Resultados de la liga y del playoff.
     match /matches/{id} {
       allow read: if true;
       allow create, update: if (organizador() || vinculado())
-        && id.matches('^(j(0[1-9]|10)-[1-3]|sf1|sf2|final)$')
+        && partidoId(id)
         && partidoValido();
       allow delete: if organizador() || vinculado();
+    }
+
+    // Apuestas cerradas de un partido ("vamos a jugar"). Las cierra cualquier jugador; solo el organizador las reabre.
+    match /locks/{id} {
+      allow read: if true;
+      allow create: if (organizador() || vinculado()) && partidoId(id)
+        && request.resource.data.keys().hasOnly(['t'])
+        && request.resource.data.t is int;
+      allow delete: if organizador();
     }
 
     // Monedas que da cada resultado y reglas de la plantilla. Las ve todo el mundo; solo las cambia el organizador.
@@ -114,6 +134,25 @@ service cloud.firestore {
         && request.resource.data.cards is list
         && request.resource.data.cards.size() <= 60
         && request.resource.data.t is int;
+    }
+
+    // Apuestas de cada jugador: solo las ve él. Se hacen antes del partido y se pueden cancelar mientras sigan abiertas.
+    match /private/{p}/bets/{id} {
+      allow read: if esJugador(p);
+      allow create: if esJugador(p)
+        && request.resource.data.keys().hasOnly(['m', 'k', 's', 'o', 'st', 'h', 'a', 't'])
+        && partidoId(request.resource.data.m)
+        && apuestasAbiertas(request.resource.data.m)
+        && request.resource.data.k in ['w', 'ou', 'btts', 'cs', 'adv']
+        && request.resource.data.s is string
+        && request.resource.data.s.size() >= 1
+        && request.resource.data.s.size() <= 8
+        && entre(request.resource.data.o, 101, 5000)
+        && entre(request.resource.data.st, 1, 10000000)
+        && jugador(request.resource.data.h)
+        && jugador(request.resource.data.a)
+        && request.resource.data.t == request.time;
+      allow delete: if esJugador(p) && apuestasAbiertas(resource.data.m);
     }
   }
 }

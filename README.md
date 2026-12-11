@@ -11,6 +11,7 @@ Liga privada de EA FC entre seis amigos: Jorge, Galera, Pablo, Mario, Nico y Jai
 - **Mi perfil** (privado): cada uno entra con Google, ve sus monedas, sus movimientos y su ficha personal. Los demás no pueden verlos.
 - **Monedas de la liga** (sin dinero real): 20.000 al empezar, +5.000 por victoria, +3.000 por empate, +1.000 por derrota, +7.500 por ganar una semifinal y +15.000 por ganar la final. El organizador puede cambiar las cantidades y dar o quitar monedas.
 - **Fichajes:** las 19.789 cartas de EA SPORTS FC 27 (valoraciones oficiales de EA, solo cartas base) con buscador por nombre, posición, país, liga, club, tipo y media. Cada uno ficha con sus monedas para su plantilla privada. Precio según la media (de 300 a 20.000) y reglas configurables: hasta 23 jugadores, 2 oros de media 81 como máximo al empezar, un oro más cada 3 victorias y límite salarial de 40.000.
+- **Apuestas:** cada uno apuesta sus monedas a los partidos (quién gana, goles, si marcan los dos, resultado exacto y, en el playoff, quién pasa). Las cuotas se calculan solas con un modelo estadístico: goles que marca y encaja cada jugador, su forma reciente y los cara a cara. Se cobran al apuntar el resultado. Las apuestas son privadas; se cierran al apuntar el resultado o cuando alguien pulsa «Cerrar apuestas» antes de jugar. Por defecto, hasta 5.000 monedas por partido y, en tu propio partido, solo a que ganas tú.
 
 ## Cartas de EA FC
 
