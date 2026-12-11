@@ -2,9 +2,10 @@ rules_version = '2';
 // Reglas de Firestore para FIFA LEAGUE.
 // Cópialas en Consola de Firebase › Firestore Database › Reglas, pon tu correo en organizador() y pulsa Publicar.
 //
-//  - Todo el mundo puede ver la liga: resultados y recompensas.
-//  - Cada amigo entra con Google y elige su jugador; el organizador lo confirma desde Mi perfil.
-//  - Los jugadores confirmados y el organizador pueden apuntar resultados.
+//  - Todo el mundo puede ver la liga: resultados, estadísticas, recompensas y quién es cada jugador.
+//  - Cada amigo crea su propia cuenta (correo y contraseña, o Google) con el código de la liga y elige su jugador.
+//    No hace falta que el organizador confirme nada. Cada jugador solo puede tener una cuenta.
+//  - Los jugadores con cuenta y el organizador pueden apuntar resultados.
 //  - Lo privado de cada jugador (su plantilla, sus apuestas y sus ajustes de monedas) solo lo ve él.
 //  - Solo se puede apostar a partidos sin resultado y con las apuestas abiertas.
 //  - Las estadísticas de cada partido (tiros, posesión, xG…) son públicas, como los resultados.
@@ -21,11 +22,19 @@ service cloud.firestore {
     function cuenta() {
       return request.auth != null;
     }
-    function vinculado() {
-      return cuenta() && exists(/databases/$(database)/documents/members/$(request.auth.uid));
-    }
+    // La cuenta dueña de cada jugador está en claims/{jugador}. Es la única que lo representa.
     function esJugador(p) {
-      return vinculado() && get(/databases/$(database)/documents/members/$(request.auth.uid)).data.p == p;
+      return cuenta() && get(/databases/$(database)/documents/claims/$(p)).data.u == request.auth.uid;
+    }
+    // La cuenta tiene jugador (members/{uid}) y sigue siendo su dueña.
+    function vinculado() {
+      return cuenta()
+        && exists(/databases/$(database)/documents/members/$(request.auth.uid))
+        && esJugador(get(/databases/$(database)/documents/members/$(request.auth.uid)).data.p);
+    }
+    // Nombre de usuario: de 3 a 20 letras, números, punto, guion o guion bajo.
+    function nombre(n) {
+      return n is string && n.matches('^[A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ._-]{3,20}$');
     }
     function jugador(p) {
       return p in ['Jorge', 'Galera', 'Pablo', 'Mario', 'Nico', 'Jaime'];
@@ -115,26 +124,64 @@ service cloud.firestore {
       allow read: if organizador();
     }
 
-    // "Soy este jugador": la crea cada uno para su propia cuenta y la confirma el organizador.
-    match /requests/{uid} {
-      allow read: if organizador() || (cuenta() && request.auth.uid == uid);
-      allow create, update: if cuenta() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['p', 'email', 'name', 't'])
-        && jugador(request.resource.data.p)
-        && request.resource.data.email == request.auth.token.email
-        && request.resource.data.name is string
-        && request.resource.data.name.size() <= 80
+    // Código de la liga: lo pone el organizador y solo lo lee él. Hace falta para crear una cuenta.
+    match /secret/{doc} {
+      allow read: if organizador();
+      allow write: if organizador() && doc == 'code'
+        && request.resource.data.keys().hasOnly(['c', 't'])
+        && request.resource.data.c is string
+        && request.resource.data.c.size() >= 4
+        && request.resource.data.c.size() <= 40
         && request.resource.data.t is int;
-      allow delete: if organizador() || (cuenta() && request.auth.uid == uid);
     }
 
-    // Cuenta de Google confirmada para cada jugador. Cada uno solo ve la suya.
+    // Jugador de cada cuenta. Cada uno la crea para sí mismo, con el código de la liga, a la vez que se queda
+    // con su jugador en claims. Solo la ven esa cuenta y el organizador. Solo el organizador la borra.
     match /members/{uid} {
       allow read: if organizador() || (cuenta() && request.auth.uid == uid);
-      allow create, update: if organizador()
-        && request.resource.data.keys().hasOnly(['p', 'email', 't'])
-        && jugador(request.resource.data.p);
+      allow create: if cuenta() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['p', 'email', 'c', 't'])
+        && jugador(request.resource.data.p)
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.t is int
+        && (organizador() || request.resource.data.c == get(/databases/$(database)/documents/secret/code).data.c)
+        && getAfter(/databases/$(database)/documents/claims/$(request.resource.data.p)).data.u == uid;
       allow delete: if organizador();
+    }
+
+    // Dueño de cada jugador y su nombre de usuario. Es público. Solo se crea si el jugador está libre,
+    // solo lo cambia su dueño (para cambiar de nombre) y solo el organizador lo libera.
+    match /claims/{p} {
+      allow read: if true;
+      allow create: if jugador(p) && cuenta()
+        && request.resource.data.keys().hasOnly(['u', 'n', 't'])
+        && request.resource.data.u == request.auth.uid
+        && nombre(request.resource.data.n)
+        && request.resource.data.t is int
+        && getAfter(/databases/$(database)/documents/members/$(request.auth.uid)).data.p == p
+        && getAfter(/databases/$(database)/documents/names/$(request.resource.data.n.lower())).data.u == request.auth.uid;
+      allow update: if cuenta() && resource.data.u == request.auth.uid
+        && request.resource.data.keys().hasOnly(['u', 'n', 't'])
+        && request.resource.data.u == request.auth.uid
+        && nombre(request.resource.data.n)
+        && request.resource.data.t is int
+        && getAfter(/databases/$(database)/documents/names/$(request.resource.data.n.lower())).data.u == request.auth.uid;
+      allow delete: if organizador();
+    }
+
+    // Nombres de usuario ocupados (en minúsculas), para que no haya dos iguales.
+    match /names/{n} {
+      allow read: if true;
+      allow create: if cuenta()
+        && request.resource.data.keys().hasOnly(['u', 'p', 't'])
+        && request.resource.data.u == request.auth.uid
+        && request.resource.data.t is int
+        && jugador(request.resource.data.p)
+        && getAfter(/databases/$(database)/documents/claims/$(request.resource.data.p)).data.u == request.auth.uid
+        && getAfter(/databases/$(database)/documents/claims/$(request.resource.data.p)).data.n.lower() == n;
+      allow delete: if organizador()
+        || (cuenta() && resource.data.u == request.auth.uid
+          && getAfter(/databases/$(database)/documents/claims/$(resource.data.p)).data.n.lower() != n);
     }
 
     // Monedas que el organizador da o quita a un jugador. Solo las lee ese jugador.
@@ -151,14 +198,17 @@ service cloud.firestore {
         && request.resource.data.t is int;
     }
 
-    // Plantilla de cada jugador: solo la ve y la cambia él.
+    // Plantilla de cada jugador: solo la ve y la cambia él. f es la formación, xi los 11 titulares y bn el banquillo.
     match /private/{p}/squad/{doc} {
       allow read: if esJugador(p);
       allow write: if esJugador(p) && doc == 'main'
-        && request.resource.data.keys().hasOnly(['cards', 't'])
+        && request.resource.data.keys().hasOnly(['cards', 't', 'f', 'xi', 'bn'])
         && request.resource.data.cards is list
         && request.resource.data.cards.size() <= 60
-        && request.resource.data.t is int;
+        && request.resource.data.t is int
+        && (!('f' in request.resource.data) || (request.resource.data.f is string && request.resource.data.f.size() <= 24))
+        && (!('xi' in request.resource.data) || (request.resource.data.xi is list && request.resource.data.xi.size() <= 11))
+        && (!('bn' in request.resource.data) || (request.resource.data.bn is list && request.resource.data.bn.size() <= 7));
     }
 
     // Apuestas de cada jugador: solo las ve él. Se hacen antes del partido y se pueden cancelar mientras sigan abiertas.

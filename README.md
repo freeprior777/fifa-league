@@ -8,16 +8,19 @@ Liga privada de EA FC entre seis amigos: Jorge, Galera, Pablo, Mario, Nico y Jai
 - Clasificación automática: victoria 3, empate 1, derrota 0. Desempates: diferencia de goles, goles a favor y enfrentamiento directo.
 - Resultados, cruce de ida y vuelta, estadísticas individuales y evolución de puntos.
 - Playoff con los 4 primeros (1º-4º y 2º-3º), final a partido único con prórroga y penaltis, y sección del campeón.
-- **Mi perfil** (privado): cada uno entra con Google, ve sus monedas, sus movimientos y su ficha personal. Los demás no pueden verlos.
+- **Cuentas propias:** cada jugador crea su cuenta en **Entrar › Crear cuenta** con nombre de usuario, correo, contraseña, el código de la liga y su jugador. Queda lista al momento, sin que nadie la confirme, y cada jugador solo puede tener una cuenta. También: recordar la sesión, recuperar la contraseña por correo, cambiar la contraseña y el nombre de usuario, y entrar con Google.
+- **Mi perfil** (privado): sus monedas, sus movimientos, su ficha y los datos de su cuenta. Los demás no pueden verlos.
+- **Panel del organizador** (página aparte, desde Mi perfil): el código de la liga, qué cuenta tiene cada jugador (y liberarlo si hace falta), las recompensas y las reglas de la plantilla, y dar o quitar monedas.
 - **Monedas de la liga** (sin dinero real): 20.000 al empezar, +5.000 por victoria, +3.000 por empate, +1.000 por derrota, +7.500 por ganar una semifinal y +15.000 por ganar la final. El organizador puede cambiar las cantidades y dar o quitar monedas.
 - **Fichajes:** las 19.789 cartas de EA SPORTS FC 27 (valoraciones oficiales de EA, solo cartas base) con buscador por nombre, posición, país, liga, club, tipo y media. Cada uno ficha con sus monedas para su plantilla privada. Precio según la media (de 300 a 20.000) y reglas configurables: hasta 23 jugadores, 2 oros de media 81 como máximo al empezar, un oro más cada 3 victorias y límite salarial de 40.000.
+- **Alineación:** las 29 formaciones de EA SPORTS FC 27, un campo con los 11 titulares y un banquillo de 7. Se alinea a mano (tocando cada hueco) o con **Alinear automáticamente**, que pone a los mejores en su posición. Marca a quien juega fuera de su posición y enseña la media y el valor del once.
 - **Apuestas:** cada uno apuesta sus monedas a los partidos (quién gana, goles, si marcan los dos, resultado exacto y, en el playoff, quién pasa). Las cuotas se calculan solas con un modelo estadístico: goles que marca y encaja cada jugador, su forma reciente y los cara a cara. Se cobran al apuntar el resultado. Las apuestas son privadas; se cierran al apuntar el resultado o cuando alguien pulsa «Cerrar apuestas» antes de jugar. Por defecto, hasta 5.000 monedas por partido y, en tu propio partido, solo a que ganas tú.
 - **Estadísticas de cada partido:** al apuntar un resultado se pueden añadir 14 datos del partido (posesión, tiros, tiros a puerta, goles esperados (xG), pases, precisión de pases, entradas, intercepciones, paradas, faltas, fueras de juego, córners y tarjetas). Se apuntan a mano o, con **Leer foto de las estadísticas**, la IA los lee de una captura o foto de la pantalla de estadísticas del final del partido; siempre se revisan antes de guardar. Solo los dos jugadores del partido y el organizador pueden leer fotos. La pestaña **Estadísticas** enseña quién es el más peligroso, quién define mejor, quién tiene más el balón… y la comparación partido a partido; cada uno ve sus medias en **Mi perfil**.
 - **Apuestas de estadísticas:** en la liga también se apuesta a los tiros a puerta, córners y tarjetas entre los dos (más o menos de una línea) y a quién tendrá más posesión. Si un partido se juega sin estadísticas, el organizador lo marca y esas apuestas se devuelven. Con estadísticas, las cuotas de goles tienen en cuenta también los goles esperados (xG).
 
 ## Lector de fotos con IA (Render)
 
-La carpeta [`server/`](server) es un pequeño servidor que recibe la foto, se la pasa a Claude (de Anthropic) y devuelve los números. Solo atiende a cuentas confirmadas de la liga y tiene un límite diario (20 fotos por cuenta y 120 en total). Cuesta unos 3 céntimos por foto.
+La carpeta [`server/`](server) es un pequeño servidor que recibe la foto, se la pasa a Claude (de Anthropic) y devuelve los números. Solo atiende a los jugadores con cuenta y al organizador, y tiene un límite diario (20 fotos por cuenta y 120 en total). Cuesta unos 3 céntimos por foto.
 
 1. Crea una cuenta en <https://console.anthropic.com>, añade crédito y crea una clave de API.
 2. En Render: **New › Web Service** › repositorio `freeprior777/fifa-league` › nombre `apudes-league-ia` › **Root Directory** `server` › **Build Command** `npm install` › **Start Command** `npm start` › plan **Free**.
@@ -45,13 +48,19 @@ Sin configurar nada, cada dispositivo guarda sus propios resultados (con copia d
 1. Entra en <https://console.firebase.google.com> y crea un proyecto (Google Analytics no hace falta).
 2. **Firestore Database** › Crear base de datos › modo producción › ubicación en Europa.
 3. **Firestore Database › Reglas:** pega el contenido de [`firestore.rules`](firestore.rules), cambia `TU_CORREO@gmail.com` por el correo de Google del organizador y pulsa **Publicar**.
-4. **Authentication** › Comenzar › proveedor **Google** › Habilitar.
+4. **Authentication › Método de inicio de sesión:** habilita **Correo electrónico/contraseña** y **Google**.
 5. **Authentication › Configuración › Dominios autorizados** › añade `freeprior777.github.io` y `apudes-league.onrender.com`.
 6. **Configuración del proyecto** › Tus apps › icono web `</>` › registra la app y copia el objeto `firebaseConfig` en [`firebase-config.js`](firebase-config.js).
 
-Todo el mundo puede ver la liga. Para apuntar resultados y ver su perfil, cada amigo pulsa **Entrar**, va a **Mi perfil** y elige qué jugador es; el organizador lo confirma en el **Panel del organizador** (en su propio Mi perfil). Desde entonces solo esa cuenta ve el perfil de ese jugador.
+Todo el mundo puede ver la liga. Para apuntar resultados y ver su perfil, cada jugador necesita su cuenta:
 
-Cada vez que cambie [`firestore.rules`](firestore.rules) (por ejemplo, al añadir las estadísticas de los partidos), hay que volver a pegarla en **Firestore Database › Reglas** con el correo del organizador y pulsar **Publicar**.
+1. El organizador entra con su Google, va a **Mi perfil › Panel del organizador**, escribe un **código de la liga** y pulsa **Guardar código**. Se lo pasa solo a los jugadores.
+2. Cada jugador pulsa **Entrar › Crear cuenta** y pone su nombre de usuario, su correo (solo para recuperar la contraseña; nadie más lo ve), una contraseña, el código y qué jugador es. La cuenta queda lista al momento y entra en su perfil.
+3. Quien ya entraba con Google sigue entrando igual; la primera vez le pedirá elegir un nombre de usuario.
+
+Cada jugador solo puede tener una cuenta. Si alguien eligió mal su jugador o perdió el acceso, el organizador lo **libera** en su panel y esa persona vuelve a crearla; las monedas, los fichajes y las apuestas se quedan con el jugador.
+
+Cada vez que cambie [`firestore.rules`](firestore.rules) (por ejemplo, al añadir las estadísticas de los partidos o las cuentas propias), hay que volver a pegarla en **Firestore Database › Reglas** con el correo del organizador y pulsar **Publicar**.
 
 ## Archivos
 

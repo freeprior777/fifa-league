@@ -481,6 +481,78 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 @media(max-width:420px){.tabs a{font-size:12px;letter-spacing:-.01em}}
 @media(max-width:360px){.tabs a{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Cuentas: entrar, crear cuenta, recuperar la contraseña y panel del organizador */
+a.btn{display:inline-grid;place-items:center;text-decoration:none;color:var(--ink)}
+a.btn.pri{color:#fff}
+.acf{max-width:640px}
+.acf h2{margin:0 0 6px}
+.acf>p{color:var(--mut);margin:0 0 18px;max-width:42em}
+.acf .frm{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.acf .frm.one,.acb .frm{grid-template-columns:minmax(0,1fr)}
+.frm label small{font-weight:500;font-size:12px}
+.frm label{align-content:start}
+#ecoF label{align-content:end}
+.acf fieldset{border:0;padding:0;margin:4px 0 12px;min-width:0}
+.acf legend{font-size:13px;font-weight:600;color:var(--mut);padding:0;margin-bottom:6px}
+.acf .err,.acf .ok,.acb .err,#adm .err{margin:0 0 12px}
+.ok{color:var(--win);font-weight:600}
+.ok:empty{display:none}
+.alt{margin:16px 0 0;color:var(--mut);display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+label.seat{position:relative}
+.seat input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.seat span small{display:block;font:500 12px/1.3 Barlow,sans-serif;color:var(--mut)}
+.seat:has(input:checked){border-color:var(--pitch);background:color-mix(in srgb,var(--pitch) 14%,transparent);box-shadow:inset 0 0 0 1px var(--pitch)}
+.seat:has(input:disabled){opacity:.5;cursor:not-allowed}
+.seat:has(input:disabled):hover{border-color:var(--line);background:var(--bg)}
+.seat:has(input:focus-visible){outline:2px solid var(--pitch);outline-offset:2px}
+.pft{margin-bottom:18px}
+.acb{margin-top:clamp(28px,4vw,44px)}
+.acb .ln{margin:0 0 8px}
+.acb dd small{color:var(--mut);font-weight:500}
+.acb details{border-top:1px solid var(--line);padding:2px 0}
+.acb summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.acb details form{padding:4px 0 14px;max-width:460px}
+.acb .row{margin-top:10px;align-items:center}
+.acb .sp{flex:1}
+#v-admin .adm{margin-top:0;border-top:0;padding-top:0}
+/* Alineación: campo con los 11 titulares y banquillo de 7 */
+.lut{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:4px}
+.lut label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+.lut select{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px;color:var(--ink);min-width:min(16em,100%)}
+.lu{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:20px 28px;align-items:start;margin-top:14px}
+@media(max-width:860px){.lu{grid-template-columns:minmax(0,1fr)}}
+.pitch{position:relative;aspect-ratio:7/9;width:100%;max-width:440px;border-radius:16px;overflow:hidden;background:repeating-linear-gradient(180deg,#0f6a3a 0 11.111%,#0c5c32 11.111% 22.222%)}
+.pitch>svg{position:absolute;inset:0;width:100%;height:100%}
+.slot{position:absolute;transform:translate(-50%,-50%);width:62px;display:grid;justify-items:center;gap:3px;padding:0;border:0;background:none;color:#fff;cursor:pointer;font:inherit}
+.slot .ci{position:relative;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.8);display:grid;place-items:center;font:600 24px/1 Barlow,sans-serif}
+.slot img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:top;background:#e9efe9}
+.slot .ci i{position:absolute;top:-7px;left:-13px;font:italic 700 11px/1 Barlow,sans-serif;background:var(--deep);color:#fff;border-radius:6px;padding:2px 4px}
+.slot .ci b{position:absolute;bottom:-6px;right:-13px;font:italic 800 14px/1 "Barlow Condensed",sans-serif;border-radius:6px;padding:2px 4px;color:#1c1405}
+.slot .nm{max-width:100%;font:700 12px/1.15 Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.slot.emp .ci{border-style:dashed;color:rgba(255,255,255,.9)}
+.slot.off .ci i{background:var(--yel);color:#1d1400}
+.slot.off .ci{border-color:var(--yel)}
+.slot:hover .ci{border-color:#fff}
+.slot:focus-visible{outline:none}
+.slot:focus-visible .ci{outline:3px solid var(--yel);outline-offset:2px}
+.bench{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:14px 8px;padding:16px 10px 12px;border-radius:14px;background:var(--deep)}
+.bench .slot{position:static;transform:none;width:auto;min-width:0}
+.luh{font-size:21px;margin:20px 0 8px}
+.pkb{display:grid;gap:6px}
+.pkr{display:grid;grid-template-columns:40px 2.2em minmax(0,1fr);align-items:center;gap:10px;padding:6px 10px 6px 6px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-align:left;cursor:pointer;font:inherit;width:100%}
+.pkr:hover{border-color:var(--pitch)}
+.pkr[aria-current=true]{border-color:var(--pitch);box-shadow:inset 0 0 0 1px var(--pitch)}
+.pkr img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:top;background:var(--card)}
+.pkr .o{display:grid;place-items:center;height:30px;border-radius:8px;font:italic 800 19px/1 "Barlow Condensed",sans-serif;color:#1c1405}
+.pkr .n{font:700 18px/1.1 "Barlow Condensed",sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pkr .n small{display:block;font:500 13px/1.4 Barlow,sans-serif;color:var(--mut);white-space:normal}
+.pkr .ft{font-weight:700;color:var(--win)}
+.pkr .ft.no{color:var(--warn)}
+#pkd .dbody{max-height:min(62dvh,560px);overflow:auto}
+@media(max-width:380px){.pitch .slot .ci{width:34px;height:34px}}
+@media(max-width:420px){.slot{width:56px}.slot .ci{width:38px;height:38px}.slot .nm{font-size:11px}}
+.codec{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.codec input{flex:1 1 200px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -657,16 +729,31 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 <section id="v-perfil" hidden>
 <div class="ph"><div class="in"><div><h1>Mi perfil</h1><p id="pfSub"></p></div></div></div>
 <div class="in sec">
+<div id="pfTop"></div>
 <div id="pf"></div>
+<div id="pfAcc"></div>
+<div class="rules" id="ecoRules"></div>
+</div>
+</section>
+
+<section id="v-entrar" hidden>
+<div class="ph"><div class="in"><div><h1>Tu cuenta</h1><p>Cada jugador de la liga tiene su propia cuenta: entra con la tuya o créala en un momento con el código de la liga.</p></div></div></div>
+<div class="in sec"><div id="acc"></div></div>
+</section>
+
+<section id="v-admin" hidden>
+<div class="ph"><div class="in"><div><h1 id="admT">Panel del organizador</h1><p id="admS"></p></div></div></div>
+<div class="in sec">
+<div id="admNo"></div>
 <div class="adm" id="adm" hidden>
-<h2 id="admT">Panel del organizador</h2>
 <div class="g2">
 <div id="admL">
-<h3>Solicitudes</h3>
-<p class="note">Cuando alguien entra y dice qué jugador es, aparece aquí para que lo confirmes.</p>
-<div id="admReqs"></div>
-<h3>Cuentas vinculadas</h3>
-<p class="note">Cada jugador ve solo su perfil y puede apuntar resultados.</p>
+<h3>Código de la liga</h3>
+<p class="note">Hace falta para crear una cuenta. Pásaselo solo a los jugadores de la liga. Si se filtra, cámbialo: las cuentas ya creadas siguen funcionando.</p>
+<form data-f="code" novalidate><div class="codec"><input name="code" id="codeIn" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Ej.: liga-apudes-27" aria-label="Código de la liga"><button class="btn pri">Guardar código</button></div><p class="err" data-err></p></form>
+<p class="note" id="codeSt"></p>
+<h3>Jugadores y cuentas</h3>
+<p class="note">Cada jugador solo puede tener una cuenta. Si alguien eligió mal su jugador o perdió el acceso, libéralo para que pueda crear la cuenta otra vez.</p>
 <div id="admSeats"></div>
 </div>
 <div>
@@ -683,7 +770,6 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 </div>
 </div>
 </div>
-<div class="rules" id="ecoRules"></div>
 </div>
 </section>
 </main>
@@ -696,6 +782,12 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 <div class="row"><button class="btn" id="bkCopy" type="button">Copiar resultados</button><button class="btn" id="bkLoad" type="button">Restaurar</button><button class="btn dan" id="reset" type="button">Reiniciar liga</button></div>
 </details>
 </div></footer>
+
+<dialog id="pkd" aria-labelledby="pkT">
+<div class="dh"><b id="pkT">Elegir jugador</b><span id="pkS"></span></div>
+<div class="dbody"><div class="pkb" id="pkL"></div></div>
+<div class="df"><button type="button" class="btn dan" id="pkOut">Dejar el hueco vacío</button><span class="sp"></span><button type="button" class="btn" id="pkNo">Cancelar</button></div>
+</dialog>
 
 <dialog id="dlg" aria-labelledby="dT">
 <div class="dh"><b id="dT"></b><span id="dS"></span></div>
@@ -762,7 +854,7 @@ const M=[];
 for(let r=1;r<=10;r++)BERGER[(r-1)%5].forEach(([x,y],k)=>M.push({id:`j${pad(r)}-${k+1}`,r,n:k+1,h:r<=5?x:y,a:r<=5?y:x}));
 const MB=Object.fromEntries(M.map(m=>[m.id,m]));
 const PO={sf1:'Semifinal 1',sf2:'Semifinal 2',final:'Final'};
-const VIEWS=['inicio','clasificacion','jornadas','resultados','estadisticas','playoff','apuestas','fichajes','perfil'];
+const VIEWS=['inicio','clasificacion','jornadas','resultados','estadisticas','playoff','apuestas','fichajes','perfil','entrar','admin'];
 const KEY='fifa-league-v1';
 const KL={v:'V',e:'E',d:'D'};
 // Monedas de la liga (ficticias, sin dinero real) y reglas de la plantilla. El organizador puede cambiarlas.
@@ -770,14 +862,60 @@ const ECO0={start:20000,win:5000,draw:3000,loss:1000,sf:7500,champ:15000,cap:400
 const ECOK=[['start','Presupuesto inicial',0,1e7],['win','Victoria',0,1e7],['draw','Empate',0,1e7],['loss','Derrota',0,1e7],['sf','Ganar una semifinal',0,1e7],['champ','Ganar la final',0,1e7],
   ['cap','Límite salarial (valor máximo de la plantilla)',0,1e7],['size','Jugadores como máximo',1,60],['gold','Oros permitidos al empezar',0,60],['goldMax','Media máxima de un oro',75,99],['goldWins','Un oro más cada … victorias (0 = nunca)',0,50],
   ['betMax','Apuesta máxima por partido (0 = sin apuestas)',0,1e7],['betOwn','En su propio partido: 0 = no apuestan, 1 = solo a que ganan',0,1]];
-const ECOL='fifa-league-eco',SQL='fifa-league-squads',BTL='fifa-league-bets';
+const ECOL='fifa-league-eco',SQL='fifa-league-squads',BTL='fifa-league-bets',LUL='fifa-league-lineups';
+// Formaciones de EA SPORTS FC 27. Cada línea va de izquierda a derecha y de la defensa al ataque; el portero va aparte.
+const B4=['LI','DFC','DFC','LD'],B5=['LI','DFC','DFC','DFC','LD'];
+const FORMS=[
+  ['3-1-4-2','',[['DFC','DFC','DFC'],['MCD'],['MI','MC','MC','MD'],['DC','DC']]],
+  ['3-4-1-2','',[['DFC','DFC','DFC'],['MI','MC','MC','MD'],['MCO'],['DC','DC']]],
+  ['3-4-2-1','',[['DFC','DFC','DFC'],['MI','MC','MC','MD'],['MCO','MCO'],['DC']]],
+  ['3-4-3','',[['DFC','DFC','DFC'],['MI','MC','MC','MD'],['EI','DC','ED']]],
+  ['3-5-2','',[['DFC','DFC','DFC'],['MI','MCD','MCD','MD'],['MCO'],['DC','DC']]],
+  ['4-1-2-1-2','abierta',[B4,['MCD'],['MI','MD'],['MCO'],['DC','DC']]],
+  ['4-1-2-1-2 (2)','cerrada',[B4,['MCD'],['MC','MC'],['MCO'],['DC','DC']]],
+  ['4-1-3-2','',[B4,['MCD'],['MI','MC','MD'],['DC','DC']]],
+  ['4-1-4-1','',[B4,['MCD'],['MI','MC','MC','MD'],['DC']]],
+  ['4-2-1-3','',[B4,['MCD','MCD'],['MCO'],['EI','DC','ED']]],
+  ['4-2-2-2','',[B4,['MCD','MCD'],['MCO','MCO'],['DC','DC']]],
+  ['4-2-3-1','cerrada',[B4,['MCD','MCD'],['MCO','MCO','MCO'],['DC']]],
+  ['4-2-3-1 (2)','abierta',[B4,['MCD','MCD'],['MI','MCO','MD'],['DC']]],
+  ['4-2-4','',[B4,['MC','MC'],['EI','DC','DC','ED']]],
+  ['4-3-1-2','',[B4,['MC','MC','MC'],['MCO'],['DC','DC']]],
+  ['4-3-2-1','',[B4,['MC','MC','MC'],['MCO','MCO'],['DC']]],
+  ['4-3-3','en línea',[B4,['MC','MC','MC'],['EI','DC','ED']]],
+  ['4-3-3 (2)','con pivote',[B4,['MC','MCD','MC'],['EI','DC','ED']]],
+  ['4-3-3 (3)','defensiva',[B4,['MCD','MC','MCD'],['EI','DC','ED']]],
+  ['4-3-3 (4)','ofensiva',[B4,['MC','MCO','MC'],['EI','DC','ED']]],
+  ['4-4-1-1','con mediapunta',[B4,['MI','MC','MC','MD'],['MCO'],['DC']]],
+  ['4-4-2','en línea',[B4,['MI','MC','MC','MD'],['DC','DC']]],
+  ['4-4-2 (2)','con pivotes',[B4,['MI','MCD','MCD','MD'],['DC','DC']]],
+  ['4-5-1','ofensiva',[B4,['MI','MC','MD'],['MCO','MCO'],['DC']]],
+  ['4-5-1 (2)','en línea',[B4,['MI','MC','MC','MC','MD'],['DC']]],
+  ['5-2-1-2','',[B5,['MC','MC'],['MCO'],['DC','DC']]],
+  ['5-2-3','',[B5,['MC','MC'],['EI','DC','ED']]],
+  ['5-3-2','',[B5,['MC','MC','MC'],['DC','DC']]],
+  ['5-4-1','en línea',[B5,['MI','MC','MC','MD'],['DC']]]
+];
+const F0='4-3-3';
+const POSN={POR:'Portero',LI:'Lateral izquierdo',DFC:'Defensa central',LD:'Lateral derecho',MCD:'Mediocentro defensivo',MC:'Mediocentro',MCO:'Mediocentro ofensivo',MI:'Medio izquierdo',MD:'Medio derecho',EI:'Exterior izquierdo',ED:'Exterior derecho',DC:'Delantero centro'};
+// Altura de cada posición en el campo (0 = portería rival, 100 = la propia) y bandas.
+const LY={POR:91,DFC:76,LI:71,LD:71,MCD:63,MC:49,MI:45,MD:45,MCO:34,EI:21,ED:21,DC:12},WL=new Set(['LI','MI','EI']),WR=new Set(['LD','MD','ED']);
+function slots(f){
+  const F=FORMS.find(x=>x[0]===f)||FORMS.find(x=>x[0]===F0),out=[{pos:'POR',x:50,y:LY.POR}];
+  for(const line of F[2]){
+    const k=line.filter(p=>!WL.has(p)&&!WR.has(p)).length,g=k===2?24:k===3?20:16;let j=0;
+    for(const p of line)out.push({pos:p,y:LY[p],x:WL.has(p)?12:WR.has(p)?88:50-g*(k-1)/2+g*(j++)});
+  }
+  return out;
+}
 // Estadísticas de cada partido: se leen con IA de la foto de la pantalla de estadísticas o se apuntan a mano.
 const SK=[['pos','Posesión','%'],['tiros','Tiros'],['tap','Tiros a puerta'],['xg','Goles esperados (xG)'],['pases','Pases'],['ppas','Precisión de pases','%'],['entr','Entradas'],['inter','Intercepciones'],['par','Paradas'],['faltas','Faltas'],['fdj','Fueras de juego'],['cor','Córners'],['ama','Tarjetas amarillas'],['roj','Tarjetas rojas']];
 const SKM=Object.fromEntries(SK.map(([k,l,u])=>[k,{l,u:u||'',max:u?100:k==='xg'?30:999,dec:k==='xg'}]));
 const STK='fifa-league-stats',LECTOR=String(window.FIFA_LECTOR||'').replace(/\/+$/,'');
-// Cuenta de Google: mem = vínculo con un jugador (undefined mientras se comprueba), req = solicitud pendiente.
-const A0=()=>({mem:undefined,req:undefined,old:false,admin:false,reqs:[],mems:[],moves:[],squad:[],bets:[]});
-const S={res:{},mode:'local',backend:'local',user:null,canWrite:true,slow:false,dbErr:false,filter:-1,pick:null,partied:false,C:null,raf:0,eco:{...ECO0},acct:A0(),squads:{},bets:{},locks:new Set(),bj:null,stats:{},ms:null};
+// Cuenta: mem = jugador de la cuenta (members/{uid}; undefined mientras se comprueba).
+// Quién es el dueño de cada jugador y su nombre de usuario están en S.claims (público).
+const A0=()=>({mem:undefined,old:false,admin:false,mems:[],code:undefined,moves:[],squad:[],lu:null,bets:[]});
+const S={res:{},mode:'local',backend:'local',user:null,canWrite:true,slow:false,dbErr:false,filter:-1,pick:null,partied:false,C:null,raf:0,eco:{...ECO0},acct:A0(),squads:{},bets:{},locks:new Set(),bj:null,stats:{},ms:null,claims:undefined,claimsErr:false,reg:false,am:'login',back:null,lus:{}};
 // Precio de cada carta en monedas de la liga según su media, y tipo de carta (oro 75+, plata 65-74, bronce).
 const PRICE=[[88,20000],[85,12000],[82,8000],[80,5000],[78,3500],[75,2500],[73,1500],[70,1000],[65,600],[0,300]];
 const price=o=>PRICE.find(([m])=>o>=m)[1];
@@ -796,9 +934,13 @@ const av=(i,c='')=>`<span class="av ${c}" style="--c:${COL[i]};--t:${TX[i]}" ari
 const canEdit=()=>S.canWrite&&S.mode!=='loading';
 const needLogin=()=>S.backend==='fb'&&S.mode==='shared'&&!S.user;
 const fbOn=()=>S.backend==='fb'&&S.mode==='shared';
-function acctSt(){const a=S.acct;if(!S.user)return 'out';if(a.old)return 'old';if(a.mem===undefined)return 'checking';if(a.mem)return 'linked';if(a.req)return 'pending';return 'unlinked'}
-const myP=()=>fbOn()&&S.acct.mem?S.acct.mem.p:null;
-const needLink=()=>fbOn()&&!!S.user&&!S.acct.admin&&(acctSt()==='unlinked'||acctSt()==='pending');
+// Estado de la cuenta: out (sin entrar), checking, old (reglas antiguas), unlinked (sin jugador), noname (cuenta
+// antigua sin nombre de usuario), lost (su jugador es ahora de otra cuenta) o linked.
+function acctSt(){const a=S.acct;if(!S.user)return 'out';if(S.reg)return 'checking';if(a.old)return 'old';if(a.mem===undefined)return 'checking';if(!a.mem)return 'unlinked';if(S.claimsErr)return 'linked';if(S.claims===undefined)return 'checking';const c=S.claims[a.mem.p];return !c?'noname':c.u!==S.user.uid?'lost':'linked'}
+const myP=()=>fbOn()&&acctSt()==='linked'?S.acct.mem.p:null;
+const needLink=()=>fbOn()&&!!S.user&&!S.acct.admin&&['unlinked','noname','lost'].includes(acctSt());
+const uname=p=>S.backend==='fb'&&S.claims&&S.claims[p]?S.claims[p].n:'';
+const acctMsg=w=>{const st=acctSt();return st==='old'?`Todavía no se puede ${w}: el organizador tiene que publicar las reglas nuevas en Firebase.`:st==='lost'?'Tu jugador pertenece ahora a otra cuenta. Si es un error, habla con el organizador.':st==='noname'?`Para ${w}, elige antes tu nombre de usuario en Mi perfil.`:`Para ${w}, termina de crear tu cuenta en Mi perfil: elige tu nombre de usuario y qué jugador eres.`};
 const canTry=()=>canEdit()||needLogin()||needLink();
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const okInt=v=>Number.isInteger(v)&&v>=0&&v<=99;
@@ -822,8 +964,18 @@ function ecoLoad(){try{return cleanEco(JSON.parse(localStorage.getItem(ECOL)||'n
 function cleanSquad(a){return Array.isArray(a)?a.filter(c=>c&&Number.isInteger(c.id)&&typeof c.n==='string'&&Number.isInteger(c.o)&&c.o>0&&c.o<100&&Number.isInteger(c.pr)&&c.pr>=0).map(c=>({id:c.id,n:c.n.slice(0,60),o:c.o,pos:typeof c.pos==='string'?c.pos.slice(0,4):'',pr:c.pr,t:Number(c.t)||0})).slice(0,60):[]}
 function squadsLoad(){try{const j=JSON.parse(localStorage.getItem(SQL)||'{}'),o={};P.forEach((_,i)=>{o[i]=cleanSquad(j[i])});return o}catch(e){return {}}}
 const squadOf=p=>fbOn()?(myP()===p?S.acct.squad:[]):(S.squads[p]||[]);
+// Alineación guardada {f: formación, xi: 11 ids (0 = hueco), bn: 7 ids del banquillo}. Solo vale con jugadores de la plantilla.
+function cleanLu(d,sq){
+  if(!d||typeof d!=='object'||!FORMS.some(x=>x[0]===d.f))return null;
+  const have=new Set(sq.map(c=>c.id)),seen=new Set();
+  const ok=id=>Number.isInteger(id)&&have.has(id)&&!seen.has(id)&&(seen.add(id),true);
+  const at=(a,i)=>Array.isArray(a)&&ok(a[i])?a[i]:0;
+  return {f:d.f,xi:Array.from({length:11},(_,i)=>at(d.xi,i)),bn:Array.from({length:7},(_,i)=>at(d.bn,i))};
+}
+function lusLoad(){try{const j=JSON.parse(localStorage.getItem(LUL)||'{}');return j&&typeof j==='object'?j:{}}catch(e){return {}}}
+const luOf=p=>cleanLu(fbOn()?(myP()===p?S.acct.lu:null):S.lus[p],squadOf(p));
 function cleanMem(d){const p=d?P.indexOf(d.p):-1;return p>=0?{p,email:typeof d.email==='string'?d.email:''}:null}
-function cleanReq(d,uid){const p=d?P.indexOf(d.p):-1;return p>=0?{uid,p,email:String(d.email||''),name:String(d.name||''),t:Number(d.t)||0}:null}
+
 function cleanMove(d){return d&&Number.isInteger(d.amount)&&d.amount?{amount:d.amount,note:typeof d.note==='string'?d.note.slice(0,80):'',t:Number(d.t)||0}:null}
 
 // Monedas de un jugador: presupuesto inicial + lo ganado en cada partido + ajustes privados del organizador.
@@ -968,37 +1120,95 @@ function fichaHTML(C,p){
 function profHTML(C,p){
   const s=C.st[p],w=wallet(C,p),fb=fbOn();
   const mv=x=>`<div class="mv"><div><b>${esc(x.txt)}</b><small>${esc([x.sub,fd(x.t)].filter(Boolean).join(' · '))}</small></div><span class="amt ${x.amt<0?'dn':'up'}">${sgc(x.amt)}</span></div>`;
-  return `<div class="pfh">${av(p,'lg')}<div><h2>${P[p]}</h2><p>${s.pj?`${s.pos}º en la clasificación${s.pos<=4?' · zona de playoff':''}`:'Todavía sin partidos'}</p></div></div>`+
+  return `<div class="pfh">${av(p,'lg')}<div><h2>${P[p]}</h2><p>${uname(p)?'@'+esc(uname(p))+' · ':''}${s.pj?`${s.pos}º en la clasificación${s.pos<=4?' · zona de playoff':''}`:'Todavía sin partidos'}${luOf(p)?' · juega con '+luOf(p).f:''}</p></div></div>`+
     `<div class="g2"><div class="wal"><small>${fb?'Tus monedas':'Monedas'}</small><div class="bal"><svg class="coin" viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg>${cn(w.total)}</div><p>Sirven para fichar jugadores y para apostar.</p>`+
     `<dl><dt>Presupuesto inicial</dt><dd>${cn(S.eco.start)}</dd><dt>Partidos de liga</dt><dd>${sgc(w.liga)}</dd><dt>Playoff</dt><dd>${sgc(w.po)}</dd>${fb?`<dt>Ajustes del organizador</dt><dd>${sgc(w.aj)}</dd>`:''}<dt>Fichajes (<a href="#fichajes">ver plantilla</a>)</dt><dd>${sgc(w.fich)}</dd><dt>Apuestas (<a href="#apuestas">ver</a>)</dt><dd>${sgc(w.ap)}</dd></dl></div>`+
     `<div><h3 class="h3">Movimientos</h3>${w.L.length?w.L.map(mv).join(''):'<div class="empty">Aún no hay movimientos: cada partido jugado suma monedas.</div>'}</div></div>`+
     `<h2 class="mt">${fb?'Tu ficha':'Ficha'}</h2>${fichaHTML(C,p)}`+
     `<h2 class="mt">${fb?'Tus estadísticas de partido':'Estadísticas de partido'}</h2>${msProf(C,p)}`;
 }
+const COIN='<svg class="coin" viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg>';
+const lockBox=(t,x,su=true)=>`<div class="box lock">${COIN}<div><h2>${t}</h2><p>${x}</p><div class="row"><a class="btn pri" href="#entrar" data-am="login">Entrar</a>${su?'<a class="btn" href="#entrar" data-am="signup">Crear cuenta</a>':''}</div></div></div>`;
+const toPerfil=(t,x)=>`<div class="box lock">${COIN}<div><h2>${t}</h2><p>${x}</p><a class="btn" href="#perfil">Ir a Mi perfil</a></div></div>`;
+// Cambia el contenido solo si cambia la clave, para no borrar lo que se está escribiendo en un formulario.
+function setHTML(el,h,k){if(k&&el.dataset.k===k)return;el.dataset.k=k||'';el.innerHTML=h}
+const NRX=/^[A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ._-]{3,20}$/,EMRX=/^[^\s@]+@[^\s@]+\.[^\s@]+$/,REM='fifa-league-remember';
+const NMSG='El nombre de usuario tiene que tener de 3 a 20 caracteres: letras, números, punto, guion o guion bajo, sin espacios.';
+const RULESMSG='Las cuentas nuevas todavía no están activadas: el organizador tiene que publicar en Firebase las reglas nuevas (archivo firestore.rules).';
+const remPref=()=>{try{return localStorage.getItem(REM)!=='0'}catch(e){return true}};
+const nameSug=()=>(S.user&&S.user.name||'').replace(/[^A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ._-]/g,'').slice(0,20);
+const userIn=(v='')=>`<label>Nombre de usuario<input name="user" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(v)}"><small>De 3 a 20 letras o números, sin espacios. Lo ve toda la liga.</small></label>`;
+const codeIn=()=>`<label class="wide">Código de la liga<input name="code" autocomplete="off" autocapitalize="none" spellcheck="false"><small>Te lo pasa el organizador.</small></label>`;
+const remHTML=()=>`<label class="chk"><input type="checkbox" name="rem"${remPref()?' checked':''}>Recordar la sesión en este dispositivo</label>`;
+const seatsHTML=()=>`<fieldset><legend>¿Qué jugador eres?</legend><div class="seats">${P.map((n,i)=>`<label class="seat"><input type="radio" name="p" value="${i}">${av(i)}<span>${n}<small></small></span></label>`).join('')}</div></fieldset>`;
+// Marca como ocupados los jugadores que ya tienen cuenta.
+function syncSeats(el){
+  const me=S.user&&S.user.uid;
+  el.querySelectorAll('input[name=p]').forEach(r=>{const c=S.claims&&S.claims[Number(r.value)],own=!!c&&c.u!==me;r.disabled=own;if(own)r.checked=false;const sm=r.parentNode.querySelector('small');if(sm)sm.textContent=own?`Ya tiene cuenta${c.n?': @'+c.n:''}`:''});
+}
+const ACCF={
+  login:()=>`<form class="acf" data-f="login" novalidate><h2>Entrar</h2><p>Con el correo y la contraseña de tu cuenta.</p><div class="frm one"><label>Correo<input name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false"></label><label>Contraseña<input name="pass" type="password" autocomplete="current-password"></label></div>${remHTML()}<p class="err" data-err></p><div class="row"><button class="btn pri">Entrar</button><button type="button" class="lnk" data-am="reset">He olvidado mi contraseña</button></div><p class="alt">¿Todavía no tienes cuenta?<button type="button" class="lnk" data-am="signup">Crear cuenta</button></p><p class="alt">¿Entrabas con Google?<button type="button" class="btn" data-act="google">Entrar con Google</button></p></form>`,
+  signup:()=>`<form class="acf" data-f="signup" novalidate><h2>Crear cuenta</h2><p>Para los jugadores de la liga. Necesitas el código de la liga, que te pasa el organizador; con él tu cuenta queda lista al momento, sin esperar a que nadie la confirme.</p><div class="frm">${userIn()}<label>Correo<input name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false"><small>Para recuperar la contraseña. Nadie más lo ve.</small></label><label>Contraseña<input name="pass" type="password" autocomplete="new-password"><small>8 caracteres como mínimo.</small></label><label>Repite la contraseña<input name="pass2" type="password" autocomplete="new-password"></label>${codeIn()}</div>${seatsHTML()}${remHTML()}<p class="err" data-err></p><button class="btn pri">Crear cuenta</button><p class="alt">¿Ya tienes cuenta?<button type="button" class="lnk" data-am="login">Entrar</button></p></form>`,
+  reset:()=>`<form class="acf" data-f="reset" novalidate><h2>Recuperar la contraseña</h2><p>Escribe el correo de tu cuenta y te enviaremos un enlace para poner una contraseña nueva.</p><div class="frm one"><label>Correo<input name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false"></label></div><p class="err" data-err></p><p class="ok" data-ok></p><div class="row"><button class="btn pri">Enviar el enlace</button><button type="button" class="lnk" data-am="login">Volver a entrar</button></div></form>`
+};
+function completeHTML(){
+  const ad=S.acct.admin;
+  return `<form class="acf box" data-f="complete" novalidate><h2>Termina de crear tu cuenta</h2><p>Has entrado como ${esc(S.user.email)}. Elige tu nombre de usuario y qué jugador eres${ad?'':', y escribe el código de la liga'}. No hace falta que nadie lo confirme.${ad?' Si no juegas en la liga, no hace falta: ya puedes usar el panel del organizador.':''}</p><div class="frm">${userIn(nameSug())}${ad?'':codeIn()}</div>${seatsHTML()}<p class="err" data-err></p><div class="row"><button class="btn pri">Crear cuenta</button><button type="button" class="btn" data-act="logout">Cerrar sesión</button></div></form>`;
+}
+const name0HTML=p=>`<form class="acf box" data-f="name0" novalidate><div class="pfh">${av(p,'lg')}<div><h2>${P[p]}</h2><p>Ahora cada jugador tiene un nombre de usuario.</p></div></div><p>Elige el tuyo para seguir: lo verá toda la liga y podrás cambiarlo cuando quieras.</p><div class="frm one">${userIn(nameSug())}</div><p class="err" data-err></p><button class="btn pri">Guardar</button></form>`;
 function rPerfil(C){
-  const fb=fbOn(),st=acctSt(),a=S.acct;let h;
+  const fb=fbOn(),st=acctSt(),a=S.acct,el=$('#pf');let h,k='';
   if(S.mode==='loading')h='<div class="empty">Conectando con la liga…</div>';
   else if(!fb){const p=S.pick??C.rk[0].i;h=`<div class="pick">${P.map((n,i)=>`<button type="button" class="pk" data-pick="${i}" aria-pressed="${i===p}">${av(i)}<span>${n}</span></button>`).join('')}</div>${profHTML(C,p)}`}
-  else if(st==='out')h=`<div class="box lock"><svg class="coin" viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg><div><h2>Tu perfil es privado</h2><p>Entra con tu cuenta de Google para ver tus monedas y tu ficha personal. Nadie más puede verlas.</p><button type="button" class="btn pri" data-act="login">Entrar con Google</button></div></div>`;
+  else if(st==='out')h=lockBox('Tu perfil es privado','Entra con tu cuenta para ver tus monedas, tu plantilla y tu ficha. Nadie más puede verlas. Si todavía no tienes cuenta, créala en un momento con el código de la liga.');
   else if(st==='checking')h='<div class="empty">Comprobando tu cuenta…</div>';
   else if(st==='old')h='<div class="empty">Los perfiles todavía no están activados: el organizador tiene que publicar en Firebase las reglas nuevas (archivo firestore.rules).</div>';
-  else if(st==='unlinked')h=`<div class="box"><h2>¿Quién eres?</h2><p>Elige tu jugador. El organizador confirmará que la cuenta ${esc(S.user.email)} es tuya; desde entonces solo tú verás tu perfil y podrás apuntar resultados.</p><div class="seats">${P.map((n,i)=>`<button type="button" class="seat" data-act="claim" data-p="${i}">${av(i)}${n}</button>`).join('')}</div></div>`;
-  else if(st==='pending'){const i=a.req.p;h=`<div class="box"><div class="pfh">${av(i,'lg')}<div><h2>Solicitud enviada</h2><p>Has pedido ser ${P[i]}. Cuando el organizador lo confirme verás aquí tus monedas y tu ficha.</p></div></div><button type="button" class="btn" data-act="unclaim">Cancelar la solicitud</button></div>`}
+  else if(st==='unlinked'){k=`complete:${S.user.uid}:${a.admin}`;h=completeHTML()}
+  else if(st==='noname'){k='name0:'+S.user.uid;h=name0HTML(a.mem.p)}
+  else if(st==='lost')h=`<div class="box"><h2>Tu jugador tiene otra cuenta</h2><p>${P[a.mem.p]} pertenece ahora a otra cuenta, así que esta ya no puede ver su perfil ni apuntar resultados. Si es un error, habla con el organizador para que lo libere.</p><button type="button" class="btn" data-act="logout">Cerrar sesión</button></div>`;
   else h=profHTML(C,a.mem.p);
-  $('#pf').innerHTML=h;
-  $('#pfSub').textContent=fb?'Tus monedas y tu ficha personal. Solo las ves tú.':'Las monedas y la ficha de cada jugador.';
-  const adm=fb?a.admin:S.mode!=='loading';
-  $('#adm').hidden=!adm;$('#admL').hidden=!fb;$('#adjBox').hidden=!fb;
-  $('#admT').textContent=fb?'Panel del organizador':'Ajustes';
-  if(adm&&fb)rAdmin();
-  fillEco();
+  setHTML(el,h,k);if(k)syncSeats(el);
+  $('#pfSub').textContent=fb?'Tus monedas, tu ficha y tu cuenta. Solo las ves tú.':'Las monedas y la ficha de cada jugador.';
+  $('#pfTop').innerHTML=S.mode==='loading'?'':fb?(a.admin?'<div class="row pft"><a class="btn" href="#admin">Panel del organizador</a></div>':''):'<div class="row pft"><a class="btn" href="#admin">Ajustes de la liga</a></div>';
+  rAccBox();
   const E=S.eco;
   $('#ecoRules').innerHTML=`<p>Monedas de la liga, sin dinero real. Cada jugador empieza con ${cn(E.start)}. Por cada partido de liga: victoria +${cn(E.win)}, empate +${cn(E.draw)} y derrota +${cn(E.loss)}.</p><p>Playoff: ganar una semifinal +${cn(E.sf)} y ganar la final +${cn(E.champ)}. Perder un partido del playoff cuenta como una derrota (+${cn(E.loss)}).</p><p>Apuestas: ${E.betMax?`hasta ${cn(E.betMax)} monedas por partido; en su propio partido cada uno ${E.betOwn?'solo puede apostar a que gana':'no puede apostar'}.`:'desactivadas.'}</p>`;
 }
+// Datos de la cuenta en Mi perfil: nombre de usuario, correo, cambiar nombre y contraseña, recordar la sesión y salir.
+function rAccBox(){
+  const el=$('#pfAcc');
+  if(!fbOn()||acctSt()!=='linked'){setHTML(el,'','none');return}
+  const u=S.user,p=S.acct.mem.p,n=uname(p);
+  setHTML(el,`<div class="box acb"><h2>Tu cuenta</h2><dl class="ln"><dt>Nombre de usuario</dt><dd>${n?'@'+esc(n):'—'}</dd><dt>Jugador</dt><dd>${P[p]}</dd><dt>Correo</dt><dd>${esc(u.email)} <small>(solo lo ves tú)</small></dd><dt>Entras con</dt><dd>${u.pw?'Correo y contraseña':'Google'}</dd></dl>`+
+    (n?`<details><summary>Cambiar el nombre de usuario</summary><form data-f="rename" novalidate><div class="frm">${userIn(n)}</div><p class="err" data-err></p><button class="btn pri">Cambiar el nombre</button></form></details>`:'')+
+    (u.pw?`<details><summary>Cambiar la contraseña</summary><form data-f="pass" novalidate><div class="frm"><label>Contraseña actual<input name="cur" type="password" autocomplete="current-password"></label><label>Contraseña nueva<input name="pass" type="password" autocomplete="new-password"><small>8 caracteres como mínimo.</small></label><label>Repite la contraseña nueva<input name="pass2" type="password" autocomplete="new-password"></label></div><p class="err" data-err></p><button class="btn pri">Cambiar la contraseña</button></form></details>`:'')+
+    `<div class="row"><label class="chk"><input type="checkbox" id="remT"${remPref()?' checked':''}>Recordar la sesión en este dispositivo</label><span class="sp"></span><button type="button" class="btn dan" data-act="logout">Cerrar sesión</button></div></div>`,['acc',u.uid,n,u.pw].join('|'));
+}
+// Página Entrar: formularios para entrar, crear cuenta y recuperar la contraseña.
+function rAcc(){
+  const el=$('#acc');
+  if(S.backend!=='fb'){setHTML(el,'<div class="empty">Esta liga se guarda en este navegador y no usa cuentas: puedes verlo y editarlo todo desde aquí. <a href="#perfil">Ir a Mi perfil</a></div>','nofb');return}
+  if(S.user&&!S.reg){const p=myP(),n=p!=null?uname(p):'';setHTML(el,`<div class="box"><h2>Ya has entrado</h2><p>Estás dentro como ${n?'@'+esc(n)+' ('+esc(S.user.email)+')':esc(S.user.email)}.</p><div class="row"><a class="btn pri" href="#perfil">Ir a Mi perfil</a><button type="button" class="btn" data-act="logout">Cerrar sesión</button></div></div>`,`in:${S.user.uid}:${n}`);return}
+  const m=ACCF[S.am]?S.am:'login';
+  setHTML(el,ACCF[m](),'f:'+m);syncSeats(el);
+}
+// Panel del organizador (en la liga en la nube) o ajustes de la liga (en este navegador).
 function rAdmin(){
-  const a=S.acct,by=P.map((_,i)=>a.mems.filter(m=>m.p===i));
-  $('#admReqs').innerHTML=a.reqs.length?a.reqs.map(r=>`<div class="arow"><span class="who">${av(r.p)}${P[r.p]}</span><div><b>${esc(r.name||r.email)}</b><small>${esc(r.email)}${by[r.p].some(m=>m.uid!==r.uid)?' · sustituirá a la cuenta vinculada ahora':''}</small></div><span class="sp"></span><button type="button" class="btn pri" data-act="approve" data-uid="${esc(r.uid)}">Aprobar</button><button type="button" class="btn" data-act="reject" data-uid="${esc(r.uid)}">Rechazar</button></div>`).join(''):'<div class="empty">No hay solicitudes pendientes.</div>';
-  $('#admSeats').innerHTML=P.map((n,i)=>`<div class="arow"><span class="who">${av(i)}${n}</span><small>${by[i].length?esc(by[i].map(m=>m.email).join(', ')):'Sin cuenta'}</small><span class="sp"></span>${by[i].map(m=>`<button type="button" class="btn dan" data-act="unlink" data-uid="${esc(m.uid)}">Desvincular</button>`).join('')}</div>`).join('');
+  const fb=fbOn(),a=S.acct,ok=fb?a.admin:S.mode!=='loading';
+  $('#admNo').innerHTML=ok?'':S.mode==='loading'?'<div class="empty">Conectando con la liga…</div>':!S.user?lockBox('Solo para el organizador','Entra con la cuenta del organizador para ver este panel.',false):S.backend==='fb'&&acctSt()==='checking'?'<div class="empty">Comprobando tu cuenta…</div>':'<div class="empty">Este panel es solo para el organizador de la liga. <a href="#perfil">Ir a Mi perfil</a></div>';
+  $('#adm').hidden=!ok;$('#admL').hidden=!fb;$('#adjBox').hidden=!fb;
+  $('#admT').textContent=fb?'Panel del organizador':'Ajustes de la liga';
+  $('#admS').textContent=fb?'El código para crear cuentas, quién es cada jugador, las monedas y las reglas de la plantilla.':'Las monedas que gana cada jugador y las reglas de la plantilla.';
+  fillEco();
+  if(!ok||!fb)return;
+  const ci=$('#codeIn');
+  if(a.code!=null&&ci.dataset.v!==a.code&&document.activeElement!==ci){ci.value=a.code;ci.dataset.v=a.code}
+  $('#codeSt').textContent=a.code===undefined?'Comprobando el código…':a.code===null?'No se pudo leer el código: publica en Firebase las reglas nuevas (archivo firestore.rules).':a.code?'Los jugadores escriben este código al crear su cuenta.':'Todavía no hay código: hasta que lo guardes, nadie puede crear una cuenta.';
+  $('#admSeats').innerHTML=P.map((n,i)=>{
+    const c=S.claims&&S.claims[i],ms=a.mems.filter(m=>m.p===i),own=c&&ms.find(m=>m.uid===c.u);
+    const d=c?`<b>@${esc(c.n)}</b><small>${own?esc(own.email):'Sin correo'}</small>`:ms.length?`<b>Cuenta antigua sin nombre de usuario</b><small>${esc(ms.map(m=>m.email).join(', '))}</small>`:'<small>Libre: todavía no tiene cuenta</small>';
+    return `<div class="arow"><span class="who">${av(i)}${n}</span><div>${d}</div><span class="sp"></span>${c||ms.length?`<button type="button" class="btn dan" data-act="release" data-p="${i}">Liberar</button>`:''}</div>`;
+  }).join('');
 }
 let ecoDirty=false;
 function fillEco(){if(ecoDirty)return;for(const [k] of ECOK){const el=$('#eco-'+k);if(el&&document.activeElement!==el)el.value=S.eco[k]}}
@@ -1086,7 +1296,7 @@ function rSquad(){
   const el=$('#sqd'),fb=fbOn(),st=acctSt();
   if(S.mode==='loading'){el.innerHTML='';return}
   if(fb&&myP()==null){
-    el.innerHTML=`<div class="box lock"><svg class="coin" viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg><div><h2>Tu plantilla</h2><p>${st==='out'?'Entra con tu cuenta de Google y vincúlala a tu jugador en Mi perfil para fichar con tus monedas. Las cartas se pueden buscar sin entrar.':'Para fichar, tu cuenta tiene que estar vinculada a tu jugador: hazlo en Mi perfil.'}</p>${st==='out'?'<button type="button" class="btn pri" data-act="login">Entrar con Google</button>':'<a class="btn" href="#perfil" style="display:inline-grid;place-items:center;text-decoration:none">Ir a Mi perfil</a>'}</div></div>`;
+    el.innerHTML=st==='out'?lockBox('Tu plantilla','Entra con tu cuenta para fichar con tus monedas. Las cartas se pueden buscar sin entrar.'):st==='checking'?'<div class="empty">Comprobando tu cuenta…</div>':toPerfil('Tu plantilla',acctMsg('fichar'));
     return;
   }
   const I=fichInfo(),E=S.eco;
@@ -1103,6 +1313,7 @@ function rSquad(){
     `<div class="fg"><small>Oros (media ${E.goldMax} como máximo)</small><b>${I.golds}<span>/${I.goldOk}</span></b><small>${pl(I.wins,'victoria','victorias')}${nx}</small></div>`+
     `<div class="fg"><small>Valor de la plantilla</small><b>${cn(I.val)}</b><div class="capb"><i class="${I.val>E.cap?'over':''}" style="width:${E.cap?Math.min(100,I.val/E.cap*100):100}%"></i></div><small>Límite salarial: ${cn(E.cap)}</small></div></div>`+
     (warn.length?`<p class="warn">${warn.map(esc).join(' ')}</p>`:'')+
+    luHTML(I)+
     `<h3 class="h3 mt">${fb?'Tu plantilla':'Plantilla de '+P[I.p]}</h3>${rows||'<div class="empty">Todavía no hay fichajes. Busca cartas aquí abajo y pulsa Fichar.</div>'}`;
 }
 function rFich(){
@@ -1110,6 +1321,7 @@ function rFich(){
   if(view()==='fichajes'){if(DB.st==='idle')loadCards();rGrid()}
   const E=S.eco,src=DB.d?` Datos: valoraciones oficiales de ${esc(DB.d.edition)} publicadas por EA${DB.d.updated?` (copiadas el ${new Date(DB.d.updated+'T12:00:00').toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})})`:''}. Solo cartas base, sin cartas especiales.`:'';
   $('#fiRules').innerHTML=`<p>Precio en monedas de la liga según la media: ${PRICE.map(([m,p],i)=>`${i?(PRICE[i-1][0]-1===m?m:`${m}–${PRICE[i-1][0]-1}`):`${m} o más`}: ${cn(p)}`).join(' · ')}.</p>`.replace('0–64','hasta 64')+
+    `<p>Alineación: elige una de las ${FORMS.length} formaciones de EA SPORTS FC 27 y pon 11 titulares y 7 suplentes de tu plantilla. La media del once es la media de los titulares.</p>`+
     `<p>Reglas de la plantilla: hasta ${E.size} jugadores; platas y bronces sin límite; ${pl(E.gold,'oro','oros')} al empezar, de media ${E.goldMax} como máximo${E.goldWins>0?`, y un oro más por cada ${pl(E.goldWins,'victoria','victorias')}`:''}; el valor de la plantilla no puede pasar del límite salarial (${cn(E.cap)}). Al vender recuperas lo que pagaste.${src}</p>`;
 }
 async function buy(id){
@@ -1127,10 +1339,102 @@ async function sell(id){
   if(await saveSquad(J.p,J.sq.filter(x=>x.id!==id)))toast(`${c.n} vendido: +${cn(c.pr)} monedas.`);
 }
 async function saveSquad(p,list){
-  if(fbOn()){if(myP()!==p)return false;return fbTry(()=>FB.fs.setDoc(R('private',P[p],'squad','main'),{cards:list,t:Date.now()}))}
+  const lu=luOf(p),L=lu&&cleanLu(lu,list);
+  if(fbOn()){if(myP()!==p)return false;return fbTry(()=>FB.fs.setDoc(R('private',P[p],'squad','main'),{cards:list,t:Date.now(),...(L||{})}))}
   S.squads[p]=list;try{localStorage.setItem(SQL,JSON.stringify(S.squads))}catch(e){}
+  if(L){S.lus[p]=L;try{localStorage.setItem(LUL,JSON.stringify(S.lus))}catch(e){}}
   render();return true;
 }
+// ----- Alineación -----
+// Encaje de una carta en una posición: 3 la suya, 2 una de sus otras posiciones, 1 de la misma línea, 0 fuera de sitio.
+function fit(c,pos){
+  if(c.pos===pos)return 3;
+  if(pos==='POR'||c.pos==='POR')return 0;
+  const d=DB.byId.get(c.id);if(d&&d.alt.includes(pos))return 2;
+  return GRP[c.pos]===GRP[pos]?1:0;
+}
+// Mejor once para una formación: primero los que juegan en su posición y, a igualdad, los de más media.
+// Los porteros solo van a la portería. El banquillo: un portero si queda alguno y los de más media.
+function autoLu(sq,f){
+  const sl=slots(f),xi=Array(11).fill(0),used=new Set(),pairs=[];
+  sl.forEach((s,i)=>sq.forEach(c=>{const v=fit(c,s.pos);if(v>0||(s.pos!=='POR'&&c.pos!=='POR'))pairs.push([v,c.o,i,c.id])}));
+  pairs.sort((a,b)=>b[0]-a[0]||b[1]-a[1]);
+  for(const [,,i,id] of pairs)if(!xi[i]&&!used.has(id)){xi[i]=id;used.add(id)}
+  const rest=sq.filter(c=>!used.has(c.id)).sort((a,b)=>b.o-a.o),gk=rest.find(c=>c.pos==='POR'),bn=[];
+  if(gk)bn.push(gk.id);
+  for(const c of rest)if(bn.length<7&&!bn.includes(c.id))bn.push(c.id);
+  while(bn.length<7)bn.push(0);
+  return {f,xi,bn};
+}
+// Al cambiar de formación se quedan los mismos titulares, recolocados donde mejor encajan.
+function refit(lu,f,sq){
+  const ids=new Set(lu.xi.filter(Boolean)),xi=autoLu(sq.filter(c=>ids.has(c.id)),f).xi,left=[...ids].filter(id=>!xi.includes(id));
+  for(let i=0;i<11&&left.length;i++)if(!xi[i])xi[i]=left.shift();
+  return {f,xi,bn:lu.bn.slice()};
+}
+// Pone una carta (o nada, id 0) en un hueco; si ya estaba en otro sitio, cambia su sitio con el que había.
+function place(lu,tg,id){
+  const L={f:lu.f,xi:lu.xi.slice(),bn:lu.bn.slice()},arr=k=>k==='x'?L.xi:L.bn,cur=arr(tg.k)[tg.i];
+  if(id){const a=L.xi.indexOf(id),b=L.bn.indexOf(id);if(a>=0)L.xi[a]=cur;else if(b>=0)L.bn[b]=cur}
+  arr(tg.k)[tg.i]=id;
+  return L;
+}
+async function saveLu(p,L){
+  if(fbOn()){if(myP()!==p)return false;return fbTry(()=>FB.fs.setDoc(R('private',P[p],'squad','main'),{f:L.f,xi:L.xi,bn:L.bn,t:Date.now()},{merge:true}))}
+  S.lus[p]=L;try{localStorage.setItem(LUL,JSON.stringify(S.lus))}catch(e){}
+  render();return true;
+}
+// Nombre corto para el campo, como en el juego: el apellido (con «de», «van»… delante) o el nombre entero si es uno solo.
+function shortN(n){
+  const w=String(n).trim().split(/\s+/);if(w.length<2)return n;
+  let i=w.length-1;if(/^(jr\.?|sr\.?|ii|iii|iv|júnior|junior|neto|filho)$/i.test(w[i]))i--;
+  while(i>0&&/^(de|da|do|dos|das|del|della|di|du|van|von|der|den|le|la|el|al|ben|bin|mac|ter|ten|y)$/i.test(w[i-1]))i--;
+  return i<=0?n:w.slice(i).join(' ');
+}
+const PITCH='<svg viewBox="0 0 70 90" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".45"><rect x="3" y="3" width="64" height="84"/><path d="M3 45h64"/><circle cx="35" cy="45" r="8"/><rect x="17" y="3" width="36" height="13"/><rect x="26" y="3" width="18" height="5"/><rect x="17" y="74" width="36" height="13"/><rect x="26" y="82" width="18" height="5"/></svg>';
+function luHTML(I){
+  if(!I.sq.length)return '';
+  const lu=luOf(I.p),f=lu?lu.f:F0,sl=slots(f),by=new Map(I.sq.map(c=>[c.id,c]));
+  const slot=(c,pos,key,s)=>{const off=!!c&&!!pos&&fit(c,pos)<2,t=c?`${c.n}, ${c.o}${pos?` (${POSN[pos]}${off?', fuera de su posición':''})`:''}`:pos?`${POSN[pos]}: elegir jugador`:'Suplente: elegir jugador';
+    return `<button type="button" class="slot${c?'':' emp'}${off?' off':''}"${s?` style="left:${s.x}%;top:${s.y}%"`:''} data-slot="${key}" title="${esc(t)}" aria-label="${esc(t)}"><span class="ci">${c?`<img src="${esc(cardImg(c.id))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='icons/player.svg'"><b class="o ${tier(c.o)}">${c.o}</b>`:'+'}${pos?`<i>${pos}</i>`:''}</span><span class="nm">${c?esc(shortN(c.n)):pos||'Suplente'}</span></button>`};
+  const X=lu?lu.xi.map(id=>by.get(id)).filter(Boolean):[],nb=lu?lu.bn.filter(Boolean).length:0;
+  const off=lu?lu.xi.reduce((s,id,i)=>{const c=by.get(id);return s+(c&&fit(c,sl[i].pos)<2?1:0)},0):0;
+  return `<h3 class="h3 mt">Alineación</h3><div class="lut"><label>Formación<select id="luF">${FORMS.map(([id,al])=>`<option value="${id}"${id===f?' selected':''}>${id}${al?' · '+al:''}</option>`).join('')}</select></label><button type="button" class="btn" data-lu="auto">Alinear automáticamente</button></div>`+
+    `<div class="lu"><div class="pitch">${PITCH}${sl.map((s,i)=>slot(lu&&by.get(lu.xi[i]),s.pos,'x:'+i,s)).join('')}</div><div>`+
+    `<div class="sqh"><div class="fg"><small>Media del once</small><b>${X.length?dec(X.reduce((s,c)=>s+c.o,0)/X.length):'—'}</b></div><div class="fg"><small>Valor del once</small><b>${cn(X.reduce((s,c)=>s+c.pr,0))}</b></div><div class="fg"><small>Titulares y suplentes</small><b>${X.length}<span>/11</span> · ${nb}<span>/7</span></b></div></div>`+
+    `<h4 class="luh">Banquillo</h4><div class="bench">${Array.from({length:7},(_,i)=>slot(lu&&by.get(lu.bn[i]),null,'b:'+i)).join('')}</div>`+
+    `<p class="note">${lu?'Toca un hueco para elegir quién juega ahí o para cambiar a dos jugadores de sitio.':'Pulsa «Alinear automáticamente» o toca un hueco para elegir quién juega ahí.'}${off?` ${off===1?'Hay un titular':`Hay ${off} titulares`} fuera de su posición (en amarillo).`:''}</p></div></div>`;
+}
+let pk=null;
+function openPk(key){
+  const I=fichInfo();if(!I||!I.sq.length)return;
+  const lu=luOf(I.p)||{f:F0,xi:Array(11).fill(0),bn:Array(7).fill(0)},[k,si]=key.split(':'),i=Number(si),sl=slots(lu.f);
+  if(!(k==='x'&&i>=0&&i<11)&&!(k==='b'&&i>=0&&i<7))return;
+  const pos=k==='x'?sl[i].pos:null,cur=k==='x'?lu.xi[i]:lu.bn[i];
+  const where=id=>{const a=lu.xi.indexOf(id);return a>=0?`titular (${sl[a].pos})`:lu.bn.includes(id)?'en el banquillo':'sin convocar'};
+  const L=I.sq.slice().sort((a,b)=>(pos?fit(b,pos)-fit(a,pos):0)||b.o-a.o);
+  pk={p:I.p,lu,tg:{k,i}};
+  $('#pkT').textContent=pos?POSN[pos]:`Suplente ${i+1}`;
+  const cc=cur&&I.sq.find(c=>c.id===cur);
+  $('#pkS').textContent=cc?`Ahora: ${cc.n}`:'Hueco vacío';
+  $('#pkL').innerHTML=L.map(c=>{const v=pos?fit(c,pos):-1;return `<button type="button" class="pkr" data-pk="${c.id}"${c.id===cur?' aria-current="true"':''}><img src="${esc(cardImg(c.id))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='icons/player.svg'"><span class="o ${tier(c.o)}">${c.o}</span><span class="n">${esc(c.n)}<small>${esc(c.pos)} · ${where(c.id)}${pos?` · <span class="ft${v>=2?'':' no'}">${v===3?'su posición':v===2?'también juega ahí':v===1?'posición parecida':'fuera de su posición'}</span>`:''}</small></span></button>`}).join('');
+  $('#pkOut').hidden=!cur;
+  $('#pkd').showModal();
+}
+$('#pkL').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b||!pk)return;const p=pk.p,L=place(pk.lu,pk.tg,Number(b.dataset.pk));$('#pkd').close();saveLu(p,L)});
+$('#pkOut').addEventListener('click',()=>{if(!pk)return;const p=pk.p,L=place(pk.lu,pk.tg,0);$('#pkd').close();saveLu(p,L)});
+$('#pkNo').addEventListener('click',()=>$('#pkd').close());
+$('#pkd').addEventListener('close',()=>{pk=null});
+async function luAuto(){
+  const I=fichInfo();if(!I||!I.sq.length)return;
+  const lu=luOf(I.p),L=autoLu(I.sq,lu?lu.f:F0);
+  if(await saveLu(I.p,L))toast(`Alineación hecha con la ${L.f}: los mejores en su posición y siete suplentes.`);
+}
+document.addEventListener('change',e=>{
+  if(e.target.id!=='luF')return;
+  const I=fichInfo(),f=e.target.value;if(!I||!I.sq.length||!FORMS.some(x=>x[0]===f))return;
+  const lu=luOf(I.p);saveLu(I.p,lu?refit(lu,f,I.sq):autoLu(I.sq,f));
+});
 let qT;
 $('#q').addEventListener('input',()=>{clearTimeout(qT);qT=setTimeout(()=>{cardN=48;rGrid()},150)});
 for(const id of ['fPos','fNat','fTm','fTier','fMin','fMax','fSex','fSort','fOk'])$('#'+id).addEventListener(id==='fMin'||id==='fMax'?'input':'change',()=>{cardN=48;rGrid()});
@@ -1330,7 +1634,7 @@ function rBets(){
   const fb=fbOn(),st=acctSt(),I=S.mode==='loading'?null:betInfo(C);
   let hd='';
   if(S.mode==='loading')hd='<div class="empty">Conectando con la liga…</div>';
-  else if(!I)hd=`<div class="box lock"><svg class="coin" viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg><div><h2>Tus apuestas</h2><p>${st==='out'?'Entra con tu cuenta de Google y vincúlala a tu jugador en Mi perfil para apostar tus monedas. Las cuotas se pueden ver sin entrar.':'Para apostar, tu cuenta tiene que estar vinculada a tu jugador: hazlo en Mi perfil.'}</p>${st==='out'?'<button type="button" class="btn pri" data-act="login">Entrar con Google</button>':'<a class="btn" href="#perfil" style="display:inline-grid;place-items:center;text-decoration:none">Ir a Mi perfil</a>'}</div></div>`;
+  else if(!I)hd=st==='out'?lockBox('Tus apuestas','Entra con tu cuenta para apostar tus monedas. Las cuotas se pueden ver sin entrar.'):st==='checking'?'<div class="empty">Comprobando tu cuenta…</div>':toPerfil('Tus apuestas',acctMsg('apostar'));
   let L=[];
   if(I){
     L=I.bets.map(b=>({b,r:settle(b,C)}));
@@ -1362,9 +1666,9 @@ const bdlg=$('#bdlg');
 function slipUpd(){if(!slip)return;const v=Number($('#bAmt').value);$('#bO').textContent=odf(slip.o);$('#bWin').textContent=Number.isInteger(v)&&v>0?`${cn(Math.floor(v*slip.o/100))} monedas`:'—'}
 function openBet(key){
   const [id,k,s]=key.split('|');
-  if(needLogin()){ask('Para apostar entra con tu cuenta de Google. Solo pueden apostar los jugadores que el organizador haya confirmado.','Entrar con Google').then(ok=>ok&&signIn()).then(ok=>ok&&waitAcct().then(()=>true)).then(ok=>{if(ok&&myP()!=null)openBet(key)});return}
+  if(needLogin()){ask('Para apostar entra con tu cuenta. Si todavía no tienes, créala en un momento con el código de la liga.','Entrar').then(ok=>{if(ok)location.hash='entrar'});return}
   if(fbOn()&&S.user&&acctSt()==='checking'){toast('Un momento: comprobando tu cuenta.');return}
-  if(fbOn()&&myP()==null){ask(acctSt()==='pending'?'Tu solicitud todavía no está confirmada. Cuando el organizador la apruebe podrás apostar.':acctSt()==='old'?'Las apuestas todavía no están activadas: el organizador tiene que publicar las reglas nuevas en Firebase.':'Para apostar, primero di quién eres en Mi perfil y espera a que el organizador lo confirme.','Ir a Mi perfil').then(ok=>{if(ok)location.hash='perfil'});return}
+  if(fbOn()&&myP()==null){ask(acctMsg('apostar'),'Ir a Mi perfil').then(ok=>{if(ok)location.hash='perfil'});return}
   const C=S.C,I=betInfo(C);if(!I)return;
   const x=bMatch(id,C,model(C)),o=markets(x).find(m=>m.k===k)?.opts.find(q=>q[0]===s);
   if(!o){toast('Esa apuesta ya no está disponible.');return}
@@ -1439,9 +1743,9 @@ function setStatus(){
   let t,c,info;
   if(S.mode==='loading'){t=S.slow?'Sin conexión':'Conectando…';c='#ffd21f';info='Conectando con los resultados guardados…'}
   else if(S.mode==='shared'&&S.backend==='fb'){
-    const st=acctSt(),p=myP(),em=S.user&&S.user.email;
+    const st=acctSt(),p=myP(),em=S.user&&S.user.email,nm=p!=null&&uname(p)?'@'+uname(p):em;
     t=S.slow?'Puede no estar al día':!S.user?'Compartido':st==='checking'?'Comprobando…':S.canWrite?'Puedes editar':'Solo lectura';c=S.dbErr?'#ff7b7b':'#4fd38a';
-    info='Los resultados se guardan en la nube y todos veis la misma liga al momento. '+(!S.user?'Para apuntar resultados y ver tu perfil, entra con tu cuenta de Google.':st==='checking'?`Has entrado como ${em}.`:p!=null?`Has entrado como ${em} (${P[p]}${S.acct.admin?', organizador':''}).`:S.acct.admin?`Has entrado como ${em} (organizador).`:st==='old'?(S.canWrite?`Has entrado como ${em}.`:`La cuenta ${em} no tiene permiso para editar: pídeselo al organizador.`):`Has entrado como ${em}. Para apuntar resultados, di quién eres en Mi perfil.`)}
+    info='Los resultados se guardan en la nube y todos veis la misma liga al momento. '+(!S.user?'Para apuntar resultados y ver tu perfil, entra con tu cuenta.':st==='checking'?`Has entrado como ${em}.`:p!=null?`Has entrado como ${nm} (${P[p]}${S.acct.admin?', organizador':''}).`:S.acct.admin?`Has entrado como ${em} (organizador).`:st==='old'?(S.canWrite?`Has entrado como ${em}.`:`La cuenta ${em} no tiene permiso para editar: pídeselo al organizador.`):`Has entrado como ${em}. Para apuntar resultados, termina de crear tu cuenta en Mi perfil.`)}
   else if(S.mode==='shared'){t=!S.canWrite?'Solo lectura':S.slow?'Puede no estar al día':'Compartido';c=S.dbErr?'#ff7b7b':'#4fd38a';info=S.canWrite?'Los resultados se guardan con la página: todos los que la abren ven la misma liga y los cambios aparecen al momento.':'Puedes ver la liga, pero solo el organizador y los colaboradores pueden apuntar resultados.'}
   else{t='En este navegador';c='#9fb0a5';info='Los resultados se guardan en este navegador y siguen ahí al recargar o cerrar la página. Usa la copia de seguridad para pasarlos a otro dispositivo.'}
   const el=$('#status');el.innerHTML=`<span>${t}</span>`;el.title=t;el.style.setProperty('--dot',c);
@@ -1449,11 +1753,11 @@ function setStatus(){
   for(const id of ['bkLoad','reset'])$('#'+id).disabled=!canEdit();
   const fb=S.backend==='fb'&&S.mode==='shared',ab=$('#authBtn');
   $('.top').classList.toggle('fb',fb);ab.hidden=!fb;
-  if(fb){ab.innerHTML=S.user?'<span class="l">Cerrar sesión</span><span class="s">Salir</span>':'<span class="l">Entrar con Google</span><span class="s">Entrar</span>';ab.title=S.user?`Sesión iniciada: ${S.user.email}`:'Entrar con Google para ver tu perfil y apuntar resultados'}
+  if(fb){ab.innerHTML=S.user?'<span class="l">Cerrar sesión</span><span class="s">Salir</span>':'<span class="l">Entrar</span><span class="s">Entrar</span>';ab.title=S.user?`Sesión iniciada: ${S.user.email}`:'Entra con tu cuenta (o créala) para ver tu perfil y apuntar resultados'}
 }
 function render(){
   const C=S.C=compute();C.sa=statAgg(C);
-  rHome(C);rTable(C);rJor(C);rRes(C);rStats(C);rPO(C);rPerfil(C);rFich();rBets();setStatus();drawEvo();
+  rHome(C);rTable(C);rJor(C);rRes(C);rStats(C);rPO(C);rPerfil(C);rAcc();rAdmin();rFich();rBets();setStatus();drawEvo();
   if(C.champ!=null&&!S.partied&&['inicio','playoff'].includes(view())){S.partied=true;setTimeout(party,350)}
 }
 
@@ -1554,9 +1858,9 @@ function syncPen(){
 }
 $('#et').addEventListener('change',()=>{if(cur&&!$('#et').disabled)cur.et=$('#et').checked});
 function openM(id){
-  if(needLogin()){ask('Para apuntar resultados entra con tu cuenta de Google. Solo pueden editar los jugadores que el organizador haya confirmado.','Entrar con Google').then(ok=>ok&&signIn()).then(ok=>ok&&waitAcct().then(()=>true)).then(ok=>{if(ok&&!needLogin())openM(id)});return}
+  if(needLogin()){ask('Para apuntar resultados entra con tu cuenta. Si todavía no tienes, créala en un momento con el código de la liga.','Entrar').then(ok=>{if(ok)location.hash='entrar'});return}
   if(fbOn()&&S.user&&acctSt()==='checking'){toast('Un momento: comprobando tu cuenta.');return}
-  if(needLink()){ask(acctSt()==='pending'?'Tu solicitud todavía no está confirmada. Cuando el organizador la apruebe podrás apuntar resultados.':'Para apuntar resultados, primero di quién eres en Mi perfil y espera a que el organizador lo confirme.','Ir a Mi perfil').then(ok=>{if(ok)location.hash='perfil'});return}
+  if(needLink()){ask(acctMsg('apuntar resultados'),'Ir a Mi perfil').then(ok=>{if(ok)location.hash='perfil'});return}
   if(!canEdit()){toast(S.mode==='loading'?'Un momento: conectando con los resultados guardados.':'Solo lectura: no puedes apuntar resultados.');return}
   const C=S.C;let h,a,title,sub,po=false,r,lh='Local',la='Visitante';
   if(MB[id]){const m=MB[id];h=m.h;a=m.a;r=S.res[id];title=`Jornada ${m.r}`;sub=`${m.r<=5?'Ida':'Vuelta'} · partido ${m.n} de 3`}
@@ -1736,9 +2040,12 @@ function ask(msg,okLabel){
 }
 
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-m],[data-jump],[data-pick],[data-party],[data-del],[data-st],[data-act],[data-buy],[data-sell],[data-bet],[data-bj],[data-bq],[data-bcancel],[data-block],[data-bopen],[data-snone]');if(!t)return;
+  const t=e.target.closest('[data-m],[data-jump],[data-pick],[data-party],[data-del],[data-st],[data-act],[data-buy],[data-sell],[data-bet],[data-bj],[data-bq],[data-bcancel],[data-block],[data-bopen],[data-snone],[data-am],[data-slot],[data-lu]');if(!t)return;
   const ds=t.dataset;
-  if(ds.act)act(ds.act,t);
+  if(ds.am){S.am=ds.am;rAcc()}
+  else if(ds.slot)openPk(ds.slot);
+  else if(ds.lu==='auto')luAuto();
+  else if(ds.act)act(ds.act,t);
   else if(ds.buy)buy(Number(ds.buy));
   else if(ds.sell)sell(Number(ds.sell));
   else if(ds.bet)openBet(ds.bet);
@@ -1779,16 +2086,20 @@ $('#reset').addEventListener('click',async()=>{
 });
 
 function view(){const v=location.hash.slice(1);return VIEWS.includes(v)?v:'inicio'}
+let lastV=null;
 function route(){
-  const v=view();
+  const v=view(),cv=v==='entrar'||v==='admin'?'perfil':v;
+  if(v==='entrar'&&lastV&&lastV!=='entrar')S.back=lastV;
+  if(lastV==='entrar'&&v!=='entrar'){S.am='login';rAcc()}
+  lastV=v;
   for(const x of VIEWS)$('#v-'+x).hidden=x!==v;
-  document.querySelectorAll('.tabs a,.hpf').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.querySelectorAll('.tabs a,.hpf').forEach(a=>a.dataset.v===cv?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   window.scrollTo(0,0);
   if(v==='fichajes')rFich();
   if(S.C&&S.C.champ!=null&&!S.partied&&(v==='inicio'||v==='playoff')){S.partied=true;setTimeout(party,350)}
 }
 addEventListener('hashchange',route);
-addEventListener('storage',e=>{if(e.key===KEY&&S.mode==='local'){S.res=lsLoad();render()}if(e.key===ECOL&&!fbOn()){S.eco=ecoLoad();render()}if(e.key===SQL&&!fbOn()){S.squads=squadsLoad();render()}if(e.key===BTL&&!fbOn()){S.bets=betsLoad();render()}if(e.key===STK&&!fbOn()){S.stats=statsLoad();render()}});
+addEventListener('storage',e=>{if(e.key===KEY&&S.mode==='local'){S.res=lsLoad();render()}if(e.key===ECOL&&!fbOn()){S.eco=ecoLoad();render()}if(e.key===SQL&&!fbOn()){S.squads=squadsLoad();render()}if(e.key===BTL&&!fbOn()){S.bets=betsLoad();render()}if(e.key===STK&&!fbOn()){S.stats=statsLoad();render()}if(e.key===LUL&&!fbOn()){S.lus=lusLoad();render()}});
 
 async function connectFirebase(cfg){
   S.mode='loading';S.backend='fb';S.canWrite=false;render();
@@ -1802,7 +2113,10 @@ async function connectFirebase(cfg){
     FB={fs,au,fdb:fs.getFirestore(fa),auth:au.getAuth(fa)};
     if(EMU){fs.connectFirestoreEmulator(FB.fdb,EMU.host,EMU.fs);au.connectAuthEmulator(FB.auth,`http://${EMU.host}:${EMU.auth}`,{disableWarnings:true});window.__fifa={FB,S}}
     S.eco={...ECO0};
-    au.onAuthStateChanged(FB.auth,u=>{S.user=u?{email:u.email||'tu cuenta',uid:u.uid,name:u.displayName||''}:null;watchAcct(u)});
+    FB.auth.languageCode='es';
+    au.onAuthStateChanged(FB.auth,u=>{S.user=u?{email:u.email||'tu cuenta',uid:u.uid,name:u.displayName||'',pw:u.providerData.some(x=>x&&x.providerId==='password')}:null;watchAcct(u)});
+    // Dueño y nombre de usuario de cada jugador: es público y sirve para saber qué jugadores están libres.
+    fs.onSnapshot(fs.collection(FB.fdb,'claims'),s=>{const o={};s.forEach(d=>{const p=P.indexOf(d.id),v=d.data();if(p>=0&&v&&typeof v.u==='string')o[p]={u:v.u,n:typeof v.n==='string'?v.n.slice(0,20):'',t:Number(v.t)||0}});S.claims=o;S.claimsErr=false;updAcct()},()=>{S.claimsErr=true;updAcct()});
     fs.onSnapshot(R('config','economy'),s=>{S.eco=cleanEco(s.exists()?s.data():null);render()},()=>{});
     fs.onSnapshot(fs.collection(FB.fdb,'locks'),s=>{S.locks=new Set(s.docs.map(d=>d.id));render()},()=>{});
     fs.onSnapshot(fs.collection(FB.fdb,'stats'),s=>{const o={};s.forEach(d=>{const v=cleanStat(d.id,d.data());if(v)o[d.id]=v});S.stats=o;render()},()=>{});
@@ -1822,10 +2136,8 @@ async function connectFirebase(cfg){
   }
 }
 const R=(...a)=>FB.fs.doc(FB.fdb,...a);
-// Al entrar: ¿es el organizador?, ¿a qué jugador está vinculada la cuenta?, ¿tiene una solicitud pendiente?
-let unA=[],unMv=null,mvP=null,acctWait=[];
-const acctOk=()=>!!S.user&&acctSt()!=='checking';
-const waitAcct=()=>new Promise(r=>{if(acctOk())return r();acctWait.push(r);setTimeout(r,8000)});
+// Al entrar: ¿es el organizador? y ¿qué jugador tiene la cuenta? (members/{uid}; claims dice si sigue siendo suyo).
+let unA=[],unMv=null,mvP=null;
 function stopAcct(){unA.forEach(f=>f());unA=[];if(unMv)unMv();unMv=null;mvP=null}
 async function watchAcct(u){
   stopAcct();S.acct=A0();updAcct();
@@ -1835,23 +2147,21 @@ async function watchAcct(u){
   if(FB.auth.currentUser!==u)return;
   const a=S.acct;a.admin=admin;
   unA.push(fs.onSnapshot(R('members',u.uid),s=>{a.mem=s.exists()?cleanMem(s.data()):null;a.old=false;updAcct()},e=>{if(e&&e.code==='permission-denied')a.old=true;else a.mem=null;updAcct()}));
-  unA.push(fs.onSnapshot(R('requests',u.uid),s=>{a.req=s.exists()?cleanReq(s.data(),u.uid):null;updAcct()},()=>{a.req=null;updAcct()}));
   if(admin){
-    unA.push(fs.onSnapshot(fs.collection(FB.fdb,'requests'),s=>{a.reqs=s.docs.map(d=>cleanReq(d.data(),d.id)).filter(Boolean).sort((x,y)=>x.t-y.t);updAcct()},()=>{}));
     unA.push(fs.onSnapshot(fs.collection(FB.fdb,'members'),s=>{a.mems=s.docs.map(d=>{const m=cleanMem(d.data());return m&&{...m,uid:d.id}}).filter(Boolean);updAcct()},()=>{}));
+    unA.push(fs.onSnapshot(R('secret','code'),s=>{const c=s.exists()?s.data().c:'';a.code=typeof c==='string'?c:'';updAcct()},()=>{a.code=null;updAcct()}));
   }
 }
 function updAcct(){
-  const a=S.acct,p=a.mem?a.mem.p:null;
-  if(p!==mvP){if(unMv)unMv();unMv=null;a.moves=[];a.squad=[];a.bets=[];mvP=p;
+  const a=S.acct,p=acctSt()==='linked'?a.mem.p:null;
+  if(p!==mvP){if(unMv)unMv();unMv=null;a.moves=[];a.squad=[];a.lu=null;a.bets=[];mvP=p;
     if(p!=null){
       const u1=FB.fs.onSnapshot(FB.fs.collection(FB.fdb,'private',P[p],'moves'),s=>{a.moves=s.docs.map(d=>cleanMove(d.data())).filter(Boolean);render()},()=>{});
-      const u2=FB.fs.onSnapshot(R('private',P[p],'squad','main'),s=>{a.squad=s.exists()?cleanSquad(s.data().cards):[];render()},()=>{});
+      const u2=FB.fs.onSnapshot(R('private',P[p],'squad','main'),s=>{const d=s.exists()?s.data():null;a.squad=cleanSquad(d&&d.cards);a.lu=d&&d.f?{f:d.f,xi:d.xi,bn:d.bn}:null;render()},()=>{});
       const u3=FB.fs.onSnapshot(FB.fs.collection(FB.fdb,'private',P[p],'bets'),s=>{a.bets=s.docs.map(d=>cleanBet(d.data({serverTimestamps:'estimate'}),d.id)).filter(Boolean);render()},()=>{});
       unMv=()=>{u1();u2();u3()};
     }}
   S.canWrite=!!S.user&&(a.admin||p!=null||a.old);
-  if(acctOk()){const w=acctWait;acctWait=[];w.forEach(f=>f())}
   render();
 }
 async function fbTry(fn,ok){
@@ -1859,22 +2169,154 @@ async function fbTry(fn,ok){
   catch(e){toast(e&&e.code==='permission-denied'?'Firebase no lo ha permitido: revisa que las reglas nuevas estén publicadas.':'No se pudo guardar. Revisa la conexión e inténtalo de nuevo.');return false}
 }
 async function act(k,el){
-  if(k==='login'){signIn();return}
+  if(k==='google'){if(await signIn()&&view()==='entrar')location.hash=backTo();return}
   if(!FB||!S.user)return;
-  const a=S.acct,uid=el.dataset.uid,fs=FB.fs;
-  if(k==='claim'){const i=Number(el.dataset.p);fbTry(()=>fs.setDoc(R('requests',S.user.uid),{p:P[i],email:FB.auth.currentUser.email||'',name:S.user.name.slice(0,80),t:Date.now()}),`Solicitud enviada: falta que el organizador confirme que eres ${P[i]}.`)}
-  else if(k==='unclaim')fbTry(()=>fs.deleteDoc(R('requests',S.user.uid)),'Solicitud cancelada.');
-  else if(k==='approve'){
-    const r=a.reqs.find(x=>x.uid===uid);if(!r)return;
+  if(k==='logout'){logout();return}
+  const a=S.acct,fs=FB.fs;
+  if(k==='release'&&a.admin){
+    const i=Number(el.dataset.p),c=S.claims&&S.claims[i],ms=a.mems.filter(m=>m.p===i);
+    if(!await ask(`¿Liberar a ${P[i]}${c?` (@${c.n})`:''}? Esa cuenta dejará de ser ${P[i]}: no verá su perfil ni podrá apuntar resultados hasta que vuelva a elegir jugador con el código de la liga. Las monedas, los fichajes y las apuestas se quedan con ${P[i]}.`,'Liberar'))return;
     const b=fs.writeBatch(FB.fdb);
-    for(const m of a.mems)if(m.p===r.p&&m.uid!==uid)b.delete(R('members',m.uid));
-    b.set(R('members',uid),{p:P[r.p],email:r.email,t:Date.now()});b.delete(R('requests',uid));
-    fbTry(()=>b.commit(),`Hecho: ${r.email} es ${P[r.p]}.`);
+    if(c){b.delete(R('claims',P[i]));if(c.n)b.delete(R('names',c.n.toLowerCase()))}
+    for(const m of ms)b.delete(R('members',m.uid));
+    fbTry(()=>b.commit(),`${P[i]} está libre: ya se puede crear su cuenta.`);
   }
-  else if(k==='reject'){const r=a.reqs.find(x=>x.uid===uid);fbTry(()=>fs.deleteDoc(R('requests',uid)),r?`Solicitud de ${r.email} rechazada.`:'Solicitud rechazada.')}
-  else if(k==='unlink'){const m=a.mems.find(x=>x.uid===uid);if(!m)return;
-    if(await ask(`¿Desvincular ${m.email} de ${P[m.p]}? Dejará de ver su perfil y de poder apuntar resultados hasta que vuelvas a aprobarlo.`,'Desvincular'))fbTry(()=>fs.deleteDoc(R('members',uid)),`${m.email} ya no está vinculado a ${P[m.p]}.`)}
 }
+async function logout(){
+  if(!FB||!S.user)return;
+  const p=myP(),n=p!=null&&uname(p)?'@'+uname(p):S.user.email;
+  if(await ask(`¿Cerrar la sesión de ${n}? Seguirás viendo la liga, pero no tu perfil, y no podrás apuntar resultados.`,'Cerrar sesión'))FB.au.signOut(FB.auth);
+}
+// ----- Cuentas propias: correo y contraseña (o Google), con el código de la liga y sin que nadie tenga que confirmarlas -----
+const backTo=()=>{const b=S.back;S.back=null;return b&&!['inicio','entrar'].includes(b)?b:'perfil'};
+async function persist(rem){
+  try{localStorage.setItem(REM,rem?'1':'0')}catch(e){}
+  if(FB)try{await FB.au.setPersistence(FB.auth,rem?FB.au.browserLocalPersistence:FB.au.browserSessionPersistence)}catch(e){}
+}
+function authErr(e){
+  const c=e&&e.code||'';
+  return ({'auth/email-already-in-use':'Ya hay una cuenta con ese correo. Entra con ella o recupera la contraseña.',
+    'auth/invalid-email':'Ese correo no es válido.','auth/missing-email':'Escribe tu correo.','auth/missing-password':'Escribe la contraseña.',
+    'auth/weak-password':'La contraseña es demasiado débil: usa 8 caracteres o más.',
+    'auth/operation-not-allowed':'Las cuentas con correo y contraseña todavía no están activadas: el organizador tiene que activarlas en Firebase.',
+    'auth/too-many-requests':'Demasiados intentos seguidos. Espera unos minutos y vuelve a probar.',
+    'auth/invalid-credential':'El correo o la contraseña no son correctos.','auth/wrong-password':'El correo o la contraseña no son correctos.','auth/user-not-found':'El correo o la contraseña no son correctos.',
+    'auth/user-disabled':'Esta cuenta está desactivada. Habla con el organizador.',
+    'auth/network-request-failed':'Sin conexión. Revisa internet e inténtalo de nuevo.',
+    'auth/requires-recent-login':'Por seguridad, cierra la sesión y vuelve a entrar antes de hacer este cambio.'})[c]||'No se pudo completar. Inténtalo de nuevo.';
+}
+async function nameFree(n){try{return !(await FB.fs.getDoc(R('names',n.toLowerCase()))).exists()}catch(e){return true}}
+// Crea a la vez la cuenta de jugador (members), el dueño del jugador (claims) y el nombre de usuario (names).
+function claimBatch(u,p,n,code){
+  const b=FB.fs.writeBatch(FB.fdb),t=Date.now();
+  b.set(R('members',u.uid),{p:P[p],email:u.email||'',c:String(code||''),t});
+  b.set(R('claims',P[p]),{u:u.uid,n,t});
+  b.set(R('names',n.toLowerCase()),{u:u.uid,p:P[p],t});
+  return b.commit();
+}
+// Explica por qué Firebase no dejó crear la cuenta.
+async function claimFail(e,p,n,code=true){
+  if(!e||e.code!=='permission-denied')return 'No se pudo guardar. Revisa la conexión e inténtalo de nuevo.';
+  if(S.claimsErr)return RULESMSG;
+  try{if((await FB.fs.getDoc(R('claims',P[p]))).exists())return `${P[p]} ya tiene cuenta. Si es la tuya, entra con ella; si no, habla con el organizador.`}catch(x){return RULESMSG}
+  if(!await nameFree(n))return 'Ese nombre de usuario ya está cogido: elige otro.';
+  return code?'El código de la liga no es correcto (o el organizador todavía no lo ha guardado). Pídeselo otra vez al organizador.':'Firebase no lo ha permitido. Habla con el organizador.';
+}
+const ACCS={
+  async login(v,fail,f){
+    const em=v('email'),pw=v('pass');
+    if(!EMRX.test(em))return fail('Escribe el correo de tu cuenta.');
+    if(!pw)return fail('Escribe tu contraseña.');
+    await persist(v('rem'));
+    try{await FB.au.signInWithEmailAndPassword(FB.auth,em,pw)}catch(e){return fail(authErr(e))}
+    f.reset();location.hash=backTo();
+  },
+  async signup(v,fail,f){
+    const n=v('user'),em=v('email'),pw=v('pass'),code=v('code'),p=v('p')===''?-1:Number(v('p'));
+    if(!NRX.test(n))return fail(NMSG);
+    if(!EMRX.test(em))return fail('Escribe un correo válido: sirve para recuperar la contraseña.');
+    if(pw.length<8)return fail('La contraseña tiene que tener 8 caracteres como mínimo.');
+    if(pw!==v('pass2'))return fail('Las dos contraseñas no coinciden.');
+    if(!code)return fail('Escribe el código de la liga: te lo pasa el organizador.');
+    if(p<0)return fail('Elige qué jugador eres.');
+    if(S.claimsErr)return fail(RULESMSG);
+    if(S.claims&&S.claims[p])return fail(`${P[p]} ya tiene cuenta. Si es la tuya, entra con ella; si no, habla con el organizador.`);
+    if(!await nameFree(n))return fail('Ese nombre de usuario ya está cogido: elige otro.');
+    S.reg=true;updAcct();
+    try{
+      await persist(v('rem'));
+      let cred;try{cred=await FB.au.createUserWithEmailAndPassword(FB.auth,em,pw)}catch(e){return fail(authErr(e))}
+      try{await claimBatch(cred.user,p,n,code)}
+      catch(e){const m=await claimFail(e,p,n);try{await FB.au.deleteUser(cred.user)}catch(x){try{await FB.au.signOut(FB.auth)}catch(y){}}return fail(m)}
+      try{await FB.au.updateProfile(cred.user,{displayName:n})}catch(e){}
+      f.reset();location.hash='perfil';toast(`¡Cuenta creada! Ya eres ${P[p]} en la liga.`);
+    }finally{S.reg=false;updAcct()}
+  },
+  async complete(v,fail){
+    const u=FB.auth.currentUser;if(!u)return;
+    const n=v('user'),code=v('code'),p=v('p')===''?-1:Number(v('p'));
+    if(!NRX.test(n))return fail(NMSG);
+    if(!S.acct.admin&&!code)return fail('Escribe el código de la liga: te lo pasa el organizador.');
+    if(p<0)return fail('Elige qué jugador eres.');
+    if(S.claimsErr)return fail(RULESMSG);
+    if(S.claims&&S.claims[p])return fail(`${P[p]} ya tiene cuenta. Si es un error, habla con el organizador.`);
+    if(!await nameFree(n))return fail('Ese nombre de usuario ya está cogido: elige otro.');
+    try{await claimBatch(u,p,n,code)}catch(e){return fail(await claimFail(e,p,n))}
+    try{await FB.au.updateProfile(u,{displayName:n})}catch(e){}
+    toast(`¡Listo! Ya eres ${P[p]} en la liga.`);
+  },
+  async name0(v,fail){
+    const u=FB.auth.currentUser,p=S.acct.mem&&S.acct.mem.p;if(!u||p==null)return;
+    const n=v('user');if(!NRX.test(n))return fail(NMSG);
+    if(!await nameFree(n))return fail('Ese nombre de usuario ya está cogido: elige otro.');
+    const b=FB.fs.writeBatch(FB.fdb),t=Date.now();
+    b.set(R('claims',P[p]),{u:u.uid,n,t});b.set(R('names',n.toLowerCase()),{u:u.uid,p:P[p],t});
+    try{await b.commit()}catch(e){return fail(await claimFail(e,p,n,false))}
+    toast(`¡Hecho! Ahora eres @${n}.`);
+  },
+  async rename(v,fail){
+    const u=FB.auth.currentUser,p=myP(),c=p!=null&&S.claims&&S.claims[p];if(!u||!c)return;
+    const n=v('user');if(!NRX.test(n))return fail(NMSG);
+    if(n===c.n)return fail('Ese ya es tu nombre de usuario.');
+    const lo=n.toLowerCase(),old=c.n.toLowerCase(),b=FB.fs.writeBatch(FB.fdb),t=Date.now();
+    if(lo!==old){if(!await nameFree(n))return fail('Ese nombre de usuario ya está cogido: elige otro.');b.set(R('names',lo),{u:u.uid,p:P[p],t});b.delete(R('names',old))}
+    b.set(R('claims',P[p]),{u:u.uid,n,t});
+    try{await b.commit()}catch(e){return fail(e&&e.code==='permission-denied'?'No se pudo cambiar: puede que alguien acabe de coger ese nombre. Prueba con otro.':'No se pudo guardar. Revisa la conexión e inténtalo de nuevo.')}
+    try{await FB.au.updateProfile(u,{displayName:n})}catch(e){}
+    toast(`Hecho: ahora eres @${n}.`);
+  },
+  async pass(v,fail,f){
+    const u=FB.auth.currentUser;if(!u)return;
+    const cur=v('cur'),pw=v('pass');
+    if(!cur)return fail('Escribe tu contraseña actual.');
+    if(pw.length<8)return fail('La contraseña nueva tiene que tener 8 caracteres como mínimo.');
+    if(pw!==v('pass2'))return fail('Las dos contraseñas nuevas no coinciden.');
+    try{await FB.au.reauthenticateWithCredential(u,FB.au.EmailAuthProvider.credential(u.email,cur))}catch(e){const c=e&&e.code;return fail(c==='auth/invalid-credential'||c==='auth/wrong-password'?'La contraseña actual no es correcta.':authErr(e))}
+    try{await FB.au.updatePassword(u,pw)}catch(e){return fail(authErr(e))}
+    f.reset();const d=f.closest('details');if(d)d.open=false;toast('Contraseña cambiada.');
+  },
+  async reset(v,fail,f,okE){
+    const em=v('email');if(!EMRX.test(em))return fail('Escribe el correo de tu cuenta.');
+    try{await FB.au.sendPasswordResetEmail(FB.auth,em)}catch(e){if(!e||e.code!=='auth/user-not-found')return fail(authErr(e))}
+    okE.textContent=`Si hay una cuenta con ${em}, te llegará un correo con un enlace para poner una contraseña nueva. Mira también en la carpeta de spam.`;
+  },
+  async code(v,fail){
+    if(!S.acct.admin)return;
+    const c=v('code');if(c.length<4||c.length>40)return fail('El código tiene que tener de 4 a 40 caracteres.');
+    await fbTry(()=>FB.fs.setDoc(R('secret','code'),{c,t:Date.now()}),'Código guardado. Pásaselo a los jugadores para que creen su cuenta.');
+  }
+};
+document.addEventListener('submit',e=>{const f=e.target.closest&&e.target.closest('form[data-f]');if(!f||!ACCS[f.dataset.f])return;e.preventDefault();accSubmit(f)});
+async function accSubmit(f){
+  const err=f.querySelector('[data-err]'),okE=f.querySelector('[data-ok]'),btn=f.querySelector('button:not([type=button])');
+  const v=n=>{const el=f.elements[n];return !el?'':el.type==='checkbox'?el.checked:el.type==='password'?el.value:String(el.value||'').trim()};
+  const fail=m=>{err.textContent=m;return false};
+  err.textContent='';if(okE)okE.textContent='';
+  if(!FB){fail('Un momento: conectando con la liga.');return}
+  if(btn.disabled)return;btn.disabled=true;
+  try{await ACCS[f.dataset.f](v,fail,f,okE)}catch(e){fail('No se pudo completar. Inténtalo de nuevo.')}finally{btn.disabled=false}
+}
+document.addEventListener('change',e=>{if(e.target.id==='remT')persist(e.target.checked).then(()=>toast(e.target.checked?'Se recordará la sesión en este dispositivo.':'La sesión se cerrará al cerrar el navegador.'))});
 $('#ecoF').innerHTML=ECOK.map(([k,l,mn,mx])=>`<label${k==='cap'?' class="wide"':''}>${l}<input id="eco-${k}" type="number" inputmode="numeric" min="${mn}" max="${mx}" step="${mx>1000?500:1}"></label>`).join('');
 $('#ecoF').addEventListener('input',()=>{ecoDirty=true});
 $('#adjP').innerHTML=P.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
@@ -1893,15 +2335,12 @@ $('#adjSave').addEventListener('click',async()=>{
 });
 async function signIn(){
   if(!FB)return false;
-  try{await FB.au.signInWithPopup(FB.auth,new FB.au.GoogleAuthProvider());return true}
+  const r=document.querySelector('#acc input[name=rem]'),rem=r?r.checked:remPref();
+  try{await FB.au.signInWithPopup(FB.auth,new FB.au.GoogleAuthProvider())}
   catch(e){const c=e&&e.code||'';if(c!=='auth/popup-closed-by-user'&&c!=='auth/cancelled-popup-request')toast(c==='auth/unauthorized-domain'?'Este dominio no está autorizado en Firebase (Authentication › Configuración › Dominios autorizados).':c==='auth/popup-blocked'?'El navegador bloqueó la ventana de inicio de sesión. Permite las ventanas emergentes e inténtalo otra vez.':'No se pudo iniciar sesión. Inténtalo de nuevo.');return false}
+  await persist(rem);return true;
 }
-$('#authBtn').addEventListener('click',async()=>{
-  if(!FB)return;
-  if(!S.user){signIn();return}
-  if(await ask(`¿Cerrar la sesión de ${S.user.email}? Seguirás viendo la liga, pero no tu perfil, y no podrás apuntar resultados.`,'Cerrar sesión'))FB.au.signOut(FB.auth);
-});
-
+$('#authBtn').addEventListener('click',()=>{if(!FB)return;if(!S.user){location.hash='entrar';return}logout()});
 let installEvt=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -1937,7 +2376,7 @@ async function connect(){
   try{const u=await c.use('user');if(u&&typeof u.can==='function'){const w=await u.can('data.write');if(w===false){S.canWrite=false;render()}}}catch(e){}
 }
 
-S.eco=ecoLoad();S.squads=squadsLoad();S.bets=betsLoad();S.stats=statsLoad();
+S.eco=ecoLoad();S.squads=squadsLoad();S.bets=betsLoad();S.stats=statsLoad();S.lus=lusLoad();
 render();route();connect();
 }
 </script>

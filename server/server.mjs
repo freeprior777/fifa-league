@@ -34,7 +34,8 @@ function cupo(uid) {
 function devolver(uid) { total = Math.max(0, total - 1); porCuenta.set(uid, Math.max(0, (porCuenta.get(uid) || 1) - 1)); }
 
 // ¿Quién llama? Se pregunta a Firestore con el token de la propia persona: si el token no es válido Firestore lo rechaza,
-// y sus reglas dicen si la cuenta está confirmada como jugador (members/{uid}) o es el organizador (admin/check).
+// y sus reglas dicen si la cuenta tiene jugador (members/{uid}, y claims/{jugador} dice que sigue siendo suyo)
+// o es el organizador (admin/check).
 async function quien(token) {
   const partes = token.split('.');
   if (partes.length !== 3) return null;
@@ -48,7 +49,15 @@ async function quien(token) {
   if (m.status === 200) {
     const j = await m.json().catch(() => ({}));
     const jugador = j.fields && j.fields.p && j.fields.p.stringValue;
-    if (jugador) return { uid, quien: jugador };
+    if (jugador) {
+      // claims es público. Si da 403 son las reglas de antes de las cuentas propias, que no lo tenían.
+      const c = await doc(`claims/${encodeURIComponent(jugador)}`);
+      if (c.status === 403) return { uid, quien: jugador };
+      if (c.status === 200) {
+        const k = await c.json().catch(() => ({}));
+        if (k.fields && k.fields.u && k.fields.u.stringValue === uid) return { uid, quien: jugador };
+      }
+    }
   }
   const a = await doc('admin/check');
   if (a.status === 200 || a.status === 404) return { uid, quien: 'organizador' };
@@ -88,7 +97,7 @@ async function leerFoto(req, res) {
   let u;
   try { u = await quien(token); } catch { return enviar(res, 503, { error: 'No se pudo comprobar tu cuenta. Inténtalo de nuevo.' }); }
   if (!u) return enviar(res, 401, { error: 'Tu sesión ha caducado: vuelve a entrar con Google.' });
-  if (!u.quien) return enviar(res, 403, { error: 'Solo los jugadores confirmados y el organizador pueden leer fotos.' });
+  if (!u.quien) return enviar(res, 403, { error: 'Solo los jugadores con cuenta y el organizador pueden leer fotos.' });
   let d;
   try { d = JSON.parse(await cuerpo(req)); } catch (e) { return enviar(res, e.status || 400, { error: e instanceof ErrorLector ? e.message : 'No se ha recibido bien la foto.' }); }
   const img = d && typeof d.imagen === 'string' ? d.imagen : '', tipo = d && d.tipo;
