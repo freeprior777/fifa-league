@@ -237,6 +237,46 @@ h2{font-size:32px;line-height:1.05;margin:0 0 14px}
 .rules p{margin:6px 0}
 .key{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--pitch);margin-right:8px;vertical-align:-1px}
 
+.pfh{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.pfh h2{font-size:44px;line-height:1;margin:0}
+.pfh p{margin:4px 0 0;color:var(--mut)}
+.box{border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,28px)}
+.box h2{margin-bottom:6px}
+.box p{margin:0 0 16px;color:var(--mut);max-width:42em}
+.lock{display:flex;gap:20px;align-items:center}
+.lock .coin{width:72px;height:72px}
+@media(max-width:520px){.lock{flex-direction:column;align-items:flex-start}}
+.coin{width:44px;height:44px;flex:none}
+.wal{border-radius:18px;background:var(--deep);color:#fff;padding:20px 22px}
+.wal small{font-size:14px;font-weight:700;color:var(--gold)}
+.bal{display:flex;align-items:center;gap:12px;margin:6px 0 8px;font:italic 800 clamp(52px,7vw,76px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.wal p{margin:0;color:rgba(255,255,255,.85);font-size:15px}
+.wal dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);font-size:15px}
+.wal dt{color:rgba(255,255,255,.82)}
+.wal dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.mv{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.mv b{font-weight:600}
+.mv small{display:block;color:var(--mut);font-size:13px}
+.amt{font:italic 800 22px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.amt.up{color:var(--win)}.amt.dn{color:var(--los)}
+.seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
+.seat{display:flex;align-items:center;gap:10px;height:56px;padding:0 14px 0 10px;border-radius:14px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font:700 20px/1 "Barlow Condensed",sans-serif;text-align:left}
+.seat:hover{border-color:var(--pitch);background:color-mix(in srgb,var(--pitch) 8%,transparent)}
+.adm{margin-top:clamp(28px,4vw,44px);border-top:2px solid var(--ink);padding-top:clamp(20px,3vw,32px)}
+.adm h3{font-size:24px;margin:0}
+.adm .g2>div>h3~h3{margin-top:26px}
+.adm .note{margin:4px 0 10px}
+#adjBox{margin-top:30px}
+.arow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.arow .who{font-size:18px;min-width:6.5em}
+.arow small{display:block;color:var(--mut);font-size:13px}
+.arow .sp{flex:1}
+@media(max-width:520px){.arow .sp{flex-basis:100%;height:0}}
+.frm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:12px}
+.frm label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+.frm input,.frm select{height:44px;width:100%;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;color:var(--ink)}
+.frm .wide{grid-column:1/-1}
+
 .champ{background:radial-gradient(ellipse at 25% 50%,#17673b,var(--deep) 72%);color:#fff}
 .champ .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(28px,4vw,56px)}
 .trophy{width:clamp(120px,17vw,200px);height:auto;aspect-ratio:120/140}
@@ -338,6 +378,8 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 <symbol id="i-resultados" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 6v12M6 10v4M17 10h2v4h-2"/></symbol>
 <symbol id="i-stats" viewBox="0 0 24 24"><path d="M3 21h18M6 21v-7M11 21V5M16 21v-10M21 21V9"/></symbol>
 <symbol id="i-playoff" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8M9 18h6"/></symbol>
+<symbol id="i-perfil" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="coin" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="url(#gold)"/><circle cx="20" cy="20" r="13.5" fill="none" stroke="#fff3c4" stroke-width="2" opacity=".7"/><path d="m20 11.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="#fff3c4"/></symbol>
 </defs>
 </svg>
 
@@ -350,6 +392,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 <a href="#resultados" data-v="resultados"><svg class="ic"><use href="#i-resultados"/></svg><span class="lg">Resultados</span><span class="sh">Partidos</span></a>
 <a href="#estadisticas" data-v="estadisticas"><svg class="ic"><use href="#i-stats"/></svg><span class="lg">Estadísticas</span><span class="sh">Stats</span></a>
 <a href="#playoff" data-v="playoff"><svg class="ic"><use href="#i-playoff"/></svg><span class="lg">Playoff</span><span class="sh">Playoff</span></a>
+<a href="#perfil" data-v="perfil"><svg class="ic"><use href="#i-perfil"/></svg><span class="lg">Mi perfil</span><span class="sh">Perfil</span></a>
 </nav>
 <span class="status" id="status" role="status"></span>
 <button type="button" class="authb" id="authBtn" hidden></button>
@@ -410,9 +453,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 <div class="ph"><div class="in"><div><h1>Estadísticas</h1><p>Líderes de la temporada, la ficha de cada jugador y cómo van sumando puntos jornada a jornada.</p></div></div></div>
 <div class="in sec">
 <div class="lead" id="leaders"></div>
-<h2 class="mt">Ficha de jugador</h2>
-<div class="pick" id="pick"></div>
-<div id="ficha"></div>
+<div class="empty mt" id="fichaNote"></div>
 <div class="g2 mt">
 <div><h2>Evolución de puntos</h2><div class="fig"><svg id="evo" role="img" aria-label="Puntos acumulados por jornada de cada jugador"></svg></div></div>
 <div><h2>Goles a favor y en contra</h2><div class="lg2"><span><i class="gf"></i>A favor</span><span><i class="gc"></i>En contra</span></div><div id="gbars"></div></div>
@@ -425,6 +466,39 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 <div class="ph"><div class="in"><div><h1>Playoff</h1><p id="poS"></p></div></div></div>
 <div class="in sec"><div class="bk" id="bk"></div><div id="stale"></div>
 <div class="rules"><p>Semifinales: 1º contra 4º y 2º contra 3º. Final: los dos ganadores. Todo a partido único: si hay empate, prórroga y penaltis. Figura como local el mejor clasificado.</p></div>
+</div>
+</section>
+
+<section id="v-perfil" hidden>
+<div class="ph"><div class="in"><div><h1>Mi perfil</h1><p id="pfSub"></p></div></div></div>
+<div class="in sec">
+<div id="pf"></div>
+<div class="adm" id="adm" hidden>
+<h2 id="admT">Panel del organizador</h2>
+<div class="g2">
+<div id="admL">
+<h3>Solicitudes</h3>
+<p class="note">Cuando alguien entra y dice qué jugador es, aparece aquí para que lo confirmes.</p>
+<div id="admReqs"></div>
+<h3>Cuentas vinculadas</h3>
+<p class="note">Cada jugador ve solo su perfil y puede apuntar resultados.</p>
+<div id="admSeats"></div>
+</div>
+<div>
+<h3>Recompensas</h3>
+<p class="note">Lo que gana cada jugador. Si las cambias, se recalculan las monedas de todos.</p>
+<div class="frm" id="ecoF"></div>
+<button type="button" class="btn pri" id="ecoSave">Guardar recompensas</button>
+<div id="adjBox">
+<h3>Dar o quitar monedas</h3>
+<p class="note">Para premios o sanciones; en negativo para quitar. Solo lo ve ese jugador.</p>
+<div class="frm"><label>Jugador<select id="adjP"></select></label><label>Monedas<input id="adjN" type="number" inputmode="numeric" step="500" placeholder="5000 o -2000"></label><label class="wide">Motivo<input id="adjT" maxlength="80" placeholder="Ej.: premio al gol de la jornada"></label></div>
+<button type="button" class="btn pri" id="adjSave">Aplicar</button>
+</div>
+</div>
+</div>
+</div>
+<div class="rules" id="ecoRules"></div>
 </div>
 </section>
 </main>
@@ -480,10 +554,16 @@ const M=[];
 for(let r=1;r<=10;r++)BERGER[(r-1)%5].forEach(([x,y],k)=>M.push({id:`j${pad(r)}-${k+1}`,r,n:k+1,h:r<=5?x:y,a:r<=5?y:x}));
 const MB=Object.fromEntries(M.map(m=>[m.id,m]));
 const PO={sf1:'Semifinal 1',sf2:'Semifinal 2',final:'Final'};
-const VIEWS=['inicio','clasificacion','jornadas','resultados','estadisticas','playoff'];
+const VIEWS=['inicio','clasificacion','jornadas','resultados','estadisticas','playoff','perfil'];
 const KEY='fifa-league-v1';
 const KL={v:'V',e:'E',d:'D'};
-const S={res:{},mode:'local',backend:'local',user:null,canWrite:true,slow:false,dbErr:false,filter:-1,pick:null,partied:false,C:null,raf:0};
+// Monedas de la liga (ficticias, sin dinero real): lo que gana cada jugador. El organizador puede cambiarlo.
+const ECO0={start:20000,win:5000,draw:3000,loss:1000,sf:7500,champ:15000};
+const ECOK=[['start','Presupuesto inicial'],['win','Victoria'],['draw','Empate'],['loss','Derrota'],['sf','Ganar una semifinal'],['champ','Ganar la final']];
+const ECOL='fifa-league-eco';
+// Cuenta de Google: mem = vínculo con un jugador (undefined mientras se comprueba), req = solicitud pendiente.
+const A0=()=>({mem:undefined,req:undefined,old:false,admin:false,reqs:[],mems:[],moves:[]});
+const S={res:{},mode:'local',backend:'local',user:null,canWrite:true,slow:false,dbErr:false,filter:-1,pick:null,partied:false,C:null,raf:0,eco:{...ECO0},acct:A0()};
 let db=null,FB=null;
 const FBV='12.6.0';
 
@@ -494,9 +574,16 @@ const lst=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];
 const av=(i,c='')=>`<span class="av ${c}" style="--c:${COL[i]};--t:${TX[i]}" aria-hidden="true">${AB[i]}</span>`;
 const canEdit=()=>S.canWrite&&S.mode!=='loading';
 const needLogin=()=>S.backend==='fb'&&S.mode==='shared'&&!S.user;
-const canTry=()=>canEdit()||needLogin();
+const fbOn=()=>S.backend==='fb'&&S.mode==='shared';
+function acctSt(){const a=S.acct;if(!S.user)return 'out';if(a.old)return 'old';if(a.mem===undefined)return 'checking';if(a.mem)return 'linked';if(a.req)return 'pending';return 'unlinked'}
+const myP=()=>fbOn()&&S.acct.mem?S.acct.mem.p:null;
+const needLink=()=>fbOn()&&!!S.user&&!S.acct.admin&&(acctSt()==='unlinked'||acctSt()==='pending');
+const canTry=()=>canEdit()||needLogin()||needLink();
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const okInt=v=>Number.isInteger(v)&&v>=0&&v<=99;
+const cn=n=>(n<0?'−':'')+String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const sgc=n=>n>0?'+'+cn(n):cn(n);
+const fd=t=>t>1e12?new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short'}):'';
 
 function clean(id,d){
   if(!d||typeof d!=='object'||!okInt(d.h)||!okInt(d.a))return null;
@@ -509,6 +596,27 @@ function clean(id,d){
 }
 function lsLoad(){try{const j=JSON.parse(localStorage.getItem(KEY)||'{}');const out={};if(j&&j.results&&typeof j.results==='object')for(const [k,v] of Object.entries(j.results)){const c=clean(k,v);if(c)out[k]=c}return out}catch(e){return {}}}
 function lsSave(){try{localStorage.setItem(KEY,JSON.stringify({v:1,results:S.res}))}catch(e){}}
+function cleanEco(d){const o={...ECO0};if(d&&typeof d==='object')for(const [k] of ECOK)if(Number.isInteger(d[k])&&d[k]>=0&&d[k]<=1e7)o[k]=d[k];return o}
+function ecoLoad(){try{return cleanEco(JSON.parse(localStorage.getItem(ECOL)||'null'))}catch(e){return {...ECO0}}}
+function cleanMem(d){const p=d?P.indexOf(d.p):-1;return p>=0?{p,email:typeof d.email==='string'?d.email:''}:null}
+function cleanReq(d,uid){const p=d?P.indexOf(d.p):-1;return p>=0?{uid,p,email:String(d.email||''),name:String(d.name||''),t:Number(d.t)||0}:null}
+function cleanMove(d){return d&&Number.isInteger(d.amount)&&d.amount?{amount:d.amount,note:typeof d.note==='string'?d.note.slice(0,80):'',t:Number(d.t)||0}:null}
+
+// Monedas de un jugador: presupuesto inicial + lo ganado en cada partido + ajustes privados del organizador.
+function wallet(C,p){
+  const E=S.eco,L=[],kn={v:'Victoria',e:'Empate',d:'Derrota'};
+  for(const q of C.st[p].seq)L.push({t:S.res[q.m.id].t,txt:`${kn[q.k]} ${q.f}-${q.c} ${q.home?'contra':'en casa de'} ${P[q.o]}`,sub:`Jornada ${q.m.r}`,amt:q.k==='v'?E.win:q.k==='e'?E.draw:E.loss,g:'liga'});
+  for(const t of [C.sf1,C.sf2,C.fin]){
+    if(!t.r||(t.h!==p&&t.a!==p))continue;
+    const home=t.h===p,won=(t.w==='h')===home,fin=t.id==='final',r=t.r;
+    const pen=r.ph!=null?` (penaltis ${home?r.ph:r.pa}-${home?r.pa:r.ph})`:'';
+    L.push({t:r.t,txt:`${won?(fin?'Campeón':'Victoria'):'Derrota'} ${home?r.h:r.a}-${home?r.a:r.h}${pen} contra ${P[home?t.a:t.h]}`,sub:PO[t.id],amt:won?(fin?E.champ:E.sf):E.loss,g:'po'});
+  }
+  if(myP()===p)for(const m of S.acct.moves)L.push({t:m.t,txt:m.note||'Ajuste del organizador',sub:'Ajuste del organizador',amt:m.amount,g:'aj'});
+  L.sort((a,b)=>b.t-a.t);
+  const sum=g=>L.filter(x=>x.g===g).reduce((s,x)=>s+x.amt,0);
+  return{L,liga:sum('liga'),po:sum('po'),aj:sum('aj'),total:E.start+L.reduce((s,x)=>s+x.amt,0)};
+}
 
 function compute(){
   const R=S.res;
@@ -611,8 +719,12 @@ function rStats(C){
   const card=(t,x,f)=>`<div class="lc"><small>${t}</small><b>${x?x.n:'—'}</b><span>${x?f(x.v):'Sin datos todavía'}</span></div>`;
   $('#leaders').innerHTML=card('Máximo goleador',top(s=>s.gf),v=>pl(v,'gol a favor','goles a favor'))+card('Mejor defensa',top(s=>s.gc/s.pj,true),v=>`${dec(v)} goles encajados por partido`)+card('Más victorias',top(s=>s.v),v=>pl(v,'victoria','victorias'))+card('Porterías a cero',top(s=>s.cs),v=>pl(v,'partido sin encajar','partidos sin encajar'))+card('Mejor racha',top(mws),v=>pl(v,'victoria seguida','victorias seguidas'))+
     `<div class="lc"><small>Mayor goleada</small><b>${big?`${P[big.m.h]} ${big.r.h}-${big.r.a} ${P[big.m.a]}`:'—'}</b><span>${big?`Jornada ${big.m.r} · diferencia de ${big.k[0]}`:'Sin datos todavía'}</span></div>`;
-  const p=S.pick??C.rk[0].i,s=C.st[p];
-  $('#pick').innerHTML=P.map((n,i)=>`<button type="button" class="pk" data-pick="${i}" aria-pressed="${i===p}">${av(i)}<span>${n}</span></button>`).join('');
+  $('#fichaNote').innerHTML=fbOn()?'Tu ficha personal (rachas, cara a cara, en casa y fuera) y tus monedas están en <a href="#perfil">Mi perfil</a>. Solo las ves tú.':'La ficha de cada jugador y sus monedas están en <a href="#perfil">Mi perfil</a>.';
+  const mg=Math.max(1,...C.st.map(x=>Math.max(x.gf,x.gc)));
+  $('#gbars').innerHTML=C.st.slice().sort((a,b)=>b.gf-a.gf||a.gc-b.gc).map(x=>`<div class="gb"><span class="who">${av(x.i)}${P[x.i]}</span><div class="trk"><i class="gf" style="width:${x.gf/mg*100}%"></i></div><b>${x.gf}</b><div class="trk"><i class="gc" style="width:${x.gc/mg*100}%"></i></div><b>${x.gc}</b></div>`).join('');
+}
+function fichaHTML(C,p){
+  const s=C.st[p];
   const recs=o=>{const t=o.v+o.e+o.d;return t?`${o.v}V ${o.e}E ${o.d}D · goles ${o.gf}-${o.gc}`:'Sin partidos'};
   const mt=q=>q?`${q.f}-${q.c} ${q.home?'contra':'en casa de'} ${P[q.o]} · J${q.m.r}`:'—';
   const bw=s.seq.filter(q=>q.k==='v').sort((a,b)=>(b.f-b.c)-(a.f-a.c)||b.f-a.f)[0];
@@ -621,10 +733,44 @@ function rStats(C){
   const kv=[['Puntos',s.pts],['Partidos',`${s.pj}<span>/10</span>`],['Puntos por partido',s.pj?dec(s.pts/s.pj):'—'],['% victorias',s.pj?Math.round(s.v*100/s.pj)+'%':'—'],['Goles a favor',s.gf],['Goles en contra',s.gc],['Diferencia',sg(s.dg)],['Porterías a cero',s.cs]];
   const ved=s.pj?['v','e','d'].filter(k=>s[k]).map(k=>`<i class="f${k}" style="flex:${s[k]}">${s[k]} ${KL[k]}</i>`).join(''):'<i class="fn">Sin partidos todavía</i>';
   const rows=P.map((_,o)=>o).filter(o=>o!==p).map(o=>{const h=s.vs[o];return `<tr><td class="l"><span class="who">${av(o)}${P[o]}</span></td><td>${h.pj}</td><td>${h.v}</td><td>${h.e}</td><td>${h.d}</td><td>${h.gf}-${h.gc}</td></tr>`}).join('');
-  $('#ficha').innerHTML=`<div class="fi"><div><div class="fhd">${av(p,'lg')}<div><h3>${P[p]}</h3><p>${s.pos}º en la clasificación${s.pos<=4?' · zona de playoff':''}</p></div></div><div class="kv">${kv.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div><div class="ved">${ved}</div><dl class="ln"><dt>Forma</dt><dd>${form(s)}</dd><dt>Racha</dt><dd>${streak}</dd><dt>En casa</dt><dd>${recs(s.hm)}</dd><dt>Fuera</dt><dd>${recs(s.aw)}</dd><dt>Mayor victoria</dt><dd>${mt(bw)}</dd><dt>Peor derrota</dt><dd>${mt(bl)}</dd></dl></div><div><h3 class="h3">Cara a cara</h3><div class="scroll"><table class="tb sm"><thead><tr><th class="l">Rival</th><th>PJ</th><th>V</th><th>E</th><th>D</th><th>Goles</th></tr></thead><tbody>${rows}</tbody></table></div></div></div>`;
-  const mg=Math.max(1,...C.st.map(x=>Math.max(x.gf,x.gc)));
-  $('#gbars').innerHTML=C.st.slice().sort((a,b)=>b.gf-a.gf||a.gc-b.gc).map(x=>`<div class="gb"><span class="who">${av(x.i)}${P[x.i]}</span><div class="trk"><i class="gf" style="width:${x.gf/mg*100}%"></i></div><b>${x.gf}</b><div class="trk"><i class="gc" style="width:${x.gc/mg*100}%"></i></div><b>${x.gc}</b></div>`).join('');
+  return `<div class="fi"><div><div class="kv">${kv.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div><div class="ved">${ved}</div><dl class="ln"><dt>Forma</dt><dd>${form(s)}</dd><dt>Racha</dt><dd>${streak}</dd><dt>En casa</dt><dd>${recs(s.hm)}</dd><dt>Fuera</dt><dd>${recs(s.aw)}</dd><dt>Mayor victoria</dt><dd>${mt(bw)}</dd><dt>Peor derrota</dt><dd>${mt(bl)}</dd></dl></div><div><h3 class="h3">Cara a cara</h3><div class="scroll"><table class="tb sm"><thead><tr><th class="l">Rival</th><th>PJ</th><th>V</th><th>E</th><th>D</th><th>Goles</th></tr></thead><tbody>${rows}</tbody></table></div></div></div>`;
 }
+function profHTML(C,p){
+  const s=C.st[p],w=wallet(C,p),fb=fbOn();
+  const mv=x=>`<div class="mv"><div><b>${esc(x.txt)}</b><small>${esc([x.sub,fd(x.t)].filter(Boolean).join(' · '))}</small></div><span class="amt ${x.amt<0?'dn':'up'}">${sgc(x.amt)}</span></div>`;
+  return `<div class="pfh">${av(p,'lg')}<div><h2>${P[p]}</h2><p>${s.pj?`${s.pos}º en la clasificación${s.pos<=4?' · zona de playoff':''}`:'Todavía sin partidos'}</p></div></div>`+
+    `<div class="g2"><div class="wal"><small>${fb?'Tus monedas':'Monedas'}</small><div class="bal"><svg class="coin" viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg>${cn(w.total)}</div><p>Servirán para fichar y apostar cuando lleguen esas secciones.</p>`+
+    `<dl><dt>Presupuesto inicial</dt><dd>${cn(S.eco.start)}</dd><dt>Partidos de liga</dt><dd>${sgc(w.liga)}</dd><dt>Playoff</dt><dd>${sgc(w.po)}</dd>${fb?`<dt>Ajustes del organizador</dt><dd>${sgc(w.aj)}</dd>`:''}</dl></div>`+
+    `<div><h3 class="h3">Movimientos</h3>${w.L.length?w.L.map(mv).join(''):'<div class="empty">Aún no hay movimientos: cada partido jugado suma monedas.</div>'}</div></div>`+
+    `<h2 class="mt">${fb?'Tu ficha':'Ficha'}</h2>${fichaHTML(C,p)}`;
+}
+function rPerfil(C){
+  const fb=fbOn(),st=acctSt(),a=S.acct;let h;
+  if(S.mode==='loading')h='<div class="empty">Conectando con la liga…</div>';
+  else if(!fb){const p=S.pick??C.rk[0].i;h=`<div class="pick">${P.map((n,i)=>`<button type="button" class="pk" data-pick="${i}" aria-pressed="${i===p}">${av(i)}<span>${n}</span></button>`).join('')}</div>${profHTML(C,p)}`}
+  else if(st==='out')h=`<div class="box lock"><svg class="coin" viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg><div><h2>Tu perfil es privado</h2><p>Entra con tu cuenta de Google para ver tus monedas y tu ficha personal. Nadie más puede verlas.</p><button type="button" class="btn pri" data-act="login">Entrar con Google</button></div></div>`;
+  else if(st==='checking')h='<div class="empty">Comprobando tu cuenta…</div>';
+  else if(st==='old')h='<div class="empty">Los perfiles todavía no están activados: el organizador tiene que publicar en Firebase las reglas nuevas (archivo firestore.rules).</div>';
+  else if(st==='unlinked')h=`<div class="box"><h2>¿Quién eres?</h2><p>Elige tu jugador. El organizador confirmará que la cuenta ${esc(S.user.email)} es tuya; desde entonces solo tú verás tu perfil y podrás apuntar resultados.</p><div class="seats">${P.map((n,i)=>`<button type="button" class="seat" data-act="claim" data-p="${i}">${av(i)}${n}</button>`).join('')}</div></div>`;
+  else if(st==='pending'){const i=a.req.p;h=`<div class="box"><div class="pfh">${av(i,'lg')}<div><h2>Solicitud enviada</h2><p>Has pedido ser ${P[i]}. Cuando el organizador lo confirme verás aquí tus monedas y tu ficha.</p></div></div><button type="button" class="btn" data-act="unclaim">Cancelar la solicitud</button></div>`}
+  else h=profHTML(C,a.mem.p);
+  $('#pf').innerHTML=h;
+  $('#pfSub').textContent=fb?'Tus monedas y tu ficha personal. Solo las ves tú.':'Las monedas y la ficha de cada jugador.';
+  const adm=fb?a.admin:S.mode!=='loading';
+  $('#adm').hidden=!adm;$('#admL').hidden=!fb;$('#adjBox').hidden=!fb;
+  $('#admT').textContent=fb?'Panel del organizador':'Ajustes';
+  if(adm&&fb)rAdmin();
+  fillEco();
+  const E=S.eco;
+  $('#ecoRules').innerHTML=`<p>Monedas de la liga, sin dinero real. Cada jugador empieza con ${cn(E.start)}. Por cada partido de liga: victoria +${cn(E.win)}, empate +${cn(E.draw)} y derrota +${cn(E.loss)}.</p><p>Playoff: ganar una semifinal +${cn(E.sf)} y ganar la final +${cn(E.champ)}. Perder un partido del playoff cuenta como una derrota (+${cn(E.loss)}).</p>`;
+}
+function rAdmin(){
+  const a=S.acct,by=P.map((_,i)=>a.mems.filter(m=>m.p===i));
+  $('#admReqs').innerHTML=a.reqs.length?a.reqs.map(r=>`<div class="arow"><span class="who">${av(r.p)}${P[r.p]}</span><div><b>${esc(r.name||r.email)}</b><small>${esc(r.email)}${by[r.p].some(m=>m.uid!==r.uid)?' · sustituirá a la cuenta vinculada ahora':''}</small></div><span class="sp"></span><button type="button" class="btn pri" data-act="approve" data-uid="${esc(r.uid)}">Aprobar</button><button type="button" class="btn" data-act="reject" data-uid="${esc(r.uid)}">Rechazar</button></div>`).join(''):'<div class="empty">No hay solicitudes pendientes.</div>';
+  $('#admSeats').innerHTML=P.map((n,i)=>`<div class="arow"><span class="who">${av(i)}${n}</span><small>${by[i].length?esc(by[i].map(m=>m.email).join(', ')):'Sin cuenta'}</small><span class="sp"></span>${by[i].map(m=>`<button type="button" class="btn dan" data-act="unlink" data-uid="${esc(m.uid)}">Desvincular</button>`).join('')}</div>`).join('');
+}
+let ecoDirty=false;
+function fillEco(){if(ecoDirty)return;for(const [k] of ECOK){const el=$('#eco-'+k);if(el&&document.activeElement!==el)el.value=S.eco[k]}}
 function pm(t,label,sub){
   const r=t.r,ed=t.ready&&t.h!=null&&canTry();
   const row=(p,seed,side)=>{
@@ -648,8 +794,9 @@ function setStatus(){
   let t,c,info;
   if(S.mode==='loading'){t=S.slow?'Sin conexión':'Conectando…';c='#ffd21f';info='Conectando con los resultados guardados…'}
   else if(S.mode==='shared'&&S.backend==='fb'){
-    t=S.slow?'Puede no estar al día':!S.user?'Compartido':S.canWrite?'Puedes editar':'Solo lectura';c=S.dbErr?'#ff7b7b':'#4fd38a';
-    info='Los resultados se guardan en la nube y todos veis la misma liga al momento. '+(!S.user?'Para apuntar resultados, entra con una cuenta de Google autorizada.':S.canWrite?`Has entrado como ${S.user.email}.`:`La cuenta ${S.user.email} no tiene permiso para editar: pídeselo al organizador.`)}
+    const st=acctSt(),p=myP(),em=S.user&&S.user.email;
+    t=S.slow?'Puede no estar al día':!S.user?'Compartido':st==='checking'?'Comprobando…':S.canWrite?'Puedes editar':'Solo lectura';c=S.dbErr?'#ff7b7b':'#4fd38a';
+    info='Los resultados se guardan en la nube y todos veis la misma liga al momento. '+(!S.user?'Para apuntar resultados y ver tu perfil, entra con tu cuenta de Google.':st==='checking'?`Has entrado como ${em}.`:p!=null?`Has entrado como ${em} (${P[p]}${S.acct.admin?', organizador':''}).`:S.acct.admin?`Has entrado como ${em} (organizador).`:st==='old'?(S.canWrite?`Has entrado como ${em}.`:`La cuenta ${em} no tiene permiso para editar: pídeselo al organizador.`):`Has entrado como ${em}. Para apuntar resultados, di quién eres en Mi perfil.`)}
   else if(S.mode==='shared'){t=!S.canWrite?'Solo lectura':S.slow?'Puede no estar al día':'Compartido';c=S.dbErr?'#ff7b7b':'#4fd38a';info=S.canWrite?'Los resultados se guardan con la página: todos los que la abren ven la misma liga y los cambios aparecen al momento.':'Puedes ver la liga, pero solo el organizador y los colaboradores pueden apuntar resultados.'}
   else{t='En este navegador';c='#9fb0a5';info='Los resultados se guardan en este navegador y siguen ahí al recargar o cerrar la página. Usa la copia de seguridad para pasarlos a otro dispositivo.'}
   const el=$('#status');el.innerHTML=`<span>${t}</span>`;el.title=t;el.style.setProperty('--dot',c);
@@ -657,11 +804,11 @@ function setStatus(){
   for(const id of ['bkLoad','reset'])$('#'+id).disabled=!canEdit();
   const fb=S.backend==='fb'&&S.mode==='shared',ab=$('#authBtn');
   $('.top').classList.toggle('fb',fb);ab.hidden=!fb;
-  if(fb){ab.innerHTML=S.user?'<span class="l">Cerrar sesión</span><span class="s">Salir</span>':'<span class="l">Entrar para editar</span><span class="s">Entrar</span>';ab.title=S.user?`Sesión iniciada: ${S.user.email}`:'Entrar con Google para apuntar resultados'}
+  if(fb){ab.innerHTML=S.user?'<span class="l">Cerrar sesión</span><span class="s">Salir</span>':'<span class="l">Entrar con Google</span><span class="s">Entrar</span>';ab.title=S.user?`Sesión iniciada: ${S.user.email}`:'Entrar con Google para ver tu perfil y apuntar resultados'}
 }
 function render(){
   const C=S.C=compute();
-  rHome(C);rTable(C);rJor(C);rRes(C);rStats(C);rPO(C);setStatus();drawEvo();
+  rHome(C);rTable(C);rJor(C);rRes(C);rStats(C);rPO(C);rPerfil(C);setStatus();drawEvo();
   if(C.champ!=null&&!S.partied&&['inicio','playoff'].includes(view())){S.partied=true;setTimeout(party,350)}
 }
 
@@ -677,7 +824,7 @@ function drawEvo(){
   let g='';
   for(let p=0;p<=topV;p+=step)g+=`<line class="gl" x1="${l}" x2="${W-rr+6}" y1="${Y(p)}" y2="${Y(p)}"/><text x="${l-8}" y="${Y(p)+4}" text-anchor="end">${p}</text>`;
   for(let r=1;r<=last;r++)if(!sm||last<=6||r%2===1||r===last)g+=`<text x="${X(r)}" y="${H-8}" text-anchor="middle">J${r}</text>`;
-  const sel=S.pick??C.rk[0].i;
+  const sel=myP()??S.pick??C.rk[0].i;
   for(const i of P.map((_,k)=>k).filter(k=>k!==sel).concat(sel)){
     const a=ser[i],d=a.map((v,r)=>`${r?'L':'M'}${X(r).toFixed(1)},${Y(v).toFixed(1)}`).join('');
     g+=`<path d="${d}" fill="none" stroke="${COL[i]}" stroke-width="${i===sel?4:2.5}" stroke-linejoin="round" stroke-linecap="round" opacity="${i===sel?1:.5}"/><circle cx="${X(last)}" cy="${Y(a[last])}" r="${i===sel?5:3.5}" fill="${COL[i]}"/>`;
@@ -748,7 +895,9 @@ function syncPen(){
 }
 $('#et').addEventListener('change',()=>{if(cur&&!$('#et').disabled)cur.et=$('#et').checked});
 function openM(id){
-  if(needLogin()){ask('Para apuntar resultados entra con tu cuenta de Google. Solo pueden editar las cuentas que el organizador haya autorizado.','Entrar con Google').then(ok=>ok&&signIn()).then(ok=>{if(ok&&canEdit())openM(id)});return}
+  if(needLogin()){ask('Para apuntar resultados entra con tu cuenta de Google. Solo pueden editar los jugadores que el organizador haya confirmado.','Entrar con Google').then(ok=>ok&&signIn()).then(ok=>ok&&waitAcct().then(()=>true)).then(ok=>{if(ok&&!needLogin())openM(id)});return}
+  if(fbOn()&&S.user&&acctSt()==='checking'){toast('Un momento: comprobando tu cuenta.');return}
+  if(needLink()){ask(acctSt()==='pending'?'Tu solicitud todavía no está confirmada. Cuando el organizador la apruebe podrás apuntar resultados.':'Para apuntar resultados, primero di quién eres en Mi perfil y espera a que el organizador lo confirme.','Ir a Mi perfil').then(ok=>{if(ok)location.hash='perfil'});return}
   if(!canEdit()){toast(S.mode==='loading'?'Un momento: conectando con los resultados guardados.':'Solo lectura: no puedes apuntar resultados.');return}
   const C=S.C;let h,a,title,sub,po=false,r,lh='Local',la='Visitante';
   if(MB[id]){const m=MB[id];h=m.h;a=m.a;r=S.res[id];title=`Jornada ${m.r}`;sub=`${m.r<=5?'Ida':'Vuelta'} · partido ${m.n} de 3`}
@@ -794,9 +943,10 @@ function ask(msg,okLabel){
 }
 
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-m],[data-jump],[data-pick],[data-party],[data-del],[data-st]');if(!t)return;
+  const t=e.target.closest('[data-m],[data-jump],[data-pick],[data-party],[data-del],[data-st],[data-act]');if(!t)return;
   const ds=t.dataset;
-  if(ds.st){const inp=$('#'+ds.st);inp.value=Math.max(0,Math.min(99,(parseInt(inp.value,10)||0)+Number(ds.d)));syncPen()}
+  if(ds.act)act(ds.act,t);
+  else if(ds.st){const inp=$('#'+ds.st);inp.value=Math.max(0,Math.min(99,(parseInt(inp.value,10)||0)+Number(ds.d)));syncPen()}
   else if(ds.m)openM(ds.m);
   else if(ds.jump){const el=$('#jc-'+ds.jump);if(el)el.scrollIntoView({behavior:reduce()?'auto':'smooth',block:'start'})}
   else if(ds.pick){S.pick=Number(ds.pick);render()}
@@ -835,7 +985,7 @@ function route(){
   if(S.C&&S.C.champ!=null&&!S.partied&&(v==='inicio'||v==='playoff')){S.partied=true;setTimeout(party,350)}
 }
 addEventListener('hashchange',route);
-addEventListener('storage',e=>{if(e.key===KEY&&S.mode==='local'){S.res=lsLoad();render()}});
+addEventListener('storage',e=>{if(e.key===KEY&&S.mode==='local'){S.res=lsLoad();render()}if(e.key===ECOL&&!fbOn()){S.eco=ecoLoad();render()}});
 
 async function connectFirebase(cfg){
   S.mode='loading';S.backend='fb';S.canWrite=false;render();
@@ -843,9 +993,14 @@ async function connectFirebase(cfg){
   try{
     const base=`https://www.gstatic.com/firebasejs/${FBV}/`;
     const [app,fs,au]=await Promise.all(['app','firestore','auth'].map(n=>import(`${base}firebase-${n}.js`)));
-    const fa=app.initializeApp(cfg);
+    // FIFA_EMU solo existe en las pruebas locales con los emuladores de Firebase; en la web real no se usa.
+    const EMU=window.FIFA_EMU;
+    const fa=app.initializeApp(EMU?{...cfg,projectId:EMU.project}:cfg);
     FB={fs,au,fdb:fs.getFirestore(fa),auth:au.getAuth(fa)};
-    au.onAuthStateChanged(FB.auth,u=>{S.user=u?{email:u.email||'tu cuenta'}:null;S.canWrite=!!u;render()});
+    if(EMU){fs.connectFirestoreEmulator(FB.fdb,EMU.host,EMU.fs);au.connectAuthEmulator(FB.auth,`http://${EMU.host}:${EMU.auth}`,{disableWarnings:true});window.__fifa={FB,S}}
+    S.eco={...ECO0};
+    au.onAuthStateChanged(FB.auth,u=>{S.user=u?{email:u.email||'tu cuenta',uid:u.uid,name:u.displayName||''}:null;watchAcct(u)});
+    fs.onSnapshot(R('config','economy'),s=>{S.eco=cleanEco(s.exists()?s.data():null);render()},()=>{});
     fs.onSnapshot(fs.collection(FB.fdb,'matches'),snap=>{
       const r={};snap.forEach(d=>{const v=clean(d.id,d.data());if(v)r[d.id]=v});
       S.res=r;S.mode='shared';
@@ -853,23 +1008,88 @@ async function connectFirebase(cfg){
       render();
     },err=>{
       clearTimeout(timer);S.slow=false;S.dbErr=true;
-      if(S.mode==='loading'){S.mode='local';S.backend='local';S.canWrite=true;S.res=lsLoad()}
+      if(S.mode==='loading'){S.mode='local';S.backend='local';S.canWrite=true;S.res=lsLoad();S.eco=ecoLoad()}
       render();toast(err&&err.code==='permission-denied'?'La base de datos no deja leer los resultados: revisa las reglas de Firestore.':'Se perdió la conexión con los resultados compartidos. Recarga la página más tarde.');
     });
   }catch(e){
-    clearTimeout(timer);S.slow=false;S.mode='local';S.backend='local';S.canWrite=true;S.res=lsLoad();render();
+    clearTimeout(timer);S.slow=false;S.mode='local';S.backend='local';S.canWrite=true;S.res=lsLoad();S.eco=ecoLoad();render();
     toast('No se pudo conectar con la liga compartida: de momento se guarda en este dispositivo.');
   }
 }
+const R=(...a)=>FB.fs.doc(FB.fdb,...a);
+// Al entrar: ¿es el organizador?, ¿a qué jugador está vinculada la cuenta?, ¿tiene una solicitud pendiente?
+let unA=[],unMv=null,mvP=null,acctWait=[];
+const acctOk=()=>!!S.user&&acctSt()!=='checking';
+const waitAcct=()=>new Promise(r=>{if(acctOk())return r();acctWait.push(r);setTimeout(r,8000)});
+function stopAcct(){unA.forEach(f=>f());unA=[];if(unMv)unMv();unMv=null;mvP=null}
+async function watchAcct(u){
+  stopAcct();S.acct=A0();updAcct();
+  if(!u)return;
+  const fs=FB.fs;let admin=false;
+  try{await fs.getDoc(R('admin','check'));admin=true}catch(e){}
+  if(FB.auth.currentUser!==u)return;
+  const a=S.acct;a.admin=admin;
+  unA.push(fs.onSnapshot(R('members',u.uid),s=>{a.mem=s.exists()?cleanMem(s.data()):null;a.old=false;updAcct()},e=>{if(e&&e.code==='permission-denied')a.old=true;else a.mem=null;updAcct()}));
+  unA.push(fs.onSnapshot(R('requests',u.uid),s=>{a.req=s.exists()?cleanReq(s.data(),u.uid):null;updAcct()},()=>{a.req=null;updAcct()}));
+  if(admin){
+    unA.push(fs.onSnapshot(fs.collection(FB.fdb,'requests'),s=>{a.reqs=s.docs.map(d=>cleanReq(d.data(),d.id)).filter(Boolean).sort((x,y)=>x.t-y.t);updAcct()},()=>{}));
+    unA.push(fs.onSnapshot(fs.collection(FB.fdb,'members'),s=>{a.mems=s.docs.map(d=>{const m=cleanMem(d.data());return m&&{...m,uid:d.id}}).filter(Boolean);updAcct()},()=>{}));
+  }
+}
+function updAcct(){
+  const a=S.acct,p=a.mem?a.mem.p:null;
+  if(p!==mvP){if(unMv)unMv();unMv=null;a.moves=[];mvP=p;
+    if(p!=null)unMv=FB.fs.onSnapshot(FB.fs.collection(FB.fdb,'private',P[p],'moves'),s=>{a.moves=s.docs.map(d=>cleanMove(d.data())).filter(Boolean);render()},()=>{})}
+  S.canWrite=!!S.user&&(a.admin||p!=null||a.old);
+  if(acctOk()){const w=acctWait;acctWait=[];w.forEach(f=>f())}
+  render();
+}
+async function fbTry(fn,ok){
+  try{await fn();if(ok)toast(ok);return true}
+  catch(e){toast(e&&e.code==='permission-denied'?'Firebase no lo ha permitido: revisa que las reglas nuevas estén publicadas.':'No se pudo guardar. Revisa la conexión e inténtalo de nuevo.');return false}
+}
+async function act(k,el){
+  if(k==='login'){signIn();return}
+  if(!FB||!S.user)return;
+  const a=S.acct,uid=el.dataset.uid,fs=FB.fs;
+  if(k==='claim'){const i=Number(el.dataset.p);fbTry(()=>fs.setDoc(R('requests',S.user.uid),{p:P[i],email:FB.auth.currentUser.email||'',name:S.user.name.slice(0,80),t:Date.now()}),`Solicitud enviada: falta que el organizador confirme que eres ${P[i]}.`)}
+  else if(k==='unclaim')fbTry(()=>fs.deleteDoc(R('requests',S.user.uid)),'Solicitud cancelada.');
+  else if(k==='approve'){
+    const r=a.reqs.find(x=>x.uid===uid);if(!r)return;
+    const b=fs.writeBatch(FB.fdb);
+    for(const m of a.mems)if(m.p===r.p&&m.uid!==uid)b.delete(R('members',m.uid));
+    b.set(R('members',uid),{p:P[r.p],email:r.email,t:Date.now()});b.delete(R('requests',uid));
+    fbTry(()=>b.commit(),`Hecho: ${r.email} es ${P[r.p]}.`);
+  }
+  else if(k==='reject'){const r=a.reqs.find(x=>x.uid===uid);fbTry(()=>fs.deleteDoc(R('requests',uid)),r?`Solicitud de ${r.email} rechazada.`:'Solicitud rechazada.')}
+  else if(k==='unlink'){const m=a.mems.find(x=>x.uid===uid);if(!m)return;
+    if(await ask(`¿Desvincular ${m.email} de ${P[m.p]}? Dejará de ver su perfil y de poder apuntar resultados hasta que vuelvas a aprobarlo.`,'Desvincular'))fbTry(()=>fs.deleteDoc(R('members',uid)),`${m.email} ya no está vinculado a ${P[m.p]}.`)}
+}
+$('#ecoF').innerHTML=ECOK.map(([k,l])=>`<label>${l}<input id="eco-${k}" type="number" inputmode="numeric" min="0" max="10000000" step="500"></label>`).join('');
+$('#ecoF').addEventListener('input',()=>{ecoDirty=true});
+$('#adjP').innerHTML=P.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
+$('#ecoSave').addEventListener('click',async()=>{
+  const o={};
+  for(const [k,l] of ECOK){const v=Number($('#eco-'+k).value);if($('#eco-'+k).value.trim()===''||!Number.isInteger(v)||v<0||v>1e7){toast(`${l}: escribe un número entero entre 0 y 10.000.000.`);return}o[k]=v}
+  if(!fbOn()){S.eco=o;try{localStorage.setItem(ECOL,JSON.stringify(o))}catch(e){}ecoDirty=false;render();toast('Recompensas guardadas.');return}
+  if(await fbTry(()=>FB.fs.setDoc(R('config','economy'),{...o,t:Date.now()}),'Recompensas guardadas: las monedas de todos se han recalculado.')){ecoDirty=false;fillEco()}
+});
+$('#adjSave').addEventListener('click',async()=>{
+  if(!fbOn()||!S.acct.admin)return;
+  const i=Number($('#adjP').value),n=Number($('#adjN').value),note=$('#adjT').value.trim().slice(0,80);
+  if(!Number.isInteger(n)||!n||Math.abs(n)>1e7){toast('Escribe cuántas monedas: un número entero, en negativo para quitar.');return}
+  if(!await ask(`${n>0?'Dar':'Quitar'} ${cn(Math.abs(n))} monedas a ${P[i]}${note?` («${note}»)`:''}. Solo lo verá ${P[i]} en su perfil y no se puede borrar (para corregirlo, aplica la cantidad contraria).`,n>0?'Dar monedas':'Quitar monedas'))return;
+  if(await fbTry(()=>FB.fs.addDoc(FB.fs.collection(FB.fdb,'private',P[i],'moves'),{amount:n,note,t:Date.now()}),`${sgc(n)} monedas para ${P[i]}.`)){$('#adjN').value='';$('#adjT').value=''}
+});
 async function signIn(){
   if(!FB)return false;
-  try{await FB.au.signInWithPopup(FB.auth,new FB.au.GoogleAuthProvider());const u=FB.auth.currentUser;if(u){S.user={email:u.email||'tu cuenta'};S.canWrite=true;render()}return true}
+  try{await FB.au.signInWithPopup(FB.auth,new FB.au.GoogleAuthProvider());return true}
   catch(e){const c=e&&e.code||'';if(c!=='auth/popup-closed-by-user'&&c!=='auth/cancelled-popup-request')toast(c==='auth/unauthorized-domain'?'Este dominio no está autorizado en Firebase (Authentication › Configuración › Dominios autorizados).':c==='auth/popup-blocked'?'El navegador bloqueó la ventana de inicio de sesión. Permite las ventanas emergentes e inténtalo otra vez.':'No se pudo iniciar sesión. Inténtalo de nuevo.');return false}
 }
 $('#authBtn').addEventListener('click',async()=>{
   if(!FB)return;
   if(!S.user){signIn();return}
-  if(await ask(`¿Cerrar la sesión de ${S.user.email}? Seguirás viendo la liga, pero no podrás apuntar resultados.`,'Cerrar sesión'))FB.au.signOut(FB.auth);
+  if(await ask(`¿Cerrar la sesión de ${S.user.email}? Seguirás viendo la liga, pero no tu perfil, y no podrás apuntar resultados.`,'Cerrar sesión'))FB.au.signOut(FB.auth);
 });
 
 let installEvt=null;
@@ -907,6 +1127,7 @@ async function connect(){
   try{const u=await c.use('user');if(u&&typeof u.can==='function'){const w=await u.can('data.write');if(w===false){S.canWrite=false;render()}}}catch(e){}
 }
 
+S.eco=ecoLoad();
 render();route();connect();
 }
 </script>

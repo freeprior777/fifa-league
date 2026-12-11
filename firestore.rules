@@ -1,28 +1,105 @@
 rules_version = '2';
 // Reglas de Firestore para FIFA LEAGUE.
-// Cópialas en Consola de Firebase › Firestore Database › Reglas, cambia los correos y pulsa Publicar.
-// Todo el mundo puede ver la liga; solo las cuentas de Google de la lista pueden apuntar resultados.
+// Cópialas en Consola de Firebase › Firestore Database › Reglas, pon tu correo en organizador() y pulsa Publicar.
+//
+//  - Todo el mundo puede ver la liga: resultados y recompensas.
+//  - Cada amigo entra con Google y elige su jugador; el organizador lo confirma desde Mi perfil.
+//  - Los jugadores confirmados y el organizador pueden apuntar resultados.
+//  - Lo privado de cada jugador (sus ajustes de monedas) solo lo lee él.
 service cloud.firestore {
   match /databases/{database}/documents {
-    function editor() {
+
+    // Correo de Google del organizador. Si sois varios: ['uno@gmail.com', 'otro@gmail.com'].
+    function organizador() {
       return request.auth != null
         && request.auth.token.email_verified == true
         && request.auth.token.email in ['TU_CORREO@gmail.com'];
     }
-    function goals(v) {
+
+    function cuenta() {
+      return request.auth != null;
+    }
+    function vinculado() {
+      return cuenta() && exists(/databases/$(database)/documents/members/$(request.auth.uid));
+    }
+    function esJugador(p) {
+      return vinculado() && get(/databases/$(database)/documents/members/$(request.auth.uid)).data.p == p;
+    }
+    function jugador(p) {
+      return p in ['Jorge', 'Galera', 'Pablo', 'Mario', 'Nico', 'Jaime'];
+    }
+    function goles(v) {
       return v is int && v >= 0 && v <= 99;
     }
-    function validMatch() {
+    function monedas(v) {
+      return v is int && v >= 0 && v <= 10000000;
+    }
+    function partidoValido() {
       let d = request.resource.data;
-      return goals(d.h) && goals(d.a)
+      return goles(d.h) && goles(d.a)
         && d.keys().hasOnly(['h', 'a', 't', 'home', 'away', 'et', 'ph', 'pa']);
     }
+    function recompensasValidas() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['start', 'win', 'draw', 'loss', 'sf', 'champ', 't'])
+        && monedas(d.start) && monedas(d.win) && monedas(d.draw)
+        && monedas(d.loss) && monedas(d.sf) && monedas(d.champ);
+    }
+
+    // Resultados de la liga y del playoff.
     match /matches/{id} {
       allow read: if true;
-      allow create, update: if editor()
+      allow create, update: if (organizador() || vinculado())
         && id.matches('^(j(0[1-9]|10)-[1-3]|sf1|sf2|final)$')
-        && validMatch();
-      allow delete: if editor();
+        && partidoValido();
+      allow delete: if organizador() || vinculado();
+    }
+
+    // Monedas que da cada resultado. Las ve todo el mundo; solo las cambia el organizador.
+    match /config/economy {
+      allow read: if true;
+      allow write: if organizador() && recompensasValidas();
+    }
+
+    // Solo sirve para que la web sepa si has entrado como organizador.
+    match /admin/{doc} {
+      allow read: if organizador();
+    }
+
+    // "Soy este jugador": la crea cada uno para su propia cuenta y la confirma el organizador.
+    match /requests/{uid} {
+      allow read: if organizador() || (cuenta() && request.auth.uid == uid);
+      allow create, update: if cuenta() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['p', 'email', 'name', 't'])
+        && jugador(request.resource.data.p)
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.t is int;
+      allow delete: if organizador() || (cuenta() && request.auth.uid == uid);
+    }
+
+    // Cuenta de Google confirmada para cada jugador. Cada uno solo ve la suya.
+    match /members/{uid} {
+      allow read: if organizador() || (cuenta() && request.auth.uid == uid);
+      allow create, update: if organizador()
+        && request.resource.data.keys().hasOnly(['p', 'email', 't'])
+        && jugador(request.resource.data.p);
+      allow delete: if organizador();
+    }
+
+    // Monedas que el organizador da o quita a un jugador. Solo las lee ese jugador.
+    match /private/{p}/moves/{id} {
+      allow read: if esJugador(p);
+      allow create: if organizador() && jugador(p)
+        && request.resource.data.keys().hasOnly(['amount', 'note', 't'])
+        && request.resource.data.amount is int
+        && request.resource.data.amount != 0
+        && request.resource.data.amount >= -10000000
+        && request.resource.data.amount <= 10000000
+        && request.resource.data.note is string
+        && request.resource.data.note.size() <= 80
+        && request.resource.data.t is int;
     }
   }
 }
