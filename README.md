@@ -10,6 +10,11 @@ Liga privada de EA FC entre seis amigos: Jorge, Galera, Pablo, Mario, Nico y Jai
 - Playoff con los 4 primeros (1º-4º y 2º-3º), final a partido único con prórroga y penaltis, y sección del campeón.
 - **Mi perfil** (privado): cada uno entra con Google, ve sus monedas, sus movimientos y su ficha personal. Los demás no pueden verlos.
 - **Monedas de la liga** (sin dinero real): 20.000 al empezar, +5.000 por victoria, +3.000 por empate, +1.000 por derrota, +7.500 por ganar una semifinal y +15.000 por ganar la final. El organizador puede cambiar las cantidades y dar o quitar monedas.
+- **Fichajes:** las 19.789 cartas de EA SPORTS FC 27 (valoraciones oficiales de EA, solo cartas base) con buscador por nombre, posición, país, liga, club, tipo y media. Cada uno ficha con sus monedas para su plantilla privada. Precio según la media (de 300 a 20.000) y reglas configurables: hasta 23 jugadores, 2 oros de media 81 como máximo al empezar, un oro más cada 3 victorias y límite salarial de 40.000.
+
+## Cartas de EA FC
+
+Las cartas están copiadas en [`data/cards.json`](data/cards.json) desde la web de valoraciones de EA (la web de EA no deja leer sus datos desde otras páginas). Una GitHub Action ([`.github/workflows/cartas.yml`](.github/workflows/cartas.yml)) las vuelve a descargar cada lunes y guarda los cambios si EA ha actualizado medias. También se puede lanzar a mano desde la pestaña **Actions** del repositorio o con `node tools/update-cards.mjs`.
 
 ## Instalarla como app
 
@@ -40,3 +45,5 @@ Todo el mundo puede ver la liga. Para apuntar resultados y ver su perfil, cada a
 | `firebase-config.js` | Conexión con Firebase (vacía = guardado en cada dispositivo) |
 | `firestore.rules` | Plantilla de reglas de seguridad de Firestore |
 | `manifest.json`, `sw.js`, `icons/` | Lo que la convierte en app instalable y offline |
+| `data/cards.json` | Cartas de EA SPORTS FC 27 |
+| `tools/update-cards.mjs` | Script que descarga las cartas |

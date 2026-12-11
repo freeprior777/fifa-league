@@ -5,7 +5,7 @@ rules_version = '2';
 //  - Todo el mundo puede ver la liga: resultados y recompensas.
 //  - Cada amigo entra con Google y elige su jugador; el organizador lo confirma desde Mi perfil.
 //  - Los jugadores confirmados y el organizador pueden apuntar resultados.
-//  - Lo privado de cada jugador (sus ajustes de monedas) solo lo lee él.
+//  - Lo privado de cada jugador (su plantilla y sus ajustes de monedas) solo lo ve él.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -39,11 +39,15 @@ service cloud.firestore {
       return goles(d.h) && goles(d.a)
         && d.keys().hasOnly(['h', 'a', 't', 'home', 'away', 'et', 'ph', 'pa']);
     }
+    function entre(v, a, b) {
+      return v is int && v >= a && v <= b;
+    }
     function recompensasValidas() {
       let d = request.resource.data;
-      return d.keys().hasOnly(['start', 'win', 'draw', 'loss', 'sf', 'champ', 't'])
+      return d.keys().hasOnly(['start', 'win', 'draw', 'loss', 'sf', 'champ', 'cap', 'size', 'gold', 'goldMax', 'goldWins', 't'])
         && monedas(d.start) && monedas(d.win) && monedas(d.draw)
-        && monedas(d.loss) && monedas(d.sf) && monedas(d.champ);
+        && monedas(d.loss) && monedas(d.sf) && monedas(d.champ) && monedas(d.cap)
+        && entre(d.size, 1, 60) && entre(d.gold, 0, 60) && entre(d.goldMax, 75, 99) && entre(d.goldWins, 0, 50);
     }
 
     // Resultados de la liga y del playoff.
@@ -55,7 +59,7 @@ service cloud.firestore {
       allow delete: if organizador() || vinculado();
     }
 
-    // Monedas que da cada resultado. Las ve todo el mundo; solo las cambia el organizador.
+    // Monedas que da cada resultado y reglas de la plantilla. Las ve todo el mundo; solo las cambia el organizador.
     match /config/economy {
       allow read: if true;
       allow write: if organizador() && recompensasValidas();
@@ -99,6 +103,16 @@ service cloud.firestore {
         && request.resource.data.amount <= 10000000
         && request.resource.data.note is string
         && request.resource.data.note.size() <= 80
+        && request.resource.data.t is int;
+    }
+
+    // Plantilla de cada jugador: solo la ve y la cambia él.
+    match /private/{p}/squad/{doc} {
+      allow read: if esJugador(p);
+      allow write: if esJugador(p) && doc == 'main'
+        && request.resource.data.keys().hasOnly(['cards', 't'])
+        && request.resource.data.cards is list
+        && request.resource.data.cards.size() <= 60
         && request.resource.data.t is int;
     }
   }
