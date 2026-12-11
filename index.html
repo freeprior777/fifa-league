@@ -409,6 +409,40 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .warn{color:var(--warn);font-weight:600;font-size:15px;margin:14px 0 0}
 .err{color:var(--los);font-weight:600;margin:14px 0 0}
 .warn:empty,.err:empty{display:none}
+.dst{margin-top:16px;border:1px solid var(--line);border-radius:12px}
+.dst>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;padding:0 14px;font-weight:700}
+.dst>summary::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s}
+.dst[open]>summary::before{transform:rotate(45deg)}
+.dst>summary::-webkit-details-marker{display:none}
+.dst>summary small{margin-left:auto;color:var(--mut);font-weight:600;font-size:13px;text-align:right}
+.dsb{padding:0 14px 14px}
+.dsb .note{margin:8px 0 12px}
+.dsb .note:empty{display:none}
+#dFotoR{margin-top:16px;justify-content:center}
+#dFotoR[hidden]{display:none}
+#dFotoM{color:var(--ink);font-size:15px;margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--card)}
+#dFotoM:empty{display:none}
+.btn.bic{display:inline-flex;align-items:center;gap:8px}
+.btn.bic svg{width:20px;height:20px;flex:none}
+.btn:disabled{opacity:.55;cursor:progress}
+.sgr{display:grid;grid-template-columns:minmax(0,1fr) 76px 76px;gap:6px 8px;align-items:center}
+.sgr .hd{font-size:13px;font-weight:700;color:var(--mut);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sgr label{font-size:15px;font-weight:600}
+.sgr label small{color:var(--mut);font-weight:600}
+.sgr input{height:40px;width:100%;min-width:0;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}
+.sgr input:focus{border-color:var(--pitch);outline:2px solid var(--pitch);outline-offset:-1px}
+.dsb .row{margin-top:8px;gap:4px 18px}
+#msSel{height:44px;width:100%;max-width:440px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;color:var(--ink)}
+.cmh{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0 0;font:800 22px/1.1 "Barlow Condensed",sans-serif;text-align:center}
+.cmn{text-align:center}
+.cmp{display:grid;gap:12px;margin-top:12px;max-width:640px}
+.cr{display:grid;grid-template-columns:3.6em minmax(0,1fr) 3.6em;gap:2px 10px;align-items:center}
+.cr small{grid-column:1/-1;text-align:center;font-size:13px;font-weight:600;color:var(--mut)}
+.cr b{font:italic 800 22px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.cr b.r{text-align:right}
+.bar{display:flex;gap:3px;height:10px}
+.bar i{display:block;min-width:3px;border-radius:5px;background:var(--c)}
+.bar i.z{background:var(--line)}
 .df{display:flex;flex-wrap:wrap;gap:8px;padding:14px 18px;border-top:1px solid var(--line)}
 .df .sp{flex:1}
 #cfm .dbody p{margin:0;font-size:17px}
@@ -551,13 +585,23 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 </section>
 
 <section id="v-estadisticas" hidden>
-<div class="ph"><div class="in"><div><h1>Estadísticas</h1><p>Líderes de la temporada, la ficha de cada jugador y cómo van sumando puntos jornada a jornada.</p></div></div></div>
+<div class="ph"><div class="in"><div><h1>Estadísticas</h1><p>Líderes de la temporada, cómo van sumando puntos jornada a jornada y las estadísticas de los partidos: tiros, posesión, goles esperados (xG), faltas y más.</p></div></div></div>
 <div class="in sec">
 <div class="lead" id="leaders"></div>
 <div class="empty mt" id="fichaNote"></div>
 <div class="g2 mt">
 <div><h2>Evolución de puntos</h2><div class="fig"><svg id="evo" role="img" aria-label="Puntos acumulados por jornada de cada jugador"></svg></div></div>
 <div><h2>Goles a favor y en contra</h2><div class="lg2"><span><i class="gf"></i>A favor</span><span><i class="gc"></i>En contra</span></div><div id="gbars"></div></div>
+</div>
+<h2 class="mt">Estadísticas de los partidos</h2>
+<p class="note" id="msNote"></p>
+<div id="msBody">
+<div class="lead" id="msLead"></div>
+<h3 class="h3 mt">Media por partido</h3>
+<div class="scroll"><table class="tb sm" id="msTbl"></table></div>
+<h3 class="h3 mt">Partido a partido</h3>
+<select id="msSel" aria-label="Partido"></select>
+<div id="msCmp"></div>
 </div>
 </div>
 </section>
@@ -665,6 +709,14 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 </div>
 <label class="et" id="etRow"><input type="checkbox" id="et">Hubo prórroga</label>
 <div class="pens" id="penRow"><p>Empate: ¿cómo acabó la tanda de penaltis?</p><div class="pin"><input id="ph" type="number" inputmode="numeric" min="0" max="99" aria-label="Penaltis del local"><span aria-hidden="true">–</span><input id="pa" type="number" inputmode="numeric" min="0" max="99" aria-label="Penaltis del visitante"></div></div>
+<div class="row" id="dFotoR"><button type="button" class="btn pri bic" id="dFotoB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Leer foto de las estadísticas</button><input type="file" id="dFoto" accept="image/*" hidden></div>
+<p class="note" id="dFotoM" role="status"></p>
+<details class="dst" id="dSt"><summary>Estadísticas del partido<small id="dStS">Opcional</small></summary>
+<div class="dsb">
+<p class="note" id="dStN"></p>
+<div class="sgr" id="dStG"></div>
+<div class="row"><button type="button" class="lnk" id="dSwap">Cambiar lados</button><button type="button" class="lnk" id="dStClr">Vaciar estadísticas</button></div>
+</div></details>
 <p class="warn" id="dWarn"></p>
 <p class="err" id="dErr" role="alert"></p>
 </div>
@@ -719,9 +771,13 @@ const ECOK=[['start','Presupuesto inicial',0,1e7],['win','Victoria',0,1e7],['dra
   ['cap','Límite salarial (valor máximo de la plantilla)',0,1e7],['size','Jugadores como máximo',1,60],['gold','Oros permitidos al empezar',0,60],['goldMax','Media máxima de un oro',75,99],['goldWins','Un oro más cada … victorias (0 = nunca)',0,50],
   ['betMax','Apuesta máxima por partido (0 = sin apuestas)',0,1e7],['betOwn','En su propio partido: 0 = no apuestan, 1 = solo a que ganan',0,1]];
 const ECOL='fifa-league-eco',SQL='fifa-league-squads',BTL='fifa-league-bets';
+// Estadísticas de cada partido: se leen con IA de la foto de la pantalla de estadísticas o se apuntan a mano.
+const SK=[['pos','Posesión','%'],['tiros','Tiros'],['tap','Tiros a puerta'],['xg','Goles esperados (xG)'],['pases','Pases'],['ppas','Precisión de pases','%'],['entr','Entradas'],['inter','Intercepciones'],['par','Paradas'],['faltas','Faltas'],['fdj','Fueras de juego'],['cor','Córners'],['ama','Tarjetas amarillas'],['roj','Tarjetas rojas']];
+const SKM=Object.fromEntries(SK.map(([k,l,u])=>[k,{l,u:u||'',max:u?100:k==='xg'?30:999,dec:k==='xg'}]));
+const STK='fifa-league-stats',LECTOR=String(window.FIFA_LECTOR||'').replace(/\/+$/,'');
 // Cuenta de Google: mem = vínculo con un jugador (undefined mientras se comprueba), req = solicitud pendiente.
 const A0=()=>({mem:undefined,req:undefined,old:false,admin:false,reqs:[],mems:[],moves:[],squad:[],bets:[]});
-const S={res:{},mode:'local',backend:'local',user:null,canWrite:true,slow:false,dbErr:false,filter:-1,pick:null,partied:false,C:null,raf:0,eco:{...ECO0},acct:A0(),squads:{},bets:{},locks:new Set(),bj:null};
+const S={res:{},mode:'local',backend:'local',user:null,canWrite:true,slow:false,dbErr:false,filter:-1,pick:null,partied:false,C:null,raf:0,eco:{...ECO0},acct:A0(),squads:{},bets:{},locks:new Set(),bj:null,stats:{},ms:null};
 // Precio de cada carta en monedas de la liga según su media, y tipo de carta (oro 75+, plata 65-74, bronce).
 const PRICE=[[88,20000],[85,12000],[82,8000],[80,5000],[78,3500],[75,2500],[73,1500],[70,1000],[65,600],[0,300]];
 const price=o=>PRICE.find(([m])=>o>=m)[1];
@@ -785,7 +841,7 @@ function wallet(C,p){
   for(const b of betsOf(p)){const r=settle(b,C),d=bDesc(b);
     L.push({t:b.t,txt:`Apuesta: ${d} · cuota ${odf(b.o)}`,sub:'Apuestas',amt:-b.st,g:'ap'});
     if(r.st==='won')L.push({t:r.t,txt:`Apuesta ganada: ${d}`,sub:'Apuestas',amt:payout(b),g:'ap'});
-    else if(r.st==='void')L.push({t:r.t,txt:`Apuesta anulada (cambió el cruce): ${d}`,sub:'Apuestas',amt:b.st,g:'ap'})}
+    else if(r.st==='void')L.push({t:r.t,txt:`Apuesta anulada (${{stats:'sin estadísticas',tie:'posesión igualada'}[r.why]||'cambió el cruce'}): ${d}`,sub:'Apuestas',amt:b.st,g:'ap'})}
   L.sort((a,b)=>b.t-a.t);
   const sum=g=>L.filter(x=>x.g===g).reduce((s,x)=>s+x.amt,0);
   return{L,liga:sum('liga'),po:sum('po'),aj:sum('aj'),fich:sum('fich'),ap:sum('ap'),total:E.start+L.reduce((s,x)=>s+x.amt,0)};
@@ -895,6 +951,7 @@ function rStats(C){
   $('#fichaNote').innerHTML=fbOn()?'Tu ficha personal (rachas, cara a cara, en casa y fuera) y tus monedas están en <a href="#perfil">Mi perfil</a>. Solo las ves tú.':'La ficha de cada jugador y sus monedas están en <a href="#perfil">Mi perfil</a>.';
   const mg=Math.max(1,...C.st.map(x=>Math.max(x.gf,x.gc)));
   $('#gbars').innerHTML=C.st.slice().sort((a,b)=>b.gf-a.gf||a.gc-b.gc).map(x=>`<div class="gb"><span class="who">${av(x.i)}${P[x.i]}</span><div class="trk"><i class="gf" style="width:${x.gf/mg*100}%"></i></div><b>${x.gf}</b><div class="trk"><i class="gc" style="width:${x.gc/mg*100}%"></i></div><b>${x.gc}</b></div>`).join('');
+  rMS(C);
 }
 function fichaHTML(C,p){
   const s=C.st[p];
@@ -915,7 +972,8 @@ function profHTML(C,p){
     `<div class="g2"><div class="wal"><small>${fb?'Tus monedas':'Monedas'}</small><div class="bal"><svg class="coin" viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg>${cn(w.total)}</div><p>Sirven para fichar jugadores y para apostar.</p>`+
     `<dl><dt>Presupuesto inicial</dt><dd>${cn(S.eco.start)}</dd><dt>Partidos de liga</dt><dd>${sgc(w.liga)}</dd><dt>Playoff</dt><dd>${sgc(w.po)}</dd>${fb?`<dt>Ajustes del organizador</dt><dd>${sgc(w.aj)}</dd>`:''}<dt>Fichajes (<a href="#fichajes">ver plantilla</a>)</dt><dd>${sgc(w.fich)}</dd><dt>Apuestas (<a href="#apuestas">ver</a>)</dt><dd>${sgc(w.ap)}</dd></dl></div>`+
     `<div><h3 class="h3">Movimientos</h3>${w.L.length?w.L.map(mv).join(''):'<div class="empty">Aún no hay movimientos: cada partido jugado suma monedas.</div>'}</div></div>`+
-    `<h2 class="mt">${fb?'Tu ficha':'Ficha'}</h2>${fichaHTML(C,p)}`;
+    `<h2 class="mt">${fb?'Tu ficha':'Ficha'}</h2>${fichaHTML(C,p)}`+
+    `<h2 class="mt">${fb?'Tus estadísticas de partido':'Estadísticas de partido'}</h2>${msProf(C,p)}`;
 }
 function rPerfil(C){
   const fb=fbOn(),st=acctSt(),a=S.acct;let h;
@@ -1080,7 +1138,7 @@ $('#fLg').addEventListener('change',()=>{fillClubs();cardN=48;rGrid()});
 $('#more').addEventListener('click',()=>{cardN+=48;rGrid()});
 $('#fClr').addEventListener('click',()=>{for(const id of ['q','fMin','fMax'])$('#'+id).value='';for(const id of ['fPos','fNat','fLg','fTier','fSex'])$('#'+id).value='';$('#fSort').value='o';$('#fOk').checked=false;if(DB.d){fillClubs();$('#fTm').value=''}cardN=48;rGrid()});
 // ===== Apuestas: cuotas automáticas con un modelo de Poisson a partir de los goles de cada jugador =====
-const BMIN=100,MARGIN=.06,MKS=['w','ou','btts','cs','adv'];
+const BMIN=100,MARGIN=.06,SMK=['tap','cor','tar','pos'],MKS=['w','ou','btts','cs','adv',...SMK];
 const odf=o=>(o/100).toFixed(2).replace('.',',');
 const pct=p=>Math.round(p*100)+'%';
 const tsMs=t=>t&&typeof t.toMillis==='function'?t.toMillis():Number(t)||0;
@@ -1096,17 +1154,70 @@ function betsSave(){try{localStorage.setItem(BTL,JSON.stringify(S.bets))}catch(e
 const betsOf=p=>fbOn()?(myP()===p?S.acct.bets:[]):(S.bets[p]||[]);
 const mName=id=>MB[id]?`Jornada ${MB[id].r}`:PO[id];
 const isOpen=id=>!S.res[id]&&!S.locks.has(id);
+// ---- Estadísticas de los partidos ----
+const cards=s=>s.ama||s.roj?[0,1].map(i=>(s.ama?s.ama[i]:0)+(s.roj?s.roj[i]:0)):null;
+const sfmt=(k,v)=>SKM[k].dec?String(v).replace('.',','):String(v);
+const dsg=v=>(v>.05?'+':v<-.05?'−':'')+dec(Math.abs(v));
+function cleanStat(id,d){
+  if(!d||typeof d!=='object'||!(MB[id]||PO[id])||!P.includes(d.h)||!P.includes(d.a)||d.h===d.a)return null;
+  if(MB[id]&&(P[MB[id].h]!==d.h||P[MB[id].a]!==d.a))return null;
+  const o={h:d.h,a:d.a,s:{},ia:!!d.ia,n:d.n===true,t:typeof d.t==='number'?d.t:0};
+  if(!o.n&&d.s&&typeof d.s==='object')for(const [k] of SK){const v=d.s[k],m=SKM[k];if(Array.isArray(v)&&v.length===2&&v.every(x=>typeof x==='number'&&x>=0&&x<=m.max&&(m.dec||Number.isInteger(x))))o.s[k]=[v[0],v[1]]}
+  return o.n||Object.keys(o.s).length?o:null;
+}
+function statsLoad(){try{const j=JSON.parse(localStorage.getItem(STK)||'{}'),o={};for(const [k,v] of Object.entries(j||{})){const c=cleanStat(k,v);if(c)o[k]=c}return o}catch(e){return {}}}
+function statsSave(){try{localStorage.setItem(STK,JSON.stringify(S.stats))}catch(e){}}
+// Suma por jugador de los partidos jugados con estadísticas: lo suyo (f), lo del rival (c) y en cuántos partidos hay cada dato (k).
+function statAgg(C){
+  const Q=P.map(()=>({n:0,f:{},c:{},k:{},g:0,xg:0,nx:0})),L=[];
+  const add=(id,h,a,r)=>{const st=S.stats[id];if(!st||st.n||st.h!==P[h]||st.a!==P[a])return;L.push({id,h,a,r,st});
+    [[h,0],[a,1]].forEach(([p,me])=>{const x=Q[p];x.n++;for(const k in st.s){x.f[k]=(x.f[k]||0)+st.s[k][me];x.c[k]=(x.c[k]||0)+st.s[k][1-me];x.k[k]=(x.k[k]||0)+1}
+      if(st.s.xg){x.xg+=st.s.xg[me];x.g+=me?r.a:r.h;x.nx++}})};
+  for(const m of C.played)add(m.id,m.h,m.a,S.res[m.id]);
+  for(const t of [C.sf1,C.sf2,C.fin])if(t&&t.r&&t.h!=null)add(t.id,t.h,t.a,t.r);
+  L.sort((x,y)=>(y.r.t||0)-(x.r.t||0));
+  return{P:Q,L,first:Math.min(Infinity,...Object.values(S.stats).filter(s=>!s.n).map(s=>s.t||0))};
+}
+// Tiros a puerta, córners y tarjetas que se esperan de cada jugador (mismo método que los goles) y su posesión media.
+const SPRI={tap:4.5,cor:4,tar:1.2};
+function smodel(C){
+  const L=(C.sa||statAgg(C)).L,o={},K=2.5;
+  for(const k of ['tap','cor','tar']){
+    const ms=L.map(x=>{const v=k==='tar'?cards(x.st.s):x.st.s[k];return v&&{h:x.h,a:x.a,v}}).filter(Boolean);
+    if(!ms.length)continue;
+    const mu=(ms.reduce((t,x)=>t+x.v[0]+x.v[1],0)+SPRI[k]*8)/(2*ms.length+8);
+    o[k]={mu,st:P.map((_,p)=>{let w=0,f=0,c=0;for(const x of ms){if(x.h!==p&&x.a!==p)continue;const hm=x.h===p;f+=hm?x.v[0]:x.v[1];c+=hm?x.v[1]:x.v[0];w++}return{att:(f+K*mu)/(w+K)/mu,def:(c+K*mu)/(w+K)/mu}})};
+  }
+  const pm=L.filter(x=>x.st.s.pos);
+  if(pm.length)o.pos=P.map((_,p)=>{let w=0,d=0;for(const x of pm){if(x.h!==p&&x.a!==p)continue;d+=(x.h===p?x.st.s.pos[0]:x.st.s.pos[1])-50;w++}return d/(w+K)});
+  return o;
+}
+const Phi=z=>{const t=1/(1+.2316419*Math.abs(z)),q=.3989423*Math.exp(-z*z/2)*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-q:q};
+function sprobs(h,a,B){
+  const sm=B.sm,o={};
+  for(const k of ['tap','cor','tar'])if(sm[k]){
+    const m=sm[k],l=Math.min(60,Math.max(.3,m.mu*(m.st[h].att*m.st[a].def+m.st[a].att*m.st[h].def)));
+    // Línea x,5 cuya probabilidad de «más» queda más cerca del 50 % (reparto de Poisson del total de los dos).
+    const N=Math.ceil(l*3+20),pv=[Math.exp(-l)];for(let i=1;i<N;i++)pv.push(pv[i-1]*l/i);
+    let cum=0,best=null;for(let x=0;x<N-1;x++){cum+=pv[x];const po=1-cum;if(!best||Math.abs(po-.5)<Math.abs(best.pO-.5))best={L:x+.5,pO:po}}
+    o[k]={l,...best};
+  }
+  if(sm.pos){const E=Math.min(78,Math.max(22,50+sm.pos[h]-sm.pos[a]));o.pos={E,pH:Math.min(.97,Math.max(.03,Phi((E-50)/7)))}}
+  return o;
+}
 // Fuerza de cada jugador: goles que marca y que encaja por partido, con más peso a los partidos recientes
 // y partiendo de la media de la liga (con pocos partidos todos se parecen a la media).
 function model(C){
-  const ms=M.filter(m=>S.res[m.id]).map(m=>({h:m.h,a:m.a,gh:S.res[m.id].h,ga:S.res[m.id].a,r:m.r,t:S.res[m.id].t})).sort((x,y)=>x.r-y.r||x.t-y.t);
-  for(const t of [C.sf1,C.sf2,C.fin])if(t.r){const f=t.r.et?.75:1;ms.push({h:t.h,a:t.a,gh:t.r.h*f,ga:t.r.a*f})}
+  // Si el partido tiene estadísticas, cuenta a medias lo que marcó y sus goles esperados (xG): así pesa menos la suerte.
+  const xg=(id,h,a)=>{const s=S.stats[id];return s&&!s.n&&s.h===P[h]&&s.a===P[a]&&s.s.xg?s.s.xg:null};
+  const ms=M.filter(m=>S.res[m.id]).map(m=>{const r=S.res[m.id],x=xg(m.id,m.h,m.a);return{h:m.h,a:m.a,gh:x?(r.h+x[0])/2:r.h,ga:x?(r.a+x[1])/2:r.a,r:m.r,t:r.t}}).sort((x,y)=>x.r-y.r||x.t-y.t);
+  for(const t of [C.sf1,C.sf2,C.fin])if(t.r){const f=t.r.et?.75:1,x=xg(t.id,t.h,t.a);ms.push({h:t.h,a:t.a,gh:(x?(t.r.h+x[0])/2:t.r.h)*f,ga:(x?(t.r.a+x[1])/2:t.r.a)*f})}
   const n=ms.length,G=ms.reduce((s,x)=>s+x.gh+x.ga,0),PRI=1.6,K=2.5,DEC=.85;
   const mu=(G+PRI*8)/(2*n+8);
   const st=P.map((_,p)=>{let w=0,f=0,c=0,k=0;
     for(let j=n-1;j>=0;j--){const x=ms[j];if(x.h!==p&&x.a!==p)continue;const q=DEC**k++,hm=x.h===p;f+=q*(hm?x.gh:x.ga);c+=q*(hm?x.ga:x.gh);w+=q}
     return{att:(f+K*mu)/(w+K)/mu,def:(c+K*mu)/(w+K)/mu}});
-  return{ms,mu,st};
+  return{ms,mu,st,sm:smodel(C)};
 }
 // Probabilidades de un partido: goles esperados de cada uno (con los cara a cara) y reparto de Poisson.
 function probs(h,a,B){
@@ -1126,16 +1237,20 @@ function bMatch(id,C,B){
   if(PO[id]){const t=id==='final'?C.fin:C[id];h=t.h;a=t.a;r=t.r;ready=t.ready&&h!=null;sub=id==='final'?'Partido único':id==='sf1'?'1º contra 4º':'2º contra 3º'}
   else{const m=MB[id];h=m.h;a=m.a;r=S.res[id]||null;sub=`${m.r<=5?'Ida':'Vuelta'} · partido ${m.n}`}
   const closed=r?'played':!ready?'wait':(S.res[id]||S.locks.has(id))?'lock':'';
-  return{id,po:!!PO[id],h,a,r,closed,label:mName(id),sub,pr:ready&&!r?probs(h,a,B):null};
+  return{id,po:!!PO[id],h,a,r,closed,label:mName(id),sub,pr:ready&&!r?probs(h,a,B):null,ps:ready&&!r&&!PO[id]&&B.sm?sprobs(h,a,B):null};
 }
 function markets(x){
   const {h,a,pr}=x;if(!pr)return [];
   if(x.po){const q=pr.pH+pr.pD/2;return[{k:'adv',t:x.id==='final'?'Campeón':'Pasa a la final',opts:[['h',P[h],q],['a',P[a],1-q]]}]}
   const L=String(pr.L).replace('.',',');
-  return[{k:'w',t:'Resultado',opts:[['h',`Gana ${P[h]}`,pr.pH],['d','Empate',pr.pD],['a',`Gana ${P[a]}`,pr.pA]]},
+  const out=[{k:'w',t:'Resultado',opts:[['h',`Gana ${P[h]}`,pr.pH],['d','Empate',pr.pD],['a',`Gana ${P[a]}`,pr.pA]]},
     {k:'ou',t:'Goles entre los dos',opts:[[`o${pr.L}`,`Más de ${L}`,pr.pO],[`u${pr.L}`,`Menos de ${L}`,1-pr.pO]]},
     {k:'btts',t:'¿Marcan los dos?',opts:[['y','Sí, los dos',pr.pB],['n','No',1-pr.pB]]},
     {k:'cs',t:`Resultado exacto (${P[h]} – ${P[a]})`,opts:pr.sc.map(([i,j,q])=>[`${i}-${j}`,`${i}-${j}`,q])}];
+  const ps=x.ps||{},sl=n=>String(n).replace('.',',');
+  for(const [k,t] of [['tap','Tiros a puerta entre los dos'],['cor','Córners entre los dos'],['tar','Tarjetas entre los dos (amarillas y rojas)']])if(ps[k])out.push({k,t,opts:[[`o${ps[k].L}`,`Más de ${sl(ps[k].L)}`,ps[k].pO],[`u${ps[k].L}`,`Menos de ${sl(ps[k].L)}`,1-ps[k].pO]]});
+  if(ps.pos)out.push({k:'pos',t:'¿Quién tendrá más posesión?',opts:[['h',P[h],ps.pos.pH],['a',P[a],1-ps.pos.pH]]});
+  return out;
 }
 function bDesc(b){
   const W=s=>s==='h'?b.h:b.a,O=s=>s==='h'?b.a:b.h;
@@ -1143,6 +1258,8 @@ function bDesc(b){
   if(b.k==='ou')return `${b.s[0]==='o'?'Más':'Menos'} de ${b.s.slice(1).replace('.',',')} goles en ${b.h}-${b.a}`;
   if(b.k==='btts')return `${b.s==='y'?'Marcan':'No marcan'} los dos en ${b.h}-${b.a}`;
   if(b.k==='cs')return `Resultado exacto ${b.h} ${b.s} ${b.a}`;
+  if(b.k==='pos')return `Más posesión: ${W(b.s)} contra ${O(b.s)}`;
+  if(SMK.includes(b.k))return `${b.s[0]==='o'?'Más':'Menos'} de ${b.s.slice(1).replace('.',',')} ${{tap:'tiros a puerta',cor:'córners',tar:'tarjetas'}[b.k]} en ${b.h}-${b.a}`;
   return `${b.m==='final'?'Campeón':'Pasa a la final'}: ${W(b.s)} contra ${O(b.s)}`;
 }
 // Resultado de una apuesta: pendiente, ganada, perdida o anulada (en el playoff, si el cruce ya no es el mismo).
@@ -1150,6 +1267,17 @@ function settle(b,C){
   let r,w;
   if(PO[b.m]){const t=b.m==='final'?C.fin:C[b.m];if(!t.r)return{st:'pend'};if(P[t.h]!==b.h||P[t.a]!==b.a)return{st:'void',t:t.r.t};r=t.r;w=t.w}
   else{r=S.res[b.m];if(!r)return{st:'pend'}}
+  // Apuestas de estadísticas: se cobran al guardar las estadísticas del partido; sin ellas (o sin ese dato) se anulan.
+  if(SMK.includes(b.k)){
+    const st=S.stats[b.m],t=st&&st.t||r.t;
+    if(st&&st.n)return{st:'void',t,why:'stats'};
+    if(!st||st.h!==b.h||st.a!==b.a)return{st:'pend',why:'stats'};
+    const v=b.k==='tar'?cards(st.s):st.s[b.k];
+    if(!v)return{st:'void',t,why:'stats'};
+    if(b.k==='pos')return v[0]===v[1]?{st:'void',t,why:'tie'}:{st:b.s===(v[0]>v[1]?'h':'a')?'won':'lost',t};
+    const L=parseFloat(b.s.slice(1)),T=v[0]+v[1];
+    return{st:(b.s[0]==='o'?T>L:T<L)?'won':'lost',t};
+  }
   let ok=false;
   if(b.k==='w')ok=b.s===(r.h>r.a?'h':r.h<r.a?'a':'d');
   else if(b.k==='ou'){const L=parseFloat(b.s.slice(1)),T=r.h+r.a;ok=b.s[0]==='o'?T>L:T<L}
@@ -1185,10 +1313,14 @@ function bCard(x,I){
     const [main,...more]=markets(x),seg=(c,q)=>`<i class="${c}" style="flex:${q.toFixed(3)}">${q>=.12?pct(q):''}</i>`;
     body=(x.po?'':`<div class="split">${seg('kh',pr.pH)}${seg('kd',pr.pD)}${seg('ka',pr.pA)}</div><div class="keys"><span><i class="kh"></i>${P[h]} ${pct(pr.pH)}</span><span><i class="kd"></i>Empate ${pct(pr.pD)}</span><span><i class="ka"></i>${P[a]} ${pct(pr.pA)}</span></div>`)+
       `<div class="ods${main.opts.length===2?' c2':''}">${main.opts.map(o=>ob(main.k,o)).join('')}</div>`+
-      (more.length?`<details class="bmore"><summary>Más apuestas: goles, ambos marcan y resultado exacto</summary>${more.map(m=>`<h4>${esc(m.t)}</h4><div class="ods${m.opts.length===2?' c2':''}">${m.opts.map(o=>ob(m.k,o)).join('')}</div>`).join('')}</details>`:'');
+      (more.length?`<details class="bmore"><summary>${more.some(m=>SMK.includes(m.k))?'Más apuestas: goles, resultado exacto y estadísticas':'Más apuestas: goles, ambos marcan y resultado exacto'}</summary>${more.map(m=>`<h4>${esc(m.t)}</h4><div class="ods${m.opts.length===2?' c2':''}">${m.opts.map(o=>ob(m.k,o)).join('')}</div>`).join('')}</details>`:'');
     foot=`<span>Marcador esperado: ${dec(pr.lh)} – ${dec(pr.la)}</span>`;
   }
   if(r&&r.ph!=null)foot=`<span>Penaltis: ${r.ph}-${r.pa}</span>`;
+  const sx=r&&!x.po?S.stats[x.id]:null,SA=S.C&&S.C.sa;
+  if(sx&&sx.n)foot+='<span>Sin estadísticas: sus apuestas de estadísticas se anularon</span>';
+  else if(sx){const s=sx.s,q=[['tap','a puerta'],['cor','córners'],['pos','posesión']].filter(([k])=>s[k]).map(([k,l])=>`${l} ${s[k][0]}-${s[k][1]}`),tc=cards(s);if(tc)q.push(`tarjetas ${tc[0]}-${tc[1]}`);if(q.length)foot+=`<span>Estadísticas: ${q.join(' · ')}</span>`}
+  else if(r&&!x.po&&SA&&r.t>SA.first&&(!fb||S.acct.admin))foot+=`<button type="button" class="lnk" data-snone="${x.id}">No habrá estadísticas: anular sus apuestas de estadísticas</button>`;
   if(fb&&!x.closed&&x.pr&&(S.acct.admin||myP()!=null))foot+=`<button type="button" class="lnk" data-block="${x.id}">Cerrar apuestas (vamos a jugar)</button>`;
   if(fb&&x.closed==='lock'&&!S.res[x.id]&&S.acct.admin)foot+=`<button type="button" class="lnk" data-bopen="${x.id}">Volver a abrir las apuestas</button>`;
   return `<article class="bm${r?' cl':''}"><div class="bmh"><span>${x.label} · ${x.sub}</span>${state}</div><div class="bmt">${nm(h,'')}<span class="vs">${r?`${r.h}–${r.a}`:'vs'}</span>${nm(a,' r')}</div>${body}${foot?`<div class="bmf">${foot}</div>`:''}</article>`;
@@ -1217,12 +1349,13 @@ function rBets(){
   if(I){
     const ord={pend:0,won:1,lost:1,void:1};
     $('#bMine').innerHTML=L.length?L.sort((x,y)=>ord[x.r.st]-ord[y.r.st]||y.b.t-x.b.t).map(({b,r})=>{
-      const tag=r.st==='won'?`<span class="tag won">Ganada +${cn(payout(b))}</span>`:r.st==='lost'?'<span class="tag lost">Perdida</span>':r.st==='void'?'<span class="tag">Anulada</span>':'<span class="tag">Pendiente</span>';
+      const tag=r.st==='won'?`<span class="tag won">Ganada +${cn(payout(b))}</span>`:r.st==='lost'?'<span class="tag lost">Perdida</span>':r.st==='void'?'<span class="tag">Anulada</span>':`<span class="tag">${r.why==='stats'?'Esperando estadísticas':'Pendiente'}</span>`;
       return `<div class="bt"><div><b>${esc(bDesc(b))}</b><small>${mName(b.m)} · ${cn(b.st)} a cuota ${odf(b.o)} · si acierta cobra ${cn(payout(b))}${b.t?' · '+fd(b.t):''}</small></div>${tag}${r.st==='pend'&&isOpen(b.m)?`<button type="button" class="btn" data-bcancel="${esc(b.id)}">Cancelar</button>`:''}</div>`}).join(''):'<div class="empty">Todavía no hay apuestas. Elige un partido arriba y toca una cuota.</div>';
   }
   const E=S.eco;
-  $('#bRules').innerHTML=`<p><b>Cómo se calculan las cuotas.</b> La página estima cuántos goles marcará cada jugador según los goles que marca y encaja por partido (los partidos recientes cuentan más) y los cara a cara entre los dos, y de ahí saca la probabilidad de cada resultado. Al empezar la liga, sin partidos, todos parten igual. La cuota es lo que cobras por cada moneda: con cuota 2,50, 1.000 monedas se convierten en 2.500. Como en cualquier casa de apuestas, las cuotas pagan un ${Math.round(MARGIN*100)}% menos de lo justo.</p>`+
-    `<p><b>Reglas.</b> ${E.betMax?`Entre ${cn(BMIN)} y ${cn(E.betMax)} monedas por partido. En tu propio partido ${E.betOwn?'solo puedes apostar a que ganas tú':'no puedes apostar'}.`:'Ahora mismo el organizador tiene las apuestas desactivadas.'} Las apuestas se cierran al apuntar el resultado${fb?' o cuando alguien pulsa «Cerrar apuestas» antes de empezar a jugar (solo el organizador puede volver a abrirlas)':''}. Hasta entonces puedes cancelar una apuesta y recuperar las monedas. Se cobra al apuntar el resultado; si se corrige, se recalcula. En el playoff, si el cruce cambia, la apuesta se anula y se devuelven las monedas. Monedas de la liga, sin dinero real.</p>`;
+  $('#bRules').innerHTML=`<p><b>Cómo se calculan las cuotas.</b> La página estima cuántos goles marcará cada jugador según los goles que marca y encaja por partido (los partidos recientes cuentan más; si hay estadísticas, cuentan también sus goles esperados, xG) y los cara a cara entre los dos, y de ahí saca la probabilidad de cada resultado. Al empezar la liga, sin partidos, todos parten igual. La cuota es lo que cobras por cada moneda: con cuota 2,50, 1.000 monedas se convierten en 2.500. Como en cualquier casa de apuestas, las cuotas pagan un ${Math.round(MARGIN*100)}% menos de lo justo.</p>`+
+    `<p><b>Reglas.</b> ${E.betMax?`Entre ${cn(BMIN)} y ${cn(E.betMax)} monedas por partido. En tu propio partido ${E.betOwn?'solo puedes apostar a que ganas tú':'no puedes apostar'}.`:'Ahora mismo el organizador tiene las apuestas desactivadas.'} Las apuestas se cierran al apuntar el resultado${fb?' o cuando alguien pulsa «Cerrar apuestas» antes de empezar a jugar (solo el organizador puede volver a abrirlas)':''}. Hasta entonces puedes cancelar una apuesta y recuperar las monedas. Se cobra al apuntar el resultado; si se corrige, se recalcula. En el playoff, si el cruce cambia, la apuesta se anula y se devuelven las monedas. Monedas de la liga, sin dinero real.</p>`+
+    `<p><b>Apuestas de estadísticas.</b> En cuanto la liga tiene estadísticas de algún partido, se abren apuestas de tiros a puerta, córners y tarjetas (más o menos de una cifra, sumando los dos) y de quién tendrá más posesión, con cuotas sacadas de las medias de cada jugador. Se cobran cuando se guardan las estadísticas de ese partido; hasta entonces quedan «esperando estadísticas». Si ${fb?'el organizador marca':'se marca'} que el partido no tendrá estadísticas, si falta ese dato o si la posesión queda igualada, la apuesta se anula y se devuelven las monedas.</p>`;
 }
 let slip=null;
 const bdlg=$('#bdlg');
@@ -1319,7 +1452,7 @@ function setStatus(){
   if(fb){ab.innerHTML=S.user?'<span class="l">Cerrar sesión</span><span class="s">Salir</span>':'<span class="l">Entrar con Google</span><span class="s">Entrar</span>';ab.title=S.user?`Sesión iniciada: ${S.user.email}`:'Entrar con Google para ver tu perfil y apuntar resultados'}
 }
 function render(){
-  const C=S.C=compute();
+  const C=S.C=compute();C.sa=statAgg(C);
   rHome(C);rTable(C);rJor(C);rRes(C);rStats(C);rPO(C);rPerfil(C);rFich();rBets();setStatus();drawEvo();
   if(C.champ!=null&&!S.partied&&['inicio','playoff'].includes(view())){S.partied=true;setTimeout(party,350)}
 }
@@ -1392,6 +1525,20 @@ function write(id,val){
   chain=job.catch(()=>{});
   return job;
 }
+// Guarda (o borra, con null) las estadísticas de un partido: en la nube si la liga es compartida, si no en este dispositivo.
+function writeStat(id,val){
+  const prev=S.stats[id],doc=val&&(val.n?{h:val.h,a:val.a,n:true,t:val.t||Date.now()}:{h:val.h,a:val.a,s:val.s,ia:!!val.ia,t:val.t||Date.now()});
+  const c=doc&&cleanStat(id,doc);if(c)S.stats[id]=c;else delete S.stats[id];
+  render();
+  if(!fbOn()){statsSave();return Promise.resolve(true)}
+  const job=chain.then(async()=>{
+    const ref=R('stats',id);
+    try{if(c)await FB.fs.setDoc(ref,doc);else await FB.fs.deleteDoc(ref);return true}
+    catch(e){if(prev)S.stats[id]=prev;else delete S.stats[id];render();toast(e&&e.code==='permission-denied'?'Firebase no ha dejado guardar las estadísticas: revisa que las reglas nuevas estén publicadas.':'No se pudieron guardar las estadísticas. Inténtalo de nuevo.');return false}
+  });
+  chain=job.catch(()=>{});
+  return job;
+}
 async function replaceAll(out){
   const ids=new Set([...Object.keys(S.res),...Object.keys(out)]);
   for(const id of ids){const nv=out[id]||null,ov=S.res[id]||null;if(JSON.stringify(nv)!==JSON.stringify(ov))await write(id,nv)}
@@ -1425,6 +1572,7 @@ function openM(id){
   $('#ph').value=r&&r.ph!=null?r.ph:'';$('#pa').value=r&&r.pa!=null?r.pa:'';
   $('#dWarn').textContent=!po&&C.anyPO?'El playoff ya ha empezado: cambiar este resultado puede alterar los cruces.':'';
   $('#dDel').hidden=!r;$('#dErr').textContent='';
+  stOpen(id,h,a);
   syncPen();dlg.showModal();
 }
 function save(){
@@ -1436,17 +1584,150 @@ function save(){
   const v={h,a,t:Date.now()};
   if(po){v.home=P[hp];v.away=P[ap];v.et=$('#et').checked||h===a;
     if(h===a){const ph=num($('#ph').value),pa=num($('#pa').value);if(ph==null||pa==null)return err('Hay empate: apunta cómo acabó la tanda de penaltis.');if(ph===pa)return err('La tanda de penaltis no puede terminar en empate.');v.ph=ph;v.pa=pa}}
+  const sr=readStats();if(sr.err){$('#dSt').open=true;return err(sr.err)}
+  const ps=S.stats[id],sv=Object.keys(sr.s).length?{h:P[hp],a:P[ap],s:sr.s,ia:!!cur.ia,t:Date.now()}:null;
+  const stCh=sv?!(ps&&!ps.n&&ps.h===sv.h&&ps.a===sv.a&&JSON.stringify(ps.s)===JSON.stringify(sv.s)):!!(ps&&!ps.n);
   dlg.close();
-  if(prev&&prev.h===v.h&&prev.a===v.a&&!!prev.et===!!v.et&&prev.ph===v.ph&&prev.pa===v.pa)return;
-  write(id,v).then(ok=>{if(ok)toast(`Guardado: ${P[hp]} ${h}-${a} ${P[ap]}`,()=>write(id,prev))});
+  if(prev&&prev.h===v.h&&prev.a===v.a&&!!prev.et===!!v.et&&prev.ph===v.ph&&prev.pa===v.pa){if(stCh)writeStat(id,sv).then(ok=>ok&&toast(sv?'Estadísticas guardadas.':'Estadísticas borradas.'));return}
+  write(id,v).then(ok=>{if(!ok)return;toast(`Guardado: ${P[hp]} ${h}-${a} ${P[ap]}${sv&&stCh?' con sus estadísticas':''}`,()=>write(id,prev));if(stCh)writeStat(id,sv)});
 }
 $('#dOk').addEventListener('click',save);
 $('#dNo').addEventListener('click',()=>dlg.close());
-$('#dDel').addEventListener('click',()=>{if(!cur)return;const {id,prev,h,a}=cur;dlg.close();write(id,null).then(ok=>{if(ok)toast(`Resultado borrado: ${P[h]} - ${P[a]}`,()=>write(id,prev))})});
+$('#dDel').addEventListener('click',()=>{if(!cur)return;const {id,prev,h,a}=cur,pst=S.stats[id];dlg.close();write(id,null).then(ok=>{if(!ok)return;if(pst)writeStat(id,null);toast(`Resultado borrado: ${P[h]} - ${P[a]}`,()=>write(id,prev).then(k=>{if(k&&pst)writeStat(id,pst)}))})});
 dlg.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type==='number'){e.preventDefault();save()}});
-dlg.addEventListener('input',syncPen);
+dlg.addEventListener('input',()=>{syncPen();stUpd()});
 dlg.addEventListener('close',()=>{cur=null});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+// ---- Estadísticas en la ventana del resultado: foto leída con IA (servidor de Render) o números a mano ----
+const canPhoto=()=>fbOn()&&!!LECTOR&&!!S.user&&!!cur&&(S.acct.admin||myP()===cur.h||myP()===cur.a);
+// El servidor gratuito de Render se duerme si no se usa: al abrir la ventana se le despierta para que la foto tarde menos.
+let wakeT=0;
+function wakeLector(){if(Date.now()-wakeT<6e5)return;wakeT=Date.now();fetch(LECTOR+'/salud').catch(()=>{})}
+function stOpen(id,h,a){
+  const st=S.stats[id],ok=st&&!st.n&&st.h===P[h]&&st.a===P[a]?st:null;
+  cur.ia=!!(ok&&ok.ia);cur.fromPhoto=false;
+  $('#dStG').innerHTML=`<span></span><span class="hd">${P[h]}</span><span class="hd">${P[a]}</span>`+SK.map(([k,l,u])=>{const v=ok&&ok.s[k],at=`type="text" inputmode="${SKM[k].dec?'decimal':'numeric'}" autocomplete="off" maxlength="5"`;
+    return `<label for="s-h-${k}">${l}${u?' <small>(%)</small>':''}</label><input id="s-h-${k}" ${at} aria-label="${l}: ${P[h]}" value="${v?sfmt(k,v[0]):''}"><input id="s-a-${k}" ${at} aria-label="${l}: ${P[a]}" value="${v?sfmt(k,v[1]):''}">`}).join('');
+  const ph=canPhoto();
+  $('#dFotoR').hidden=!ph;$('#dFotoB').disabled=false;$('#dFotoM').textContent='';
+  $('#dStN').textContent=ph?'Con «Leer foto de las estadísticas» la IA rellena estos números desde una captura o foto de la pantalla de estadísticas del final del partido; revísalos antes de guardar.':fbOn()&&LECTOR&&S.user?'Solo los dos jugadores del partido y el organizador pueden leer la foto con IA. Puedes apuntar los números a mano.':'Apunta los números de la pantalla de estadísticas del juego. Todos son opcionales.';
+  $('#dSt').open=!!ok;
+  stUpd();
+  if(ph)wakeLector();
+}
+function stUpd(){
+  if(!cur)return;let n=0;
+  for(const [k] of SK)if($('#s-h-'+k).value.trim()!==''||$('#s-a-'+k).value.trim()!=='')n++;
+  $('#dStS').textContent=n?`${pl(n,'dato','datos')}${cur.ia?' · de una foto':''}`:'Opcional';
+}
+function readStats(){
+  const s={};
+  for(const [k,l] of SK){
+    const m=SKM[k],vh=$('#s-h-'+k).value.trim(),va=$('#s-a-'+k).value.trim();
+    if(vh===''&&va==='')continue;
+    if(vh===''||va==='')return{err:`Estadísticas: falta un número en «${l}».`};
+    const p=v=>{const n=Number(v.replace(',','.'));return Number.isFinite(n)&&n>=0&&n<=m.max&&(m.dec||Number.isInteger(n))?Math.round(n*10)/10:null};
+    const x=p(vh),y=p(va);
+    if(x==null||y==null)return{err:`Estadísticas: «${l}» tiene un número que no vale${m.dec?'':' (tiene que ser entero)'}${m.u?' (de 0 a 100)':''}.`};
+    s[k]=[x,y];
+  }
+  if(s.pos&&Math.abs(s.pos[0]+s.pos[1]-100)>2)return{err:'Estadísticas: la posesión de los dos tiene que sumar 100 %.'};
+  if(s.tap&&s.tiros&&(s.tap[0]>s.tiros[0]||s.tap[1]>s.tiros[1]))return{err:'Estadísticas: no puede haber más tiros a puerta que tiros.'};
+  return{s};
+}
+// Reduce la foto (lado largo de 2.000 píxeles como mucho) y la pasa a JPG: sube antes y la IA la lee igual de bien.
+async function photoB64(file){
+  let src,done=()=>{};
+  try{src=await createImageBitmap(file);done=()=>src.close&&src.close()}
+  catch(e){const u=URL.createObjectURL(file);src=new Image();src.src=u;done=()=>URL.revokeObjectURL(u);try{await src.decode()}catch(e2){done();throw new Error('No se puede abrir esa imagen. Prueba con una captura en JPG o PNG.')}}
+  const W=src.naturalWidth||src.width,H=src.naturalHeight||src.height,k=Math.min(1,2000/Math.max(W,H)),c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(H*k));c.getContext('2d').drawImage(src,0,0,c.width,c.height);done();
+  return c.toDataURL('image/jpeg',.88).split(',')[1];
+}
+async function readPhoto(file){
+  if(!cur)return;
+  const id=cur.id,b=$('#dFotoB'),msg=t=>{if(cur&&cur.id===id)$('#dFotoM').textContent=t};
+  b.disabled=true;msg('Preparando la foto…');
+  const slow=setTimeout(()=>msg('Leyendo… Si el lector estaba dormido, la primera foto puede tardar hasta un minuto.'),8000);
+  try{
+    const img=await photoB64(file);msg('Leyendo las estadísticas con IA…');
+    const u=FB&&FB.auth.currentUser;if(!u)throw new Error('Vuelve a entrar con tu cuenta de Google.');
+    const r=await fetch(LECTOR+'/leer',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+await u.getIdToken()},body:JSON.stringify({imagen:img,tipo:'image/jpeg'}),signal:AbortSignal.timeout(150000)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.ok)throw new Error(j.error||'El lector no ha respondido bien. Inténtalo de nuevo.');
+    if(cur&&cur.id===id)applyReading(j.lectura);
+  }catch(e){msg(e&&e.name==='TimeoutError'?'El lector ha tardado demasiado. Inténtalo de nuevo.':e&&e.name==='TypeError'?'No se pudo conectar con el lector. Revisa la conexión o inténtalo dentro de un minuto.':e&&e.message||'No se pudo leer la foto.')}
+  finally{clearTimeout(slow);b.disabled=false;$('#dFoto').value=''}
+}
+function applyReading(L){
+  const m=$('#dFotoM'),S2=L&&L.stats||{};
+  if(!L||!L.es_pantalla){m.textContent='Esa imagen no parece la pantalla de estadísticas de un partido. Prueba con otra foto.';return}
+  const got=SK.filter(([k])=>Array.isArray(S2[k])).length;
+  if(!got&&!S2.goles){m.textContent='No se ha podido leer ningún número. Prueba con una foto más nítida y tomada de frente.';return}
+  for(const [k] of SK){const v=S2[k];$('#s-h-'+k).value=Array.isArray(v)?sfmt(k,v[0]):'';$('#s-a-'+k).value=Array.isArray(v)?sfmt(k,v[1]):''}
+  cur.ia=true;cur.fromPhoto=false;
+  const g=S2.goles;let sc='';
+  if(Array.isArray(g)&&okInt(g[0])&&okInt(g[1])){$('#gh').value=g[0];$('#ga').value=g[1];cur.fromPhoto=true;syncPen();sc=` Marcador: ${g[0]}-${g[1]}.`}
+  const side=L.equipo_izq||L.equipo_der?` ${L.equipo_izq||'El equipo de la izquierda'} se ha puesto como ${P[cur.h]} y ${L.equipo_der||'el de la derecha'} como ${P[cur.a]}: si es al revés, pulsa «Cambiar lados».`:` La columna izquierda de la foto se ha puesto como ${P[cur.h]}: si es al revés, pulsa «Cambiar lados».`;
+  m.textContent=`Leídos ${pl(got,'dato','datos')}.${sc}${side} Revisa los números antes de guardar.${L.avisos?' Aviso del lector: '+L.avisos:''}`;
+  $('#dSt').open=true;stUpd();
+}
+$('#dFotoB').addEventListener('click',()=>$('#dFoto').click());
+$('#dFoto').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)readPhoto(f)});
+$('#dSwap').addEventListener('click',()=>{
+  if(!cur)return;
+  for(const [k] of SK){const x=$('#s-h-'+k),y=$('#s-a-'+k);[x.value,y.value]=[y.value,x.value]}
+  if(cur.fromPhoto){const x=$('#gh'),y=$('#ga');[x.value,y.value]=[y.value,x.value];syncPen()}
+  $('#dFotoM').textContent=`Lados cambiados${cur.fromPhoto?', también el marcador':''}. Revisa los números antes de guardar.`;stUpd();
+});
+$('#dStClr').addEventListener('click',()=>{if(!cur)return;for(const [k] of SK)$('#s-h-'+k).value=$('#s-a-'+k).value='';cur.ia=false;cur.fromPhoto=false;$('#dFotoM').textContent='';stUpd()});
+async function noStats(id){
+  const m=MB[id];if(!m||S.stats[id])return;
+  if(!await ask(`¿Confirmas que el partido ${P[m.h]} - ${P[m.a]} (${mName(id)}) no tendrá estadísticas? Sus apuestas de estadísticas se anularán y se devolverán las monedas. Si más tarde alguien guarda las estadísticas, se cobrarán con ellas.`,'Anular'))return;
+  writeStat(id,{h:P[m.h],a:P[m.a],n:true,t:Date.now()}).then(ok=>ok&&toast('Apuestas de estadísticas anuladas.'));
+}
+
+// ---- Página de estadísticas: medias de cada jugador y comparación partido a partido ----
+const d1=v=>v==null?'—':dec(v),pcs=v=>v==null?'—':Math.round(v)+' %';
+function rMS(C){
+  const A=C.sa,L=A.L;
+  $('#msNote').textContent=L.length?`Con ${pl(L.length,'partido','partidos')} que tienen estadísticas, leídas de la foto de la pantalla de estadísticas o apuntadas a mano. Son medias por partido de cada jugador.`:'Todavía no hay estadísticas de ningún partido. Al apuntar un resultado, abre «Estadísticas del partido» y sube una foto o captura de la pantalla de estadísticas del final del partido (o apunta los números a mano). Aquí saldrán tiros, posesión, goles esperados (xG), faltas y más.';
+  $('#msBody').hidden=!L.length;if(!L.length)return;
+  const Q=A.P,act=P.map((_,i)=>i).filter(i=>Q[i].n);
+  const per=(i,k)=>Q[i].k[k]?Q[i].f[k]/Q[i].k[k]:null,fin=i=>Q[i].nx?Q[i].g-Q[i].xg:null;
+  const top=fn=>{const v=act.map(fn),ok=v.filter(x=>x!=null);if(!ok.length)return null;const b=Math.max(...ok);return{v:b,n:lst(act.filter((_,j)=>v[j]===b).map(i=>P[i]))}};
+  const card=(t,x,f)=>`<div class="lc"><small>${t}</small><b>${x?x.n:'—'}</b><span>${x?f(x.v):'Sin datos todavía'}</span></div>`;
+  $('#msLead').innerHTML=card('Más peligroso',top(i=>per(i,'xg')),v=>`${dec(v)} goles esperados (xG) por partido`)+
+    card('Mejor definición',top(fin),v=>`${dsg(v)} goles respecto a sus xG`)+
+    card('Más posesión',top(i=>per(i,'pos')),v=>`${Math.round(v)} % de media`)+
+    card('Más tiros a puerta',top(i=>per(i,'tap')),v=>`${dec(v)} por partido`)+
+    card('Mejor pase',top(i=>per(i,'ppas')),v=>`${Math.round(v)} % de pases buenos`)+
+    card('El más duro',top(i=>per(i,'faltas')),v=>`${dec(v)} faltas por partido`);
+  const cols=[['PJ','Partidos con estadísticas',i=>Q[i].n],['Posesión','Posesión media',i=>pcs(per(i,'pos'))],['Tiros','Tiros por partido',i=>d1(per(i,'tiros'))],['A puerta','Tiros a puerta por partido',i=>d1(per(i,'tap'))],['xG','Goles esperados por partido',i=>d1(per(i,'xg'))],
+    ['Goles − xG','Goles marcados menos goles esperados, en total: si es positivo, marca más de lo que dicen sus ocasiones',i=>fin(i)==null?'—':dsg(fin(i))],['Pases','Pases por partido',i=>d1(per(i,'pases'))],['Precisión','Precisión de pases media',i=>pcs(per(i,'ppas'))],
+    ['Faltas','Faltas por partido',i=>d1(per(i,'faltas'))],['Amarillas','Tarjetas amarillas en total',i=>Q[i].k.ama?Q[i].f.ama:'—'],['Rojas','Tarjetas rojas en total',i=>Q[i].k.roj?Q[i].f.roj:'—'],['Córners','Córners por partido',i=>d1(per(i,'cor'))],['Paradas','Paradas por partido',i=>d1(per(i,'par'))]];
+  const ord=act.slice().sort((x,y)=>(per(y,'xg')??-1)-(per(x,'xg')??-1)||Q[y].n-Q[x].n);
+  $('#msTbl').innerHTML=`<thead><tr><th class="l">Jugador</th>${cols.map(([t,d])=>`<th title="${d}">${t}</th>`).join('')}</tr></thead><tbody>${ord.map(i=>`<tr><td class="l"><span class="who">${av(i)}${P[i]}</span></td>${cols.map(([,,f])=>`<td>${f(i)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  if(!S.msU||!L.some(x=>x.id===S.ms))S.ms=L[0].id;
+  $('#msSel').innerHTML=L.map(x=>`<option value="${x.id}"${x.id===S.ms?' selected':''}>${mName(x.id)} · ${P[x.h]} ${x.r.h}-${x.r.a} ${P[x.a]}</option>`).join('');
+  $('#msCmp').innerHTML=cmpHTML(L.find(x=>x.id===S.ms));
+}
+function cmpHTML(x){
+  const {h,a,r,st}=x;
+  return `<div class="cmh">${av(h)}<span>${P[h]} ${r.h}–${r.a} ${P[a]}</span>${av(a)}</div><p class="note cmn">${st.ia?'Leídas de la foto de la pantalla de estadísticas':'Apuntadas a mano'}</p><div class="cmp">`+
+    SK.filter(([k])=>st.s[k]).map(([k,l,u])=>{const [p,q]=st.s[k],z=!p&&!q,f=v=>sfmt(k,v)+(u?' %':'');
+      return `<div class="cr"><small>${l}</small><b>${f(p)}</b><div class="bar" aria-hidden="true"><i${z?' class="z"':''} style="flex:${z?1:p};--c:${COL[h]}"></i><i${z?' class="z"':''} style="flex:${z?1:q};--c:${COL[a]}"></i></div><b class="r">${f(q)}</b></div>`}).join('')+'</div>';
+}
+function msProf(C,p){
+  const x=C.sa.P[p];
+  if(!x.n)return '<div class="empty">Todavía no hay estadísticas de tus partidos. Se suman cuando, al apuntar un resultado, se guardan las de la pantalla de estadísticas (leídas de una foto o a mano).</div>';
+  const per=k=>x.k[k]?x.f[k]/x.k[k]:null;
+  const kv=[['Partidos con datos',x.n],['Posesión media',pcs(per('pos'))],['Tiros por partido',d1(per('tiros'))],['A puerta por partido',d1(per('tap'))],['xG por partido',d1(per('xg'))],['Goles − xG',x.nx?dsg(x.g-x.xg):'—'],
+    ['Precisión de pases',pcs(per('ppas'))],['Faltas por partido',d1(per('faltas'))],['Tarjetas',x.k.ama||x.k.roj?`${x.f.ama||0}<span> am.</span> ${x.f.roj||0}<span> roj.</span>`:'—'],['Córners por partido',d1(per('cor'))],['Paradas por partido',d1(per('par'))]];
+  return `<div class="kv">${kv.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>`;
+}
+$('#msSel').addEventListener('change',()=>{S.ms=$('#msSel').value;S.msU=true;if(S.C)rMS(S.C)});
 
 function ask(msg,okLabel){
   return new Promise(res=>{const d=$('#cfm');$('#cMsg').textContent=msg;$('#cOk').textContent=okLabel;let v=false;
@@ -1455,7 +1736,7 @@ function ask(msg,okLabel){
 }
 
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-m],[data-jump],[data-pick],[data-party],[data-del],[data-st],[data-act],[data-buy],[data-sell],[data-bet],[data-bj],[data-bq],[data-bcancel],[data-block],[data-bopen]');if(!t)return;
+  const t=e.target.closest('[data-m],[data-jump],[data-pick],[data-party],[data-del],[data-st],[data-act],[data-buy],[data-sell],[data-bet],[data-bj],[data-bq],[data-bcancel],[data-block],[data-bopen],[data-snone]');if(!t)return;
   const ds=t.dataset;
   if(ds.act)act(ds.act,t);
   else if(ds.buy)buy(Number(ds.buy));
@@ -1466,6 +1747,7 @@ document.addEventListener('click',e=>{
   else if(ds.bcancel)cancelBet(ds.bcancel);
   else if(ds.block)lockBets(ds.block,true);
   else if(ds.bopen)lockBets(ds.bopen,false);
+  else if(ds.snone)noStats(ds.snone);
   else if(ds.st){const inp=$('#'+ds.st);inp.value=Math.max(0,Math.min(99,(parseInt(inp.value,10)||0)+Number(ds.d)));syncPen()}
   else if(ds.m)openM(ds.m);
   else if(ds.jump){const el=$('#jc-'+ds.jump);if(el)el.scrollIntoView({behavior:reduce()?'auto':'smooth',block:'start'})}
@@ -1493,7 +1775,7 @@ $('#bkLoad').addEventListener('click',async()=>{
 $('#reset').addEventListener('click',async()=>{
   const n=Object.keys(S.res).length;if(!n){toast('La liga ya está vacía.');return}
   if(!await ask(`Se borrarán los ${n} resultados guardados${S.mode==='shared'?' para todos los que usan esta liga':''}. No se puede deshacer: si quieres, copia antes los resultados.`,'Borrar todo'))return;
-  await replaceAll({});toast('Liga reiniciada.');
+  await replaceAll({});for(const id of Object.keys(S.stats))await writeStat(id,null);toast('Liga reiniciada.');
 });
 
 function view(){const v=location.hash.slice(1);return VIEWS.includes(v)?v:'inicio'}
@@ -1506,7 +1788,7 @@ function route(){
   if(S.C&&S.C.champ!=null&&!S.partied&&(v==='inicio'||v==='playoff')){S.partied=true;setTimeout(party,350)}
 }
 addEventListener('hashchange',route);
-addEventListener('storage',e=>{if(e.key===KEY&&S.mode==='local'){S.res=lsLoad();render()}if(e.key===ECOL&&!fbOn()){S.eco=ecoLoad();render()}if(e.key===SQL&&!fbOn()){S.squads=squadsLoad();render()}if(e.key===BTL&&!fbOn()){S.bets=betsLoad();render()}});
+addEventListener('storage',e=>{if(e.key===KEY&&S.mode==='local'){S.res=lsLoad();render()}if(e.key===ECOL&&!fbOn()){S.eco=ecoLoad();render()}if(e.key===SQL&&!fbOn()){S.squads=squadsLoad();render()}if(e.key===BTL&&!fbOn()){S.bets=betsLoad();render()}if(e.key===STK&&!fbOn()){S.stats=statsLoad();render()}});
 
 async function connectFirebase(cfg){
   S.mode='loading';S.backend='fb';S.canWrite=false;render();
@@ -1523,6 +1805,7 @@ async function connectFirebase(cfg){
     au.onAuthStateChanged(FB.auth,u=>{S.user=u?{email:u.email||'tu cuenta',uid:u.uid,name:u.displayName||''}:null;watchAcct(u)});
     fs.onSnapshot(R('config','economy'),s=>{S.eco=cleanEco(s.exists()?s.data():null);render()},()=>{});
     fs.onSnapshot(fs.collection(FB.fdb,'locks'),s=>{S.locks=new Set(s.docs.map(d=>d.id));render()},()=>{});
+    fs.onSnapshot(fs.collection(FB.fdb,'stats'),s=>{const o={};s.forEach(d=>{const v=cleanStat(d.id,d.data());if(v)o[d.id]=v});S.stats=o;render()},()=>{});
     fs.onSnapshot(fs.collection(FB.fdb,'matches'),snap=>{
       const r={};snap.forEach(d=>{const v=clean(d.id,d.data());if(v)r[d.id]=v});
       S.res=r;S.mode='shared';
@@ -1654,7 +1937,7 @@ async function connect(){
   try{const u=await c.use('user');if(u&&typeof u.can==='function'){const w=await u.can('data.write');if(w===false){S.canWrite=false;render()}}}catch(e){}
 }
 
-S.eco=ecoLoad();S.squads=squadsLoad();S.bets=betsLoad();
+S.eco=ecoLoad();S.squads=squadsLoad();S.bets=betsLoad();S.stats=statsLoad();
 render();route();connect();
 }
 </script>
