@@ -6,7 +6,9 @@ rules_version = '2';
 //  - Cada amigo crea su propia cuenta (correo y contraseña, o Google) con el código de la liga y elige su jugador.
 //    No hace falta que el organizador confirme nada. Cada jugador solo puede tener una cuenta.
 //  - Los jugadores con cuenta y el organizador pueden apuntar resultados.
-//  - Lo privado de cada jugador (su plantilla, sus apuestas y sus ajustes de monedas) solo lo ve él.
+//  - Lo privado de cada jugador (sus apuestas, sus ajustes de monedas y sus cartas favoritas) solo lo ve él.
+//  - El perfil de cada jugador (foto, equipo favorito, formación principal) y su plantilla son públicos;
+//    solo los cambia él (el organizador puede quitar una foto).
 //  - Solo se puede apostar a partidos sin resultado y con las apuestas abiertas.
 //  - Las estadísticas de cada partido (tiros, posesión, xG…) son públicas, como los resultados.
 service cloud.firestore {
@@ -84,6 +86,23 @@ service cloud.firestore {
           && d.s.keys().hasOnly(['pos', 'tiros', 'tap', 'xg', 'pases', 'ppas', 'entr', 'inter', 'par', 'faltas', 'fdj', 'cor', 'ama', 'roj'])))
         && ('s' in d || 'n' in d)
         && exists(/databases/$(database)/documents/matches/$(id));
+    }
+
+    // Perfil público: foto (pequeña, guardada como texto data:image/…;base64), equipo favorito y formación principal.
+    function perfilValido() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['ph', 'tm', 'tn', 'f', 't'])
+        && d.t is int
+        && (!('ph' in d) || (d.ph is string && d.ph.size() <= 60000
+          && d.ph.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$')))
+        && (!('tm' in d) || entre(d.tm, 0, 100000000))
+        && (!('tn' in d) || (d.tn is string && d.tn.size() <= 60))
+        && (!('f' in d) || (d.f is string && d.f.size() <= 24));
+    }
+    match /profiles/{p} {
+      allow read: if true;
+      allow create, update: if jugador(p) && (esJugador(p) || organizador()) && perfilValido();
+      allow delete: if esJugador(p) || organizador();
     }
 
     // Resultados de la liga y del playoff.
@@ -198,17 +217,29 @@ service cloud.firestore {
         && request.resource.data.t is int;
     }
 
-    // Plantilla de cada jugador: solo la ve y la cambia él. f es la formación, xi los 11 titulares y bn el banquillo.
+    // Plantilla de cada jugador: la ve todo el mundo (en su perfil público) y solo la cambia él.
+    // f es la formación, xi los 11 titulares, bn el banquillo y h el historial de compras y ventas (las últimas 120).
     match /private/{p}/squad/{doc} {
-      allow read: if esJugador(p);
+      allow read: if true;
       allow write: if esJugador(p) && doc == 'main'
-        && request.resource.data.keys().hasOnly(['cards', 't', 'f', 'xi', 'bn'])
+        && request.resource.data.keys().hasOnly(['cards', 't', 'f', 'xi', 'bn', 'h'])
+        && (!('h' in request.resource.data) || (request.resource.data.h is list && request.resource.data.h.size() <= 120))
         && request.resource.data.cards is list
         && request.resource.data.cards.size() <= 60
         && request.resource.data.t is int
         && (!('f' in request.resource.data) || (request.resource.data.f is string && request.resource.data.f.size() <= 24))
         && (!('xi' in request.resource.data) || (request.resource.data.xi is list && request.resource.data.xi.size() <= 11))
         && (!('bn' in request.resource.data) || (request.resource.data.bn is list && request.resource.data.bn.size() <= 7));
+    }
+
+    // Cartas favoritas de cada jugador: solo las ve y las cambia él.
+    match /private/{p}/prefs/{doc} {
+      allow read: if esJugador(p);
+      allow write: if esJugador(p) && doc == 'main'
+        && request.resource.data.keys().hasOnly(['fav', 't'])
+        && request.resource.data.fav is list
+        && request.resource.data.fav.size() <= 60
+        && request.resource.data.t is int;
     }
 
     // Apuestas de cada jugador: solo las ve él. Se hacen antes del partido y se pueden cancelar mientras sigan abiertas.
