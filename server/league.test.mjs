@@ -14,7 +14,7 @@ test('La simulación conserva la liga y fija el playoff al terminar 30 partidos'
   assert.equal(compute({}).sf1.ready, false);
 });
 test(
-  'Confirmación, apuestas, mercado, sanciones y copias',
+  'Confirmación, apuestas, plantillas gratuitas, sanciones y copias',
   { skip: !process.env.FIRESTORE_EMULATOR_HOST },
   async () => {
     const projectId = 'demo-league';
@@ -93,17 +93,15 @@ test(
     assert.deepEqual((await read('stats/' + id)).s.pos, [55, 45]);
     await assert.rejects(send(0, 'reset'), Denied);
     await assert.rejects(send(0, 'buy', { id: 11, price: 0 }), Denied);
-    await send(0, 'buy', { id: 11, price: 1000 });
-    await send(1, 'offer', { seller: 0, id: 11, amount: 1500 });
-    const offer = '1-0-11',
-      v = async () => ({ id: offer, version: (await read('offers/' + offer)).t });
-    await send(0, 'counter', { ...(await v()), amount: 2000 });
-    const accepted = await v();
-    const out = await Promise.allSettled([send(1, 'accept', accepted), send(1, 'accept', accepted)]);
-    assert.equal(out.filter((o) => o.status === 'fulfilled').length, 1);
-    assert.equal((await read('private/Jorge/squad/main')).cards.length, 0);
-    assert.equal((await read('private/Galera/squad/main')).cards[0].pr, 2000);
-    await send(9, 'fine', { player: 0, amount: 300, reason: 'Prueba' });
+    await assert.rejects(send(0,'buy',{id:11,price:1000}),Denied);
+    await assert.rejects(send(1,'offer',{seller:0,id:11,amount:1500}),Denied);
+    await send(0,'addCard',{id:11});
+    const squad=async()=>read('private/Jorge/squad/main');
+    assert.equal((await squad()).cards[0].pr,0);
+    await assert.rejects(send(0,'addCard',{id:11}),Denied);
+    await send(0,'removeCard',{id:11});
+    assert.equal((await squad()).cards.length,0);
+    await send(9,'fine',{player:0,amount:0,reason:'Prueba'});
     const { key } = await send(9, 'backup');
     await send(9, 'reset');
     assert.equal(await read('matches/' + id), undefined);

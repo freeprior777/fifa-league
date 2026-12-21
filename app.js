@@ -509,7 +509,7 @@
   }
   const jh = (r) => {
     const k = M.filter((m) => m.r === r && S.res[m.id]).length;
-    return `<div class="jh"><b>Jornada ${r}</b><span>${r <= 5 ? 'Ida' : 'Vuelta'} · ${k}/3 jugados</span></div>`;
+    return `<div class="jh"><b>Jornada ${r}</b><span>${r <= 5 ? 'Ida' : 'Vuelta'} · ${k}/3 jugados</span></div><div class="round-rule"><strong>Reglas de la jornada ${r}</strong><br>${r===1?'Solo cartas de plata (65–74) en el once y el banquillo. Sin oros ni bronces. <a href="#fichajes">Preparar equipo</a>':'Pendientes de definir. Sin límite salarial anunciado.'}</div>`;
   };
   function champHTML(C) {
     const c = C.champ,
@@ -744,8 +744,8 @@
       `<div class="mv"><div><b>${esc(x.txt)}</b><small>${esc([x.sub, fd(x.t)].filter(Boolean).join(' · '))}</small></div><span class="amt ${x.amt < 0 ? 'dn' : 'up'}">${sgc(x.amt)}</span></div>`;
     return (
       `<div class="pfh">${bigAv(p)}<div><h2>${P[p]}</h2><p>${uname(p) ? '@' + esc(uname(p)) + ' · ' : ''}${s.pj ? `${s.pos}º en la clasificación${s.pos <= 4 ? ' · zona de playoff' : ''}` : 'Todavía sin partidos'}${luOf(p) ? ' · juega con ' + luOf(p).f : ''} · <a href="#jugador/${P[p]}">Ver ${fb ? 'mi' : 'su'} perfil público</a></p></div></div>` +
-      `<div class="g2"><div class="wal"><small>${fb ? 'Tus monedas' : 'Monedas'}</small><div class="bal"><svg class="coin" viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg>${cn(w.total)}</div><p>Sirven para fichar jugadores y para apostar.</p>` +
-      `<dl><dt>Presupuesto inicial</dt><dd>${cn(S.eco.start)}</dd><dt>Partidos de liga</dt><dd>${sgc(w.liga)}</dd><dt>Playoff</dt><dd>${sgc(w.po)}</dd>${fb ? `<dt>Ajustes del organizador</dt><dd>${sgc(w.aj)}</dd>` : ''}<dt>Fichajes (<a href="#fichajes">ver plantilla</a>)</dt><dd>${sgc(w.fich)}</dd><dt>Apuestas (<a href="#apuestas">ver</a>)</dt><dd>${sgc(w.ap)}</dd></dl></div>` +
+      `<div class="g2"><div class="wal"><small>${fb ? 'Tus monedas' : 'Monedas'}</small><div class="bal"><svg class="coin" viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg>${cn(w.total)}</div><p>Solo sirven para apostar.</p>` +
+      `<dl><dt>Presupuesto inicial</dt><dd>${cn(S.eco.start)}</dd><dt>Partidos de liga</dt><dd>${sgc(w.liga)}</dd><dt>Playoff</dt><dd>${sgc(w.po)}</dd>${fb ? `<dt>Ajustes del organizador</dt><dd>${sgc(w.aj)}</dd>` : ''}<dt>Apuestas (<a href="#apuestas">ver</a>)</dt><dd>${sgc(w.ap)}</dd></dl></div>` +
       `<div><h3 class="h3">Movimientos</h3>${w.L.length ? w.L.map(mv).join('') : '<div class="empty">Aún no hay movimientos: cada partido jugado suma monedas.</div>'}</div></div>` +
       `<h2 class="mt">${fb ? 'Tus logros' : 'Logros'}</h2>${logrosHTML(C, p)}` +
       `<h2 class="mt">${fb ? 'Tu ficha' : 'Ficha'}</h2>${fichaHTML(C, p)}` +
@@ -851,7 +851,7 @@
   const histRow = (x) =>
     `<div class="hr"><span class="tag ${x.k}">${x.k === 'c' ? 'Fichaje' : 'Venta'}</span><span><b>${esc(x.n)}</b> (${x.o})<small>${[x.k === 'c' ? 'Fichado' : 'Vendido', fd(x.t)].filter(Boolean).join(' · ')}</small></span><span class="amt ${x.k === 'c' ? 'dn' : 'up'}">${x.k === 'c' ? '−' : '+'}${cn(x.pr)}</span></div>`;
   const sqRow = (c, sell) =>
-    `<div class="sqr"><img src="${esc(cardImg(c.id))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='icons/player.svg'"><span class="o ${tier(c.o)}">${c.o}</span><span class="n">${esc(c.n)}<small>${esc(c.pos)} · ${TN[tier(c.o)]} · ${sell ? 'pagaste' : 'costó'} ${cn(c.pr)}</small></span>${sell ? `<button type="button" class="btn" data-sell="${c.id}">Vender</button>` : ''}</div>`;
+    `<div class="sqr"><img src="${esc(cardImg(c.id))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='icons/player.svg'"><span class="o ${tier(c.o)}">${c.o}</span><span class="n">${esc(c.n)}<small>${esc(c.pos)} · ${TN[tier(c.o)]}</small></span>${sell ? `<button type="button" class="btn" data-sell="${c.id}">Quitar</button>` : ''}</div>`;
   const sqSort = (sq) => sq.slice().sort((a, b) => (GRP[a.pos] ?? 9) - (GRP[b.pos] ?? 9) || b.o - a.o);
   // Jugador del perfil público: el de la dirección (#jugador/Pablo) o, si no, el propio.
   function jugP() {
@@ -889,12 +889,12 @@
       sqh =
         '<div class="empty">Las plantillas de los demás se verán cuando el organizador publique en Firebase las reglas nuevas (archivo firestore.rules).</div>';
     else if (wait) sqh = '<div class="empty">Cargando la plantilla…</div>';
-    else if (!sq.length) sqh = `<div class="empty">${P[p]} todavía no ha fichado a nadie.</div>`;
+    else if (!sq.length) sqh = `<div class="empty">${P[p]} todavía no ha añadido jugadores.</div>`;
     else {
       const val = sq.reduce((a, c) => a + c.pr, 0),
         golds = sq.filter((c) => c.o >= 75).length;
       sqh =
-        `<div class="sqh"><div class="fg"><small>Jugadores</small><b>${sq.length}</b></div><div class="fg"><small>Oros</small><b>${golds}</b></div><div class="fg"><small>Valor de la plantilla</small><b>${cn(val)}</b></div></div>` +
+        `<div class="sqh"><div class="fg"><small>Jugadores</small><b>${sq.length}</b></div><div class="fg"><small>Oros</small><b>${golds}</b></div></div>` +
         (lu
           ? `<h3 class="h3 mt">Alineación · ${esc(lu.f)}</h3>${pitchHTML(sq, lu, true)}`
           : '<p class="note">Todavía no ha hecho su alineación.</p>') +
@@ -902,15 +902,7 @@
           .map((c) => sqRow(c, false))
           .join('')}`;
     }
-    if (!blocked && !wait) {
-      const hv = histView(p);
-      H = hv.length
-        ? hv.slice(0, 10).map(histRow).join('') +
-          (hv.length > 10
-            ? `<p class="note">Y ${pl(hv.length - 10, 'movimiento', 'movimientos')} más.</p>`
-            : '')
-        : '<div class="empty">Todavía no ha fichado ni vendido a nadie.</div>';
-    }
+
     el.innerHTML =
       chips +
       head +
@@ -1155,7 +1147,7 @@
     } else if (st === 'out')
       h = lockBox(
         'Tu perfil es privado',
-        'Entra con tu cuenta para ver tus monedas, tu plantilla y tu ficha. Nadie más puede verlas. Si todavía no tienes cuenta, créala en un momento con el código de la liga.',
+        'Entra con tu cuenta para ver tus monedas, tus apuestas y tu cuenta. Tu plantilla es pública. Si todavía no tienes cuenta, créala en un momento con el código de la liga.',
       );
     else if (st === 'checking') h = '<div class="empty">Comprobando tu cuenta…</div>';
     else if (st === 'old')
@@ -1298,7 +1290,7 @@
     }
   }
 
-  // ===== Fichajes: cartas de EA SPORTS FC (data/cards.json) y plantilla de cada jugador =====
+  // ===== Plantilla: cartas de EA SPORTS FC (data/cards.json) y plantilla de cada jugador =====
   const DB = { st: 'idle', cards: [], byId: new Map(), d: null };
   const STL = ['RIT', 'TIR', 'PAS', 'REG', 'DEF', 'FÍS'],
     GKL = ['EST', 'PAR', 'SAQ', 'REF', 'VEL', 'COL'];
@@ -1446,10 +1438,10 @@
     if (I) {
       const w = own ? '' : why(c, I);
       ft = own
-        ? `<button type="button" class="btn" data-sell="${c.id}">Vender</button>`
+        ? `<button type="button" class="btn" data-sell="${c.id}">Quitar</button>`
         : w
           ? `<span class="why">${esc(w)}</span>`
-          : `<button type="button" class="btn pri" data-buy="${c.id}" aria-label="Fichar a ${esc(c.n)}">Fichar</button>`;
+          : `<button type="button" class="btn pri" data-buy="${c.id}" aria-label="Añadir a ${esc(c.n)}">Añadir</button>`;
     }
     const alt = c.alt.length ? ` · también ${c.alt.join(', ')}` : '';
     const fv = FAV.has(c.id),
@@ -1458,7 +1450,7 @@
     return (
       `<article class="cc ${t}${own ? ' own' : ''}" title="${esc((c.f || c.n) + ' · ' + c.p + alt)}">${acts}<div class="cct"><div class="ov"><b>${c.o}</b><span>${c.p}</span>${nat.u ? `<img src="${esc(nat.u)}" alt="${esc(nat.l)}" loading="lazy" referrerpolicy="no-referrer">` : ''}${tm.u ? `<img class="bd" src="${esc(tm.u)}" alt="${esc(tm.l)}" loading="lazy" referrerpolicy="no-referrer">` : ''}</div><img class="fo" src="${esc(c.img || cardImg(c.id))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='icons/player.svg'"></div>` +
       `<div class="ccn">${esc(c.n)}</div><div class="ccc">${esc(tm.l)} · ${esc(nat.l)}</div><dl class="ccs">${c.st.map((v, i) => `<div><dt>${lb[i]}</dt><dd>${v}</dd></div>`).join('')}</dl>` +
-      `<div class="ccf"><span class="ccp"><svg class="coin" viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg>${cn(price(c.o))}</span>${ft}</div></article>`
+      `<div class="ccf">${ft}</div></article>`
     );
   }
   let FAV = new Set();
@@ -1470,7 +1462,7 @@
     if (DB.st !== 'ok') {
       $('#cgrid').innerHTML =
         DB.st === 'error'
-          ? '<div class="empty">No se pudieron cargar las cartas. Revisa la conexión y vuelve a entrar en Fichajes.</div>'
+          ? '<div class="empty">No se pudieron cargar las cartas. Revisa la conexión y vuelve a entrar en Plantilla.</div>'
           : '<div class="empty">Cargando las cartas de EA SPORTS FC…</div>';
       $('#cnt').textContent = '';
       $('#more').hidden = true;
@@ -1499,48 +1491,25 @@
         st === 'out'
           ? lockBox(
               'Tu plantilla',
-              'Entra con tu cuenta para fichar con tus monedas. Las cartas se pueden buscar sin entrar.',
+              'Entra con tu cuenta para mostrar tu equipo. Las cartas se pueden buscar sin entrar.',
             )
           : st === 'checking'
             ? '<div class="empty">Comprobando tu cuenta…</div>'
-            : toPerfil('Tu plantilla', acctMsg('fichar'));
+            : toPerfil('Tu plantilla', acctMsg('editar tu equipo'));
       return;
     }
     const I = fichInfo(),
       E = S.eco;
-    const warn = [];
-    if (I.golds > I.goldOk)
-      warn.push(`Tienes ${I.golds} oros y ahora el máximo es ${I.goldOk}: vende alguno.`);
-    const big = I.sq.filter((c) => c.o >= 75 && c.o > E.goldMax);
-    if (big.length)
-      warn.push(
-        `${lst(big.map((c) => c.n))} ${big.length > 1 ? 'pasan' : 'pasa'} de la media máxima de un oro (${E.goldMax}).`,
-      );
-    if (I.val > E.cap) warn.push(`El valor de la plantilla pasa del límite salarial (${cn(E.cap)}).`);
-    if (I.sq.length > E.size) warn.push(`Hay más jugadores que el máximo (${E.size}).`);
-    if (I.bal < 0) warn.push('Las monedas están en negativo: vende algún jugador.');
-    const rows = sqSort(I.sq)
-        .map((c) => sqRow(c, true))
-        .join(''),
-      hv = histView(I.p);
-    const nx =
-      E.goldWins > 0
-        ? ` · otro oro con ${E.goldWins - (I.wins % E.goldWins)} ${E.goldWins - (I.wins % E.goldWins) === 1 ? 'victoria' : 'victorias'} más`
-        : '';
+    const outside=I.sq.filter(c=>tier(c.o)!=='s');
+    const rows=sqSort(I.sq).map(c=>sqRow(c,true)).join('');
     el.innerHTML =
       (fb
         ? ''
         : `<div class="pick">${P.map((n, i) => `<button type="button" class="pk" data-pick="${i}" aria-pressed="${i === I.p}">${av(i)}<span>${n}</span></button>`).join('')}</div>`) +
-      `<div class="sqh"><div class="fg"><small>${fb ? 'Tus monedas' : 'Monedas de ' + P[I.p]}</small><b>${cn(I.bal)}</b></div><div class="fg"><small>Jugadores</small><b>${I.sq.length}<span>/${E.size}</span></b></div>` +
-      `<div class="fg"><small>Oros (media ${E.goldMax} como máximo)</small><b>${I.golds}<span>/${I.goldOk}</span></b><small>${pl(I.wins, 'victoria', 'victorias')}${nx}</small></div>` +
-      `<div class="fg"><small>Valor de la plantilla</small><b>${cn(I.val)}</b><div class="capb"><i class="${I.val > E.cap ? 'over' : ''}" style="width:${E.cap ? Math.min(100, (I.val / E.cap) * 100) : 100}%"></i></div><small>Límite salarial: ${cn(E.cap)}</small></div></div>` +
-      (warn.length ? `<p class="warn">${warn.map(esc).join(' ')}</p>` : '') +
+      `<div class="rules"><b>Plantilla pública · ${I.sq.length}/${E.size}</b> · <a href="#jugador/${P[I.p]}">Ver mi perfil</a><p>Jornada 1 · Solo platas (65–74). ${outside.length?'Fuera de la regla: '+outside.map(c=>esc(c.n)).join(', '):I.sq.length?'Todas las cartas seleccionadas son de plata.':''}</p><button class="btn" id="silverOnly">Buscar platas</button></div>` +
       luHTML(I) +
-      `<h3 class="h3 mt">${fb ? 'Tu plantilla' : 'Plantilla de ' + P[I.p]}</h3>${rows || '<div class="empty">Todavía no hay fichajes. Busca cartas aquí abajo y pulsa Fichar.</div>'}` +
-      `<p class="note">${fb ? 'Tu plantilla, tu alineación y tus fichajes salen en <a href="#jugador/' + P[I.p] + '">tu perfil público</a>; tus monedas, no.' : 'La plantilla y la alineación salen en el <a href="#jugador/' + P[I.p] + '">perfil público</a>.'}</p>` +
-      (hv.length
-        ? `<h3 class="h3 mt">Historial de fichajes</h3>${hv.slice(0, 15).map(histRow).join('')}${hv.length > 15 ? `<p class="note">Y ${pl(hv.length - 15, 'movimiento', 'movimientos')} más.</p>` : ''}`
-        : '');
+      `<h3 class="h3 mt">${fb ? 'Tu plantilla' : 'Plantilla de ' + P[I.p]}</h3>${rows || '<div class="empty">Todavía no hay jugadores. Busca cartas aquí abajo y pulsa Añadir.</div>'}` +
+      '<p class="note">Tu alineación y tu banquillo se muestran en tu perfil público.</p>';
   }
   function rFich() {
     rSquad();
@@ -1553,94 +1522,32 @@
         ? ` Datos: valoraciones oficiales de ${esc(DB.d.edition)} publicadas por EA${DB.d.updated ? ` (copiadas el ${new Date(DB.d.updated + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })})` : ''}. Solo cartas base, sin cartas especiales.`
         : '';
     $('#fiRules').innerHTML =
-      `<p>Precio en monedas de la liga según la media: ${PRICE.map(([m, p], i) => `${i ? (PRICE[i - 1][0] - 1 === m ? m : `${m}–${PRICE[i - 1][0] - 1}`) : `${m} o más`}: ${cn(p)}`).join(' · ')}.</p>`.replace(
-        '0–64',
-        'hasta 64',
-      ) +
+
       `<p>Alineación: elige una de las ${FORMS.length} formaciones de EA SPORTS FC 27 y pon 11 titulares y 7 suplentes de tu plantilla. La media del once es la media de los titulares.</p>` +
       `<p>Química, parecida a la de EA SPORTS FC: cada titular que juega en su posición suma de 0 a 3 puntos según cuántos titulares (también en su posición) comparten su club (2, 5 y 7), su liga (3, 5 y 8) o su país (2, 5 y 8). Un once perfecto tiene 33. Quien juega fuera de su posición no suma ni ayuda a los demás.</p>` +
       `<p>Con el corazón guardas cartas en favoritas${fbOn() ? ' (las ves en todos tus dispositivos)' : ' (en este navegador)'} y con el botón de barras eliges hasta 3 cartas para compararlas.</p>` +
-      `<p>Reglas de la plantilla: hasta ${E.size} jugadores; platas y bronces sin límite; ${pl(E.gold, 'oro', 'oros')} al empezar, de media ${E.goldMax} como máximo${E.goldWins > 0 ? `, y un oro más por cada ${pl(E.goldWins, 'victoria', 'victorias')}` : ''}; el valor de la plantilla no puede pasar del límite salarial (${cn(E.cap)}). Al vender recuperas lo que pagaste.${src}</p>`;
+      `<p>Hasta ${E.size} jugadores. Añadir y quitar cartas es gratis.${src}</p>`;
   }
-  async function buy(id) {
-    const c = DB.byId.get(id),
-      I = fichInfo();
-    if (!c || !I) return;
-    let w = why(c, I);
-    if (w) {
-      toast(w);
-      return;
-    }
-    const pr = price(c.o);
-    if (
-      !(await ask(
-        `¿Fichar a ${c.n} (${c.o}, ${TN[tier(c.o)]}) por ${cn(pr)} monedas? Te quedarán ${cn(I.bal - pr)}.`,
-        'Fichar',
-      ))
-    )
-      return;
-    const J = fichInfo();
-    w = J && why(c, J);
-    if (!J || w) {
-      toast(w || 'No se pudo fichar.');
-      return;
-    }
-    const now = Date.now();
-    if (
-      await saveSquad(J.p, [...J.sq, { id: c.id, n: c.n.slice(0, 60), o: c.o, pos: c.p, pr, t: now }], {
-        k: 'c',
-        id: c.id,
-        n: c.n.slice(0, 60),
-        o: c.o,
-        pr,
-        t: now,
-      })
-    )
-      toast(`¡Fichado! ${c.n} ya está en ${fbOn() ? 'tu plantilla' : 'la plantilla de ' + P[J.p]}.`);
+  document.addEventListener('click',e=>{
+    if(e.target.id!=='silverOnly')return;
+    $('#fClr').click();$('#fTier').value='s';rGrid();$('#fTier').scrollIntoView({block:'center'});
+  });
+  async function buy(id){
+    const c=DB.byId.get(id),I=fichInfo();
+    if(!I||!c)return;
+    const reason=why(c,I);if(reason)return toast(reason);
+    if(await saveSquad(I.p,[...I.sq,{id,n:c.n.slice(0,60),o:c.o,pos:c.p,pr:0,t:Date.now()}],'addCard',id))toast(c.n+' añadido a tu plantilla.');
   }
-  async function sell(id) {
-    const I = fichInfo();
-    if (!I) return;
-    const c = I.sq.find((x) => x.id === id);
-    if (!c) return;
-    if (!(await ask(`¿Vender a ${c.n}? Recuperas las ${cn(c.pr)} monedas que pagaste.`, 'Vender'))) return;
-    const J = fichInfo();
-    if (!J) return;
-    if (
-      await saveSquad(
-        J.p,
-        J.sq.filter((x) => x.id !== id),
-        { k: 'v', id: c.id, n: c.n, o: c.o, pr: c.pr, t: Date.now() },
-      )
-    )
-      toast(`${c.n} vendido: +${cn(c.pr)} monedas.`);
+  async function sell(id){
+    const I=fichInfo();if(!I)return;
+    const c=I.sq.find(x=>x.id===id);
+    if(c&&await ask('¿Quitar a '+c.n+' de tu plantilla?','Quitar')&&await saveSquad(I.p,I.sq.filter(x=>x.id!==id),'removeCard',id))toast(c.n+' eliminado de tu plantilla.');
   }
-  // ev: la compra o venta que se apunta en el historial (h, las últimas 120).
-  async function saveSquad(p, list, ev) {
-    if (fbOn() && club.secure) return command(ev.k === 'c' ? 'buy' : 'sell', { id: ev.id, price: ev.pr });
-    const lu = luOf(p),
-      L = lu && cleanLu(lu, list),
-      h = (ev ? [...histOf(p), ev] : histOf(p)).slice(-HMAX);
-    if (fbOn()) {
-      if (myP() !== p) return false;
-      const ref = R('private', P[p], 'squad', 'main'),
-        base = { cards: list, t: Date.now(), ...(L || {}) };
-      // Con las reglas antiguas el historial no se puede guardar: entonces se guarda la plantilla sin él.
-      return fbTry(async () => {
-        try {
-          await FB.fs.setDoc(ref, { ...base, h });
-        } catch (e) {
-          if (!e || e.code !== 'permission-denied') throw e;
-          await FB.fs.setDoc(ref, base);
-        }
-      });
-    }
-    S.squads[p] = list;
-    S.hist[p] = h;
-    try {
-      localStorage.setItem(SQL, JSON.stringify(S.squads));
-      localStorage.setItem(HSL, JSON.stringify(S.hist));
-    } catch (e) {}
+  async function saveSquad(p,list,op,id){
+    if(fbOn())return command(op,{id});
+    const lu=luOf(p),L=lu&&cleanLu(lu,list);
+    S.squads[p]=list;
+    try{localStorage.setItem(SQL,JSON.stringify(S.squads))}catch{}
     if (L) {
       S.lus[p] = L;
       try {
@@ -1796,7 +1703,7 @@
       : 0;
     return (
       `<div class="lu"><div class="pitch">${PITCH}${sl.map((s, i) => slot(lu && by.get(lu.xi[i]), s.pos, 'x:' + i, s, ch ? ch.per[i] : null)).join('')}</div><div>` +
-      `<div class="sqh"><div class="fg"><small>Media del once</small><b>${X.length ? dec(X.reduce((s, c) => s + c.o, 0) / X.length) : '—'}</b></div><div class="fg"><small>Química</small><b>${ch ? `${ch.total}<span>/33</span>` : '—'}</b>${ch ? '' : `<small>${DB.st === 'error' ? 'Sin datos de las cartas' : 'Cargando las cartas…'}</small>`}</div><div class="fg"><small>Valor del once</small><b>${cn(X.reduce((s, c) => s + c.pr, 0))}</b></div><div class="fg"><small>Titulares y suplentes</small><b>${X.length}<span>/11</span> · ${nb}<span>/7</span></b></div></div>` +
+      `<div class="sqh"><div class="fg"><small>Media del once</small><b>${X.length ? dec(X.reduce((s, c) => s + c.o, 0) / X.length) : '—'}</b></div><div class="fg"><small>Química</small><b>${ch ? `${ch.total}<span>/33</span>` : '—'}</b>${ch ? '' : `<small>${DB.st === 'error' ? 'Sin datos de las cartas' : 'Cargando las cartas…'}</small>`}</div><div class="fg"><small>Titulares y suplentes</small><b>${X.length}<span>/11</span> · ${nb}<span>/7</span></b></div></div>` +
       `<h4 class="luh">Banquillo</h4><div class="bench">${Array.from({ length: 7 }, (_, i) => slot(lu && by.get(lu.bn[i]), null, 'b:' + i)).join('')}</div>` +
       (ro
         ? off
@@ -2008,12 +1915,7 @@
         L.map((c) => c.o),
         'max',
       ) +
-      row(
-        'Precio',
-        L.map((c) => price(c.o)),
-        L.map((c) => cn(price(c.o))),
-        'min',
-      ) +
+
       row(
         'Posición',
         [],
@@ -2058,7 +1960,7 @@
     const foot = L.map((c) => {
       const own = I && I.sq.some((x) => x.id === c.id),
         w = I && !own ? why(c, I) : '';
-      return `<td><div class="row" style="justify-content:center">${I ? (own ? `<button type="button" class="btn" data-sell="${c.id}">Vender</button>` : w ? `<span class="why">${esc(w)}</span>` : `<button type="button" class="btn pri" data-buy="${c.id}">Fichar</button>`) : ''}<button type="button" class="btn" data-cmp="${c.id}">Quitar</button></div></td>`;
+      return `<td><div class="row" style="justify-content:center">${I ? (own ? `<button type="button" class="btn" data-sell="${c.id}">Quitar</button>` : w ? `<span class="why">${esc(w)}</span>` : `<button type="button" class="btn pri" data-buy="${c.id}">Añadir</button>`) : ''}<button type="button" class="btn" data-cmp="${c.id}">Quitar</button></div></td>`;
     }).join('');
     $('#cmpS').textContent = pl(L.length, 'carta', 'cartas');
     $('#cmpB').innerHTML =
@@ -4230,7 +4132,7 @@
   });
   $('#ecoF').innerHTML = ECOK.map(
     ([k, l, mn, mx]) =>
-      `<label${k === 'cap' ? ' class="wide"' : ''}>${l}<input id="eco-${k}" type="number" inputmode="numeric" min="${mn}" max="${mx}" step="${mx > 1000 ? 500 : 1}"></label>`,
+      `<label${['cap','gold','goldMax','goldWins'].includes(k)?' hidden':''}${k === 'cap' ? ' class="wide"' : ''}>${l}<input id="eco-${k}" type="number" inputmode="numeric" min="${mn}" max="${mx}" step="${mx > 1000 ? 500 : 1}"></label>`,
   ).join('');
   $('#ecoF').addEventListener('input', () => {
     ecoDirty = true;

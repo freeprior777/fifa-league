@@ -209,3 +209,5 @@
     }
   }
 }
+
+.round-rule{padding:14px 16px;background:var(--card);border-left:4px solid var(--win);line-height:1.55}.round-rule strong{color:var(--win)}

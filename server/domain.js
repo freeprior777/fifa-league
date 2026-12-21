@@ -192,8 +192,7 @@ globalThis.leagueEngine = function (S, { myP, buyer, squadOf, betsOf } = {}) {
           amt: m.amount,
           g: 'aj',
         });
-    for (const c of squadOf(p))
-      L.push({ t: c.t, txt: `Fichaje: ${c.n} (${c.o})`, sub: 'Fichajes', amt: -c.pr, g: 'fich' });
+
     for (const b of betsOf(p)) {
       const r = settle(b, C),
         d = bDesc(b);
@@ -332,33 +331,13 @@ globalThis.leagueEngine = function (S, { myP, buyer, squadOf, betsOf } = {}) {
   function fichInfo() {
     const p = buyer();
     if (p == null) return null;
-    const C = S.C,
-      E = S.eco,
-      sq = squadOf(p),
-      val = sq.reduce((s, c) => s + c.pr, 0),
-      golds = sq.filter((c) => c.o >= 75).length;
-    const wins =
-      C.st[p].v + [C.sf1, C.sf2, C.fin].filter((t) => t.w && (t.w === 'h' ? t.h : t.a) === p).length;
-    return {
-      p,
-      sq,
-      val,
-      golds,
-      wins,
-      goldOk: E.gold + (E.goldWins > 0 ? Math.floor(wins / E.goldWins) : 0),
-      bal: wallet(C, p).total,
-    };
+    return {p,sq:squadOf(p)};
   }
-  // Motivo por el que no se puede fichar una carta ('' si se puede).
-  function why(c, I, pr = price(c.o)) {
+  function why(c,I){
     const E = S.eco;
     if (I.sq.some((x) => x.id === c.id)) return 'Ya está en tu plantilla';
     if (I.sq.length >= E.size) return `Plantilla llena (${E.size})`;
-    if (c.o >= 75 && c.o > E.goldMax) return `Oro de ${c.o}: el máximo es ${E.goldMax}`;
-    if (c.o >= 75 && I.golds >= I.goldOk)
-      return `Ya tienes ${I.golds} ${I.golds === 1 ? 'oro' : 'oros'} (máximo ${I.goldOk})`;
-    if (I.val + pr > E.cap) return `Pasaría del límite salarial (${cn(E.cap)})`;
-    if (pr > I.bal) return `Te faltan ${cn(pr - Math.max(0, I.bal))} monedas`;
+
     return '';
   }
 

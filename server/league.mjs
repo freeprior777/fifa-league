@@ -199,11 +199,8 @@ export async function execute({ db, uid, admin }, d, find = lookup) {
           typeof d.reason === 'string' &&
           d.reason.trim().length > 0 &&
           d.reason.length <= 60,
-      );
-      if (d.amount !== 0) {
-        money(d.amount);
-        move(d.player, -d.amount, 'Multa · ' + d.reason);
-      }
+      'Sanción inválida.');
+      check(d.amount===0,'Las sanciones son avisos sin coste.');
       set('sanctions/' + randomUUID(), { player: d.player, reason: d.reason, amount: d.amount, t });
       return {};
     }
@@ -254,50 +251,24 @@ export async function execute({ db, uid, admin }, d, find = lookup) {
       }
       return {};
     }
-    const trade = ['offer', 'counter', 'accept', 'decline'].includes(op);
-    const offer = trade && op !== 'offer' && validId ? await get('offers/' + id) : null;
-    if (trade && op !== 'offer') {
-      check(
-        offer?.status === 'open' && offer.t === d.version && [offer.buyer, offer.seller].includes(p),
-        'Oferta caducada.',
-      );
-      if (op === 'decline') {
-        set('offers/' + id, { ...offer, status: 'closed', t });
-        return {};
+    check(['addCard','removeCard','bet','cancelBet'].includes(op),'Actualiza la web para editar la plantilla.');
+    const path=privatePath(p,'squad')+'/main';
+    const sq=await get(path)||{};
+    const list=S.sq=cleanSquad(sq.cards);
+    if(op==='addCard'||op==='removeCard'){
+      check(Number.isSafeInteger(id));
+      let cards=list.filter(c=>c.id!==id);
+      if(op==='addCard'){
+        check(cards.length===list.length && list.length<S.eco.size,'Carta repetida o plantilla completa.');
+        const c=await find(id);
+        check(c && c.id===id,'Carta desconocida.');
+        cards.push({...c,pr:0,t});
       }
-      check(offer.turn === p, 'Debe responder la otra parte.');
+      const next={...sq,cards,t};
+      for(const k of ['xi','bn'])if(next[k])next[k]=next[k].map(v=>cards.some(c=>c.id===v)?v:0);
+      set(path,next);
+      return {};
     }
-    const buyer = offer ? offer.buyer : p,
-      seller = offer ? offer.seller : d.seller;
-    if (trade) check(Number.isInteger(seller) && P[seller] && seller !== buyer);
-    const path = (i) => privatePath(i, 'squad') + '/main';
-    const sq = (await get(path(buyer))) || {},
-      other = trade ? await get(path(seller)) : null;
-    const list = cleanSquad(sq.cards),
-      source = cleanSquad(other?.cards);
-    const card = trade ? source.find((c) => c.id === (offer ? offer.card : id)) : null;
-    if (trade) {
-      check(card && (!offer || offer.acquired === card.t), 'La carta ya no está en venta.');
-      if (op !== 'accept') {
-        money(d.amount);
-        const ref = op === 'offer' ? buyer + '-' + seller + '-' + card.id : id;
-        if (!offer) check((await get('offers/' + ref))?.status !== 'open', 'Ya hay una oferta.');
-        set('offers/' + ref, {
-          buyer,
-          seller,
-          card: card.id,
-          name: card.n,
-          acquired: card.t,
-          amount: d.amount,
-          turn: p === buyer ? seller : buyer,
-          status: 'open',
-          t,
-        });
-        return {};
-      }
-    }
-    p = buyer;
-    S.sq = list;
     const rows = async (g) => (await tx.get(db.collection(privatePath(p, g)))).docs;
     S.acct.moves = (await rows('moves')).map((x) => x.data());
     S.bets = (await rows('bets')).map((x) => cleanBet(x.data(), x.id)).filter(Boolean);
@@ -307,7 +278,7 @@ export async function execute({ db, uid, admin }, d, find = lookup) {
       checkFixture(b.m);
       const x = core.bMatch(b.m, C, core.model(C)),
         I = core.betInfo(C);
-      check(!(await get('pending/' + b.m)));
+      check(!(await get('pending/' + b.m)) && !(await get('matches/' + b.m)) && !(await get('locks/' + b.m)));
       const option = core
         .markets(x)
         .find((y) => y.k === b.k)
@@ -334,47 +305,7 @@ export async function execute({ db, uid, admin }, d, find = lookup) {
       del(privatePath(p, 'bets') + '/' + id);
       return {};
     }
-    function update(i, old, cards, c, k, pr) {
-      const event = { id: c.id, n: c.n, o: c.o, k, pr, t };
-      const next = { ...old, cards, t, h: [...(old.h || []), event].slice(-120) };
-      for (const key of ['xi', 'bn'])
-        if (next[key]) next[key] = next[key].map((v) => (cards.some((a) => a.id === v) ? v : null));
-      set(path(i), next);
-    }
-    if (op === 'sell') {
-      const c = list.find((c) => c.id === id);
-      check(c && c.pr === d.price);
-      update(
-        p,
-        sq,
-        list.filter((x) => x.id !== id),
-        c,
-        'v',
-        c.pr,
-      );
-      return {};
-    }
-    check(op === 'buy' || op === 'accept');
-    const c = card || (await find(id));
-    check(c && Number.isInteger(c.id), 'Carta desconocida.');
-    const amount = card ? offer.amount : c.pr;
-    check(card || amount === d.price, 'El precio ha cambiado.');
-    const reason = core.why(c, core.fichInfo(), amount);
-    check(!reason, reason);
-    update(p, sq, [...list, { ...c, pr: amount, t }], c, 'c', amount);
-    if (card) {
-      update(
-        seller,
-        other,
-        source.filter((x) => x.id !== c.id),
-        c,
-        'v',
-        amount,
-      );
-      // Removing the original purchase already refunds its cost in wallet().
-      if (amount !== c.pr) move(seller, amount - c.pr, 'Traspaso · ' + c.n);
-      set('offers/' + id, { ...offer, status: 'accepted', t });
-    }
+    throw new Denied('Operación no disponible.');
     return {};
   });
 }

@@ -45,7 +45,7 @@ function leagueUI({
     channel;
   const tabs = {
     avisos: 'Avisos',
-    mercado: 'Traspasos',
+
     sim: 'Simulador',
     duelo: 'Cara a cara',
     premios: 'Premios',
@@ -210,26 +210,7 @@ function leagueUI({
       ? `${r.h} – ${r.a}${r.ph != null ? ' (pen. ' + r.ph + ' – ' + r.pa + ')' : r.et ? ' (pr.)' : ''}`
       : 'vs';
   const mine = (p, o) => [o.buyer, o.seller].includes(p);
-  function market(p) {
-    if (p == null) return '<h2>Traspasos</h2><a href="#entrar">Entra con tu cuenta de jugador.</a>';
-    const listings = values(club.offers)
-      .filter(([, o]) => mine(p, o))
-      .map(([id, o]) => {
-        const open = o.status === 'open',
-          turn = open && o.turn === p;
-        return `<div class="line"><span><b>${esc(o.name)}</b> · ${cn(o.amount)} monedas<br>${P[o.seller]} → ${P[o.buyer]} · ${open ? (turn ? 'Te toca responder' : 'Esperando respuesta') : o.status === 'accepted' ? 'Aceptada' : 'Cerrada'}</span><div class="row">${turn ? btn('accept', 'Aceptar', id) + btn('counter', 'Contraoferta', id) : ''}${open ? btn('decline', turn ? 'Rechazar' : 'Retirar', id) : ''}</div></div>`;
-      })
-      .join('');
-    const choices = P.flatMap((name, i) =>
-      i === p
-        ? []
-        : squadOf(i)
-            .filter((c) => !squadOf(p).some((x) => x.id === c.id))
-            .map((c) => `<option value="${i}:${c.id}">${name} · ${esc(c.n)} (${c.o})</option>`),
-    ).join('');
-    return `<h2>Traspasos</h2><p>Saldo · <b>${cn(wallet(S.C, p).total)}</b> monedas. El precio pactado cuenta para el límite salarial. Los jugadores de la liga pueden ver las ofertas.</p>
-  ${choices ? `<form id="offerForm" class="row"><select aria-label="Carta" name="card">${choices}</select><input name="amount" type="number" min="1" max="10000000" placeholder="Monedas" required><button class="btn pri">Enviar oferta</button></form>` : 'No hay cartas disponibles de otros jugadores.'}<h3>Mis negociaciones</h3>${listings || 'Ninguna oferta.'}`;
-  }
+
   function feed(p, next) {
     const items = [];
     for (const [id, q] of values(club.pending)) {
@@ -245,13 +226,7 @@ function leagueUI({
           )}</div>${reply ? btn('approve', 'Confirmar', id) : ''}${btn('reject', reply ? 'Rechazar' : 'Retirar', id)}`,
       ]);
     }
-    for (const [, o] of values(club.offers))
-      if (mine(p, o))
-        items.push([
-          o.t,
-          `${o.status === 'open' ? (o.turn === p ? 'Oferta recibida' : 'Oferta enviada') : o.status === 'accepted' ? 'Traspaso confirmado' : 'Oferta cerrada'} · ${o.name} · ${cn(o.amount)} monedas`,
-          '<a href="#club/mercado">Ver traspasos</a>',
-        ]);
+
     for (const [id, r] of Object.entries(S.res))
       items.push([r.t, `${r.home || P[MB[id]?.h]} ${score(r)} ${r.away || P[MB[id]?.a]}`, '']);
     items.sort((a, b) => b[0] - a[0]);
@@ -276,7 +251,7 @@ function leagueUI({
        )
        .join('') || 'Sin copias'
    }</details>
-   <h3>Sancionar a un jugador</h3><form id="fineForm" class="row"><select name="player" aria-label="Jugador">${options(0)}</select><input name="reason" placeholder="Motivo público" maxlength="60" required><input type="number" name="amount" min="0" max="10000000" value="0" aria-label="Multa en monedas" required><button class="btn dan">Aplicar sanción</button></form><p>Usa 0 para un aviso sin multa. La sanción se publica en la liga.</p>`;
+   <h3>Sancionar a un jugador</h3><form id="fineForm" class="row"><select name="player" aria-label="Jugador">${options(0)}</select><input name="reason" placeholder="Motivo público" maxlength="60" required><button class="btn dan">Aplicar sanción</button></form><p>Las sanciones no descuentan monedas. La sanción se publica en la liga.</p>`;
   }
   function renderClub() {
     if (!S.C) return;
@@ -300,7 +275,7 @@ function leagueUI({
         club.pendingStop = channel('pending');
         club.sanctionStop = channel('sanctions');
       }
-      if (channel && p != null) club.offStop = channel('offers');
+
       if (channel && S.acct.admin) club.bkStop = channel('backups');
     }
     const next =
@@ -312,7 +287,7 @@ function leagueUI({
     const items = feed(p, next),
       pending =
         Object.values(club.pending).filter((q) => [q.h, q.a].includes(p) && q.from !== p).length +
-        Object.values(club.offers).filter((o) => o.turn === p && o.status === 'open').length;
+        0;
     const latest = items.find((a) => a[0]);
     const alert =
       latest && latest[0] > Math.max(lastEvent || 0, readyAt)
@@ -351,7 +326,7 @@ function leagueUI({
     const section = location.hash.split('/')[1],
       k = Object.hasOwn(tabs, section) ? section : 'avisos';
     const pages = {
-      mercado: () => market(p),
+
       premios: () => awards(C),
       archivo: history,
       sim: simulator,
@@ -397,15 +372,11 @@ function leagueUI({
   });
   document.addEventListener('submit', async (e) => {
     const f = e.target;
-    if (!['fineForm', 'offerForm'].includes(f.id)) return;
+    if (!['fineForm'].includes(f.id)) return;
     e.preventDefault();
     const v = Object.fromEntries(new FormData(f)),
-      amount = +v.amount;
-    if (v.card) {
-      const [seller, id] = v.card.split(':').map(Number);
-      await command('offer', { seller, id, amount }, 'Oferta enviada.');
-    } else if (
-      await ask(`¿Sancionar a ${P[v.player]} con ${cn(amount)} monedas por «${v.reason}»?`, 'Aplicar')
+      amount=0; if (
+      await ask(`¿Sancionar a ${P[v.player]} por «${v.reason}»?`, 'Aplicar')
     )
       await command('fine', { player: +v.player, amount, reason: v.reason }, 'Sanción registrada.');
   });
@@ -437,16 +408,12 @@ function leagueUI({
       return;
     }
     const data = { id, version: (club.offers[id] || club.pending[id])?.t };
-    if (op === 'counter') {
-      const v = prompt('Nueva cantidad de monedas', club.offers[id].amount);
-      if (!v) return;
-      data.amount = Number(v);
-    }
+
     const warning = {
       season:
         '¿Archivar el campeón y la clasificación e iniciar otra temporada? Se reinician resultados, apuestas, sanciones, monedas y plantillas. Se guarda una copia integral.',
       restore: '¿Sustituir toda la liga por esta copia? Se guardará una copia previa.',
-      accept: '¿Aceptar el traspaso y mover la carta y las monedas?',
+
       approve: '¿Confirmas el marcador y las estadísticas?',
       reject: '¿Descartar la propuesta? Las apuestas seguirán cerradas.',
     };

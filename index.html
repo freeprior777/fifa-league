@@ -63,7 +63,7 @@
 <a href="#estadisticas" data-v="estadisticas"><svg class="ic"><use href="#i-stats"/></svg><span class="lg">Estadísticas</span><span class="sh">Stats</span></a>
 <a href="#playoff" data-v="playoff"><svg class="ic"><use href="#i-playoff"/></svg><span class="lg">Playoff</span><span class="sh">Playoff</span></a>
 <a href="#apuestas" data-v="apuestas"><svg class="ic"><use href="#i-apuestas"/></svg><span class="lg">Apuestas</span><span class="sh">Apuestas</span></a>
-<a href="#fichajes" data-v="fichajes"><svg class="ic"><use href="#i-fichajes"/></svg><span class="lg">Fichajes</span><span class="sh">Fichajes</span></a>
+<a href="#fichajes" data-v="fichajes"><svg class="ic"><use href="#i-fichajes"/></svg><span class="lg">Plantilla</span><span class="sh">Plantilla</span></a>
 <a href="#perfil" data-v="perfil" class="tpf"><svg class="ic"><use href="#i-perfil"/></svg><span class="lg">Mi perfil</span><span class="sh">Perfil</span></a>
 </nav>
 <span class="status" id="status" role="status"></span>
@@ -168,8 +168,8 @@
 </section>
 
 <section id="v-fichajes" hidden>
-<div class="in"><a class="btn" href="#club/mercado">Traspasos entre amigos →</a></div>
-<div class="ph"><div class="in"><div><h1>Fichajes</h1><p>Todas las cartas de EA SPORTS FC 27. Búscalas por nombre, país, posición, liga o club y ficha con tus monedas de la liga.</p></div></div></div>
+
+<div class="ph"><div class="in"><div><h1>Plantilla</h1><p>Añade gratis los jugadores que usas en FC 27 y comparte tu once y banquillo con la liga.</p></div></div></div>
 <div class="in sec">
 <div id="sqd"></div>
 <h2 class="mt">Buscar cartas</h2>
@@ -186,7 +186,7 @@
 <label>Fútbol<select id="fSex"><option value="">Masculino y femenino</option><option value="0">Masculino</option><option value="1">Femenino</option></select></label>
 <label>Ordenar por<select id="fSort"><option value="o">Media, de más a menos</option><option value="oa">Media, de menos a más</option><option value="n">Nombre</option><option value="0">Ritmo</option><option value="1">Tiro</option><option value="2">Pase</option><option value="3">Regate</option><option value="4">Defensa</option><option value="5">Físico</option></select></label>
 </div>
-<div class="row"><label class="chk" id="fOkL"><input type="checkbox" id="fOk">Solo las que puedo fichar ahora</label><label class="chk"><input type="checkbox" id="fFav">Solo mis favoritas <span class="mut" id="fFavN"></span></label><span class="sp"></span><button type="button" class="btn" id="fClr">Quitar filtros</button></div>
+<div class="row"><label class="chk" id="fOkL"><input type="checkbox" id="fOk">Solo las que puedo añadir</label><label class="chk"><input type="checkbox" id="fFav">Solo mis favoritas <span class="mut" id="fFavN"></span></label><span class="sp"></span><button type="button" class="btn" id="fClr">Quitar filtros</button></div>
 </div>
 <p class="note" id="cnt"></p>
 <div class="cgrid" id="cgrid"></div>
@@ -234,7 +234,7 @@
 </div>
 <div>
 <h3>Recompensas y reglas de plantilla</h3>
-<p class="note">Lo que gana cada jugador y los límites para fichar. Si los cambias, se aplican al momento a todos.</p>
+<p class="note">Lo que gana cada jugador y el tamaño de la plantilla. Si los cambias, se aplican al momento a todos.</p>
 <div class="frm" id="ecoF"></div>
 <button type="button" class="btn pri" id="ecoSave">Guardar</button>
 <div id="adjBox">
