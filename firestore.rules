@@ -22,6 +22,7 @@ service cloud.firestore {
     // El servidor no puede leer secret/code, administrar cuentas o reasignar jugadores.
     match /members/{uid} { allow get: if servidor(); }
     match /config/economy { allow read, write: if servidor(); }
+    match /config/leagueRevision { allow read, write: if servidor(); }
     match /{grupo}/{id} {
       allow read, write: if servidor() && grupo in [
         'matches','stats','locks','pending','offers','profiles','seasons','sanctions','snapshots','backups'

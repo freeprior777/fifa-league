@@ -79,7 +79,17 @@ export function technicalDb(project, base, token = serviceToken) {
   const snapshot = (x) => ({ ref: doc(x.name.slice(prefix.length + 1)), data: () => map(x.fields, decode) });
   async function runTransaction(fn) {
     for (let attempt = 0; ; attempt++) {
-      const { transaction } = await call(':beginTransaction', { options: { readWrite: {} } });
+      // Con Firebase Auth las transacciones utilizan versiones de documentos, como el SDK web.
+      // La revisión también detecta nuevos documentos en consultas antes vacías.
+      const versions = new Map();
+      const revision = 'config/leagueRevision';
+      const remember = (row) => {
+        if (row.found) versions.set(row.found.name, { updateTime: row.found.updateTime });
+        else if (row.missing) versions.set(row.missing, { exists: false });
+        else throw Error('Lectura incompleta.');
+      };
+      const [version] = await call(':batchGet', { documents: [prefix + '/' + revision] });
+      remember(version);
       const writes = [];
       const write = (ref, v, extra = {}) =>
         writes.push({ update: { name: prefix + '/' + ref.path, fields: map(v, encode) }, ...extra });
@@ -89,7 +99,8 @@ export function technicalDb(project, base, token = serviceToken) {
         delete: (ref) => writes.push({ delete: prefix + '/' + ref.path }),
         async get(ref) {
           if (!ref.list) {
-            const [row] = await call(':batchGet', { documents: [prefix + '/' + ref.path], transaction });
+            const [row] = await call(':batchGet', { documents: [prefix + '/' + ref.path] });
+            remember(row);
             if (row.found) return snapshot(row.found);
             if (!row.missing) throw Error('Respuesta inesperada de Firestore.');
             return { ref, data: () => undefined };
@@ -98,19 +109,36 @@ export function technicalDb(project, base, token = serviceToken) {
             collectionId = parts.pop();
           const rows = await call(
             (parts.length ? '/' + parts.map(encodeURIComponent).join('/') : '') + ':runQuery',
-            { transaction, structuredQuery: { from: [{ collectionId }] } },
+            { structuredQuery: { from: [{ collectionId }] } },
           );
+          for (const row of rows) if (row.document) remember({ found: row.document });
           const docs = rows.filter((r) => r.document).map((r) => snapshot(r.document));
           return { docs, forEach: (f) => docs.forEach(f) };
         },
       };
       try {
         const result = await fn(tx);
-        await call(':commit', { transaction, writes });
+        if (writes.length) {
+          write(doc(revision), { rev: randomUUID() });
+          for (const op of writes) {
+            const name = op.update?.name || op.delete;
+            if (versions.has(name)) {
+              const condition = versions.get(name);
+              if (!op.currentDocument && !(op.delete && condition.exists === false))
+                op.currentDocument = condition;
+              versions.delete(name);
+            }
+          }
+          for (const [verify, currentDocument] of versions) writes.push({ verify, currentDocument });
+          await call(':commit', { writes });
+        }
         return result;
       } catch (e) {
-        await call(':rollback', { transaction }).catch(() => {});
-        if (e.code !== 'ABORTED' || attempt >= 4) throw e;
+        if (
+          !['ABORTED', 'FAILED_PRECONDITION', 'ALREADY_EXISTS', 'NOT_FOUND'].includes(e.code) ||
+          attempt >= 4
+        )
+          throw e;
         await pause((30 + Math.random() * 50) * 2 ** attempt);
       }
     }
