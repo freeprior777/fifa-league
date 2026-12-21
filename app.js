@@ -509,10 +509,10 @@
   }
   const roundRules = {
     1: 'Solo platas · Todas las cartas deben tener entre 65 y 74 de media. Sin oros ni bronces.',
-    2: 'Orgullo Nacional · Todos los jugadores deben tener la misma nacionalidad.',
+    2: 'Orgullo Nacional · Todos los jugadores deben tener la misma nacionalidad y un máximo de 83 de media por jugador.',
     3: 'Oro limitado · Solo cartas de oro con un máximo de 82 de media por jugador.',
     4: 'Liga exclusiva · Todos los jugadores deben pertenecer a la misma liga.',
-    5: 'El capitán · El capitán puede tener cualquier media. El resto de jugadores, como máximo 83 cada uno.',
+    5: 'El capitán · El capitán puede tener cualquier media. El resto de jugadores, como máximo 85 cada uno.',
   };
   const roundRule = r => roundRules[r]
     ? roundRules[r] + ' Se aplica al once y al banquillo. <a href="#fichajes">Preparar equipo</a>'
