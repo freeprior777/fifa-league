@@ -1,4 +1,4 @@
-const CACHE = 'fifa-league-v5';
+const CACHE = 'fifa-league-v6';
 const SHELL = [
   './',
   './index.html',
