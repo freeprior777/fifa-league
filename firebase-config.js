@@ -12,4 +12,4 @@ window.FIFA_FIREBASE = {
 
 // Servidor de Render que lee con IA la foto de la pantalla de estadísticas de un partido (carpeta server/ del repositorio).
 // Si vale '', las estadísticas solo se apuntan a mano.
-window.FIFA_LECTOR = 'https://apudes-league-ia.onrender.com';
+window.FIFA_LECTOR = 'https://apudes-league-100o.onrender.com';

@@ -46,9 +46,9 @@ Ejecuta `npm ci` y `node --test league.test.mjs` en `server`. Para la integraci�
 La carpeta [`server/`](server) es un pequeño servidor que recibe la foto, se la pasa a Claude (de Anthropic) y devuelve los números. Solo atiende a los jugadores con cuenta y al organizador, y tiene un límite diario (20 fotos por cuenta y 120 en total). Cuesta unos 3 céntimos por foto.
 
 1. Crea una cuenta en <https://console.anthropic.com>, añade crédito y crea una clave de API.
-2. En Render: **New › Web Service** › repositorio `freeprior777/fifa-league` › nombre `apudes-league-ia` › **Root Directory** `server` › **Build Command** `npm install` › **Start Command** `npm start` › plan **Free**.
+2. En Render abre el servicio existente `apudes-league` de tipo **Web Service** del repositorio `freeprior777/fifa-league` › **Root Directory** `server` › **Build Command** `npm install` › **Start Command** `npm start` › plan **Free**.
 3. En **Environment** añade `ANTHROPIC_API_KEY` con tu clave. Nunca la pongas en el repositorio.
-4. Si la dirección que te da Render no es `https://apudes-league-ia.onrender.com`, cámbiala en [`firebase-config.js`](firebase-config.js) (`FIFA_LECTOR`).
+4. Si la dirección que te da Render no es `https://apudes-league-100o.onrender.com`, cámbiala en [`firebase-config.js`](firebase-config.js) (`FIFA_LECTOR`).
 
 Variables opcionales: `LIMITE_JUGADOR`, `LIMITE_DIA`, `ORIGENES` (webs que pueden usarlo) y `FIREBASE_PROJECT`. El plan gratis de Render se duerme si nadie lo usa; la web lo despierta al abrir un resultado, y la primera lectura puede tardar un minuto.
 
