@@ -14,6 +14,24 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // UID de la identidad técnica. Los clientes no pueden elegir su UID al registrarse.
+    function servidor() {
+      return request.auth != null && request.auth.uid == 'UID_TECNICO_PENDIENTE'
+        && request.auth.token.firebase.sign_in_provider == 'password';
+    }
+    // El servidor no puede leer secret/code, administrar cuentas o reasignar jugadores.
+    match /members/{uid} { allow get: if servidor(); }
+    match /config/economy { allow read, write: if servidor(); }
+    match /{grupo}/{id} {
+      allow read, write: if servidor() && grupo in [
+        'matches','stats','locks','pending','offers','profiles','seasons','sanctions','snapshots','backups'
+      ];
+    }
+    match /private/{p}/{grupo}/{id} {
+      allow read, write: if servidor() && jugador(p)
+        && grupo in ['moves','bets','squad','prefs'];
+    }
+
     // Correo de Google del organizador. Si sois varios: ['uno@gmail.com', 'otro@gmail.com'].
     function organizador() {
       return request.auth != null

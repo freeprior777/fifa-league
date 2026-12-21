@@ -265,7 +265,7 @@ function leagueUI({
   }
   function admin() {
     if (!fbOn() || !manager()) return '';
-    return `<h2>Gestión de temporada</h2>${!club.secure ? '<p>Activa Firebase Admin en Render y publica las reglas nuevas para habilitar las operaciones.</p>' : ''}
+    return `<h2>Gestión de temporada</h2>${!club.secure ? '<p>Configura la cuenta del servidor en Render y publica las reglas nuevas para habilitar las operaciones.</p>' : ''}
    <div class="row">${btn('backup', 'Guardar copia integral')}${btn('season', 'Cerrar temporada')}</div>
    <p>La copia integral privada incluye resultados, estadísticas, economía, saldos, apuestas, perfiles, plantillas, sanciones, ofertas e histórico. Se conservan las cuentas y el código actual.</p>
    <details><summary>Restaurar una copia integral</summary>${

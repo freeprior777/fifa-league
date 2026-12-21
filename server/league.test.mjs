@@ -1,3 +1,5 @@
+import { technicalDb } from './technical.mjs';
+import { createMockUserToken } from '@firebase/util';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { initializeApp } from 'firebase-admin/app';
@@ -23,7 +25,41 @@ test(
       method: 'DELETE',
     });
     const cards = (id) => ({ id, n: 'Carta ' + id, o: 70, pr: 1000, pos: 'DC' });
-    const send = (i, op, body = {}) => execute({ db, uid: 'u' + i, admin: i === 9 }, { op, ...body }, cards);
+    // These identities exist only in the local emulator with the repository's rules.
+    const client = (sub) =>
+      technicalDb(projectId, base, async () =>
+        createMockUserToken(
+          {
+            sub,
+            firebase: { sign_in_provider: 'password', identities: {} },
+            email: sub + '@example.invalid',
+            email_verified: false,
+          },
+          projectId,
+        ),
+      );
+    const api = client('UID_TECNICO_PENDIENTE');
+    const player = client('u0');
+    const denied = (e) => e.code === 'PERMISSION_DENIED';
+    await assert.rejects(
+      api.runTransaction((tx) => tx.get(api.doc('secret/code'))),
+      denied,
+    );
+    await assert.rejects(
+      api.runTransaction((tx) => tx.set(api.doc('claims/Pablo'), { u: 'u0' })),
+      denied,
+    );
+    await assert.rejects(
+      player.runTransaction((tx) => tx.get(player.doc('snapshots/x'))),
+      denied,
+    );
+    await assert.rejects(
+      player.runTransaction((tx) => tx.delete(player.doc('matches/j01-1'))),
+      denied,
+    );
+    await api.runTransaction((tx) => tx.get(api.doc('backups/connection-check')));
+    const send = (i, op, body = {}) =>
+      execute({ db: api, uid: 'u' + i, admin: i === 9 }, { op, ...body }, cards);
     const read = async (path) => (await db.doc(path).get()).data();
     for (const [i, p] of P.entries()) {
       await db.doc('members/u' + i).set({ p });

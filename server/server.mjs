@@ -8,6 +8,7 @@
 //   LIMITE_JUGADOR     fotos que puede leer cada cuenta al día (por defecto 20)
 //   LIMITE_DIA         fotos que se leen en total al día (por defecto 120)
 import { authorize, execute, Denied } from './league.mjs';
+import { serviceToken, technicalDb } from './technical.mjs';
 import http from 'node:http';
 import { leer, demo, ErrorLector } from './lector.mjs';
 
@@ -167,6 +168,34 @@ async function leerFoto(req, res) {
   }
 }
 
+// Solo expone el estado de conexión. No devuelve ningún documento ni token.
+let probe;
+async function checkTechnical() {
+  if (!process.env.LEAGUE_ACCOUNT) return {};
+  if (!probe || Date.now() > probe.until) {
+    probe = {
+      until: Date.now() + 60000,
+      job: (async () => {
+        try {
+          await serviceToken();
+        } catch {
+          return { cuenta: false, firestore: false };
+        }
+        try {
+          const db = technicalDb(PROJECT, FS);
+          await db.runTransaction(async (tx) => {
+            await tx.get(db.doc('backups/connection-check'));
+          });
+          return { cuenta: true, firestore: true };
+        } catch {
+          return { cuenta: true, firestore: false };
+        }
+      })(),
+    };
+  }
+  return probe.job;
+}
+
 const server = http.createServer(async (req, res) => {
   cabeceras(req, res);
   const ruta = new URL(req.url, 'http://x').pathname;
@@ -177,7 +206,12 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'GET' && (ruta === '/' || ruta === '/salud'))
     return enviar(res, 200, {
       ok: true,
-      ligaConfigurada: !!(process.env.FIREBASE_SERVICE_ACCOUNT || process.env.GOOGLE_APPLICATION_CREDENTIALS),
+      ...(ruta === '/salud' ? await checkTechnical() : {}),
+      ligaConfigurada: !!(
+        process.env.LEAGUE_ACCOUNT ||
+        process.env.FIREBASE_SERVICE_ACCOUNT ||
+        process.env.GOOGLE_APPLICATION_CREDENTIALS
+      ),
       ia: DEMO || !!process.env.ANTHROPIC_API_KEY,
     });
   if (req.method === 'POST' && ruta === '/liga') {

@@ -1,4 +1,5 @@
 import './domain.js';
+import { technicalDb } from './technical.mjs';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import { randomUUID } from 'node:crypto';
 import { initializeApp, cert } from 'firebase-admin/app';
@@ -28,7 +29,10 @@ let app;
 export async function authorize(token, project, base, op) {
   const key = process.env.FIREBASE_SERVICE_ACCOUNT;
   check(
-    key || process.env.GOOGLE_APPLICATION_CREDENTIALS || process.env.FIRESTORE_EMULATOR_HOST,
+    key ||
+      process.env.LEAGUE_ACCOUNT ||
+      process.env.GOOGLE_APPLICATION_CREDENTIALS ||
+      process.env.FIRESTORE_EMULATOR_HOST,
     'Falta configurar Firebase Admin en Render.',
   );
   if (!app)
@@ -46,7 +50,11 @@ export async function authorize(token, project, base, op) {
     admin = r.status === 200 || r.status === 404;
     check(admin, 'Solo el organizador puede hacerlo.');
   }
-  return { db: getFirestore(app), uid: user.uid, admin };
+  return {
+    db: process.env.LEAGUE_ACCOUNT ? technicalDb(project, base) : getFirestore(app),
+    uid: user.uid,
+    admin,
+  };
 }
 let catalog,
   loaded = 0;
