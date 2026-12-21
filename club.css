@@ -1,0 +1,211 @@
+:root {
+  --deep: #071d20;
+  --pitch: #076247;
+  --yel: #ccff56;
+  --neon: #c6ff59;
+}
+.hero,
+.ph {
+  background: linear-gradient(115deg, #073332 0%, #086748 68%, #08794c);
+}
+.top,
+.foot {
+  background-color: var(--deep);
+}
+#matchday {
+  background: #0b292a;
+  color: #fff;
+}
+.clubhead,
+.clubnav,
+.line,
+.duel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.clubhead {
+  font-size: 0.94rem;
+  padding: 13px 0 6px;
+  font-weight: 600;
+}
+.clubhead a,
+.clubnav a.active,
+.clubnav a:hover {
+  color: var(--neon);
+}
+.clubnav {
+  justify-content: flex-start;
+  gap: 5px;
+  padding: 8px 0 14px;
+}
+.clubnav a {
+  font-size: 0.92rem;
+  font-weight: 650;
+  border-radius: 20px;
+  text-decoration: none;
+  padding: 7px 13px;
+  background: #ffffff14;
+  color: #fff;
+}
+#club .clubnav a {
+  background: var(--card);
+  color: var(--ink);
+}
+#club .clubnav a.active,
+#club .clubnav a:hover {
+  color: #071d20;
+  background: var(--neon);
+}
+.panelx,
+#leagueAdmin:not(:empty) {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(14px, 3vw, 34px);
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+.panelx h2,
+#leagueAdmin h2 {
+  margin: 0 0 15px;
+}
+.panelx h3,
+#leagueAdmin h3 {
+  margin: 22px 0 10px;
+}
+.line {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.line small {
+  color: var(--mut);
+  margin-left: 8px;
+}
+.duel {
+  padding: 20px;
+  margin-top: 18px;
+  background: var(--deep);
+  color: white;
+  border-radius: 14px;
+}
+.duel span {
+  font:
+    italic 800 2.2rem 'Barlow Condensed',
+    sans-serif;
+  color: var(--neon);
+}
+.simgrid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 24px;
+  margin-top: 16px;
+  align-items: start;
+}
+#predicted {
+  position: sticky;
+  top: 80px;
+}
+.fixture {
+  display: grid;
+  grid-template-columns: 30px 1fr 54px 54px 1fr;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+}
+#club input,
+#club select,
+#leagueAdmin input,
+#leagueAdmin select {
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  padding: 9px;
+}
+.fixture input {
+  text-align: center;
+  width: 100%;
+  appearance: textfield;
+}
+.fixture input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.fixture input:invalid {
+  outline: 2px solid var(--los);
+}
+.panelx summary,
+#leagueAdmin summary {
+  padding: 12px 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+@media (max-width: 930px) {
+  .simgrid {
+    grid-template-columns: 100%;
+  }
+  #predicted {
+    position: static;
+  }
+}
+@media (max-width: 570px) {
+  .clubnav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .clubnav a {
+    flex: none;
+  }
+  .clubhead {
+    font-size: 0.85rem;
+    gap: 5px 12px;
+  }
+  .clubhead span:last-child {
+    width: 100%;
+  }
+  .fixture {
+    font-size: 0.84rem;
+    grid-template-columns: 23px 1fr 39px 39px 1fr;
+    gap: 3px;
+  }
+  #club .fixture input {
+    font-size: 16px;
+    padding: 8px 2px;
+  }
+  .panelx {
+    padding: 12px;
+  }
+  .duel {
+    padding: 12px;
+  }
+  .line .row {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panelx,
+  .hero .art {
+    animation: appear 0.32s ease-out;
+  }
+  .btn,
+  .clubnav a {
+    transition:
+      transform 0.18s,
+      background-color 0.18s;
+  }
+  .btn:active,
+  .clubnav a:active {
+    transform: scale(0.97);
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+  }
+}

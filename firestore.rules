@@ -5,7 +5,7 @@ rules_version = '2';
 //  - Todo el mundo puede ver la liga: resultados, estadísticas, recompensas y quién es cada jugador.
 //  - Cada amigo crea su propia cuenta (correo y contraseña, o Google) con el código de la liga y elige su jugador.
 //    No hace falta que el organizador confirme nada. Cada jugador solo puede tener una cuenta.
-//  - Los jugadores con cuenta y el organizador pueden apuntar resultados.
+//  - El servidor valida las propuestas. Solo el organizador puede corregir resultados.
 //  - Lo privado de cada jugador (sus apuestas, sus ajustes de monedas y sus cartas favoritas) solo lo ve él.
 //  - El perfil de cada jugador (foto, equipo favorito, formación principal) y su plantilla son públicos;
 //    solo los cambia él (el organizador puede quitar una foto).
@@ -105,31 +105,39 @@ service cloud.firestore {
       allow delete: if esJugador(p) || organizador();
     }
 
+    // No existen escrituras desde el cliente en estas colecciones.
+    match /config/version { allow get: if true; }
+    match /pending/{id} { allow read: if organizador() || vinculado(); }
+    match /seasons/{id} { allow read: if true; }
+    match /sanctions/{id} { allow read: if organizador() || vinculado(); }
+    match /offers/{id} { allow read: if vinculado(); }
+    match /backups/{id} { allow read: if organizador(); }
+
     // Resultados de la liga y del playoff.
     match /matches/{id} {
       allow read: if true;
-      allow create, update: if (organizador() || vinculado())
+      allow create, update: if organizador()
         && partidoId(id)
         && partidoValido();
-      allow delete: if organizador() || vinculado();
+      allow delete: if organizador();
     }
 
-    // Estadísticas de los partidos: las ve todo el mundo; las guardan los jugadores confirmados y el organizador.
+    // Estadísticas de los partidos: las ve todo el mundo; las guarda el servidor o el organizador.
     match /stats/{id} {
       allow read: if true;
-      allow create, update: if (organizador() || vinculado())
+      allow create, update: if organizador()
         && partidoId(id)
         && statsValidas(id);
-      allow delete: if organizador() || vinculado();
+      allow delete: if organizador();
     }
 
-    // Apuestas cerradas de un partido ("vamos a jugar"). Las cierra cualquier jugador; solo el organizador las reabre.
+    // Apuestas cerradas de un partido ("vamos a jugar"). El servidor comprueba a los participantes; solo el organizador las reabre.
     match /locks/{id} {
       allow read: if true;
-      allow create: if (organizador() || vinculado()) && partidoId(id)
+      allow create: if organizador() && partidoId(id)
         && request.resource.data.keys().hasOnly(['t'])
         && request.resource.data.t is int;
-      allow delete: if organizador();
+      allow delete: if organizador() && !exists(/databases/$(database)/documents/pending/$(id));
     }
 
     // Monedas que da cada resultado y reglas de la plantilla. Las ve todo el mundo; solo las cambia el organizador.
@@ -221,11 +229,9 @@ service cloud.firestore {
     // f es la formación, xi los 11 titulares, bn el banquillo y h el historial de compras y ventas (las últimas 120).
     match /private/{p}/squad/{doc} {
       allow read: if true;
-      allow write: if esJugador(p) && doc == 'main'
-        && request.resource.data.keys().hasOnly(['cards', 't', 'f', 'xi', 'bn', 'h'])
-        && (!('h' in request.resource.data) || (request.resource.data.h is list && request.resource.data.h.size() <= 120))
-        && request.resource.data.cards is list
-        && request.resource.data.cards.size() <= 60
+      // El servidor es el único que puede cambiar las cartas y el historial.
+      allow update: if esJugador(p) && doc == 'main'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['f','xi','bn','t'])
         && request.resource.data.t is int
         && (!('f' in request.resource.data) || (request.resource.data.f is string && request.resource.data.f.size() <= 24))
         && (!('xi' in request.resource.data) || (request.resource.data.xi is list && request.resource.data.xi.size() <= 11))
@@ -245,20 +251,7 @@ service cloud.firestore {
     // Apuestas de cada jugador: solo las ve él. Se hacen antes del partido y se pueden cancelar mientras sigan abiertas.
     match /private/{p}/bets/{id} {
       allow read: if esJugador(p);
-      allow create: if esJugador(p)
-        && request.resource.data.keys().hasOnly(['m', 'k', 's', 'o', 'st', 'h', 'a', 't'])
-        && partidoId(request.resource.data.m)
-        && apuestasAbiertas(request.resource.data.m)
-        && request.resource.data.k in ['w', 'ou', 'btts', 'cs', 'adv', 'tap', 'cor', 'tar', 'pos']
-        && request.resource.data.s is string
-        && request.resource.data.s.size() >= 1
-        && request.resource.data.s.size() <= 8
-        && entre(request.resource.data.o, 101, 5000)
-        && entre(request.resource.data.st, 1, 10000000)
-        && jugador(request.resource.data.h)
-        && jugador(request.resource.data.a)
-        && request.resource.data.t == request.time;
-      allow delete: if esJugador(p) && apuestasAbiertas(resource.data.m);
+      // El servidor comprueba cuota, permisos, saldo, límites y cierre en la transacción.
     }
   }
 }

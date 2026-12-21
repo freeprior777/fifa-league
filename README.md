@@ -21,6 +21,26 @@ Liga privada de EA FC entre seis amigos: Jorge, Galera, Pablo, Mario, Nico y Jai
 - **Estadísticas de cada partido:** al apuntar un resultado se pueden añadir 14 datos del partido (posesión, tiros, tiros a puerta, goles esperados (xG), pases, precisión de pases, entradas, intercepciones, paradas, faltas, fueras de juego, córners y tarjetas). Se apuntan a mano o, con **Leer foto de las estadísticas**, la IA los lee de una captura o foto de la pantalla de estadísticas del final del partido; siempre se revisan antes de guardar. Solo los dos jugadores del partido y el organizador pueden leer fotos. La pestaña **Estadísticas** enseña quién es el más peligroso, quién define mejor, quién tiene más el balón… y la comparación partido a partido; cada uno ve sus medias en **Mi perfil**.
 - **Apuestas de estadísticas:** en la liga también se apuesta a los tiros a puerta, córners y tarjetas entre los dos (más o menos de una línea) y a quién tendrá más posesión. Si un partido se juega sin estadísticas, el organizador lo marca y esas apuestas se devuelven. Con estadísticas, las cuotas de goles tienen en cuenta también los goles esperados (xG).
 
+## Activar el Centro de liga
+
+El simulador, los premios, los duelos y el inicio personalizado están en la web. Las operaciones compartidas necesitan el servicio de Render y las reglas de Firestore en el mismo proyecto. Hasta el cambio de reglas, los resultados se guardan directamente como antes. La interfaz limita las ediciones, pero solo las reglas publicadas protegen la base de datos.
+
+1. Conserva una copia de los resultados y de las reglas actuales. Despliega primero la carpeta `server` en el servicio de Render indicado por `FIFA_LECTOR`, con Node 22, `npm ci` y `npm start`. La clave de IA solo hace falta para leer fotos.
+2. En Render configura para el servidor una identidad de servicio del proyecto con acceso de lectura y escritura a Firestore. Admite `GOOGLE_APPLICATION_CREDENTIALS` con la ruta a un archivo secreto de Render o `FIREBASE_SERVICE_ACCOUNT` con el JSON en una variable secreta. Nunca lo pongas en GitHub, en el navegador o en el chat. Verifica `FIREBASE_PROJECT` y los orígenes permitidos en `ORIGENES`. Comprueba en `/salud` que `ligaConfigurada` sea true. Esto indica presencia de configuración, sin comprobar sus permisos.
+3. En Firebase conserva el correo verificado del organizador en la función `organizador()` de [firestore.rules](firestore.rules). Sustituye el marcador antes de publicar en Firestore Database › Reglas. Recarga la web en cada dispositivo. La lectura permitida de `config/version` activa la API, aunque no exista ese documento.
+4. En Mi perfil › Panel del organizador crea una copia integral y comprueba su fecha. Si falla, revisa Render antes de jugar. Prueba una propuesta entre dos cuentas. Solo el rival puede aceptarla. El rechazo mantiene cerradas las apuestas hasta que el organizador las reabra. El organizador puede registrar partidos ajenos y corregir resultados.
+5. En Inicio › Centro de liga aparecen las negociaciones, propuestas y avisos. Las notificaciones del navegador son opcionales y requieren la web abierta. El precio pactado cuenta para el límite de plantilla y se devuelve al vender la carta. Una multa descuenta el importe del saldo aunque quede en negativo. Una sanción de cero monedas sirve como aviso.
+
+### Datos y recuperación
+
+La copia JSON del pie incluye resultados, estadísticas y reglas económicas. Al importarla se reemplazan esos datos y se descartan cierres y propuestas pendientes. Las copias integrales las guarda el servidor en Firestore, con acceso restringido. Incluyen la actividad privada de los jugadores para restaurar el conjunto y excluyen cuentas, credenciales, vinculaciones y código de acceso. El límite es 950.000 bytes comprimidos por copia. Si se supera, se cancela la operación. Las copias integrales permanecen en la base de datos hasta que se retiren manualmente.
+
+Cerrar temporada exige una final jugada y archiva los resultados y la clasificación. El reinicio y el cierre guardan una copia previa y limpian también apuestas, movimientos, plantillas, traspasos y sanciones. Conservan perfiles, favoritos, configuración, cuentas e histórico. Restaurar una copia integral recupera el histórico de esa fecha.
+
+### Pruebas
+
+Ejecuta `npm ci` y `node --test league.test.mjs` en `server`. Para la integración usa un emulador local desechable de Firestore con el proyecto `demo-league` y define `FIRESTORE_EMULATOR_HOST=127.0.0.1:8899`. La prueba vacía solo ese proyecto del emulador. Sin emulador se omite la integración.
+
 ## Lector de fotos con IA (Render)
 
 La carpeta [`server/`](server) es un pequeño servidor que recibe la foto, se la pasa a Claude (de Anthropic) y devuelve los números. Solo atiende a los jugadores con cuenta y al organizador, y tiene un límite diario (20 fotos por cuenta y 120 en total). Cuesta unos 3 céntimos por foto.
@@ -69,10 +89,13 @@ Cada vez que cambie [`firestore.rules`](firestore.rules) (por ejemplo, al añadi
 
 | Archivo | Qué es |
 | --- | --- |
-| `index.html` | La web completa (diseño, lógica y datos) |
+| `index.html` | Estructura de la web |
+| `styles.css`, `club.css` | Diseño y adaptación móvil |
+| `app.js`, `club.js` | Aplicación y Centro de liga |
+| `server/domain.js` | Cálculos compartidos por navegador y servidor |
 | `firebase-config.js` | Conexión con Firebase (vacía = guardado en cada dispositivo) |
 | `firestore.rules` | Plantilla de reglas de seguridad de Firestore |
 | `manifest.json`, `sw.js`, `icons/` | Lo que la convierte en app instalable y offline |
 | `data/cards.json` | Cartas de EA SPORTS FC 27 |
 | `tools/update-cards.mjs` | Script que descarga las cartas |
-| `server/` | Lector de fotos de estadísticas con IA (se publica aparte en Render) |
+| `server/` | API de liga y lector de estadísticas en Render |
