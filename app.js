@@ -507,9 +507,19 @@
       aw = r && r.a > r.h;
     return `<button type="button" class="fx${ed ? '' : ' ro'}" data-m="${m.id}" aria-label="Jornada ${m.r}: ${P[m.h]} contra ${P[m.a]}${r ? `, ${r.h} a ${r.a}` : ', sin resultado'}"><span class="p home${hw ? ' w' : aw ? ' ls' : ''}"><span class="nm">${P[m.h]}</span>${av(m.h)}</span>${r ? `<span class="sb">${r.h}<i>–</i>${r.a}</span>` : `<span class="sb e">${ed ? '+ Añadir' : 'vs'}</span>`}<span class="p${aw ? ' w' : hw ? ' ls' : ''}">${av(m.a)}<span class="nm">${P[m.a]}</span></span></button>`;
   }
+  const roundRules = {
+    1: 'Solo platas · Todas las cartas deben tener entre 65 y 74 de media. Sin oros ni bronces.',
+    2: 'Orgullo Nacional · Todos los jugadores deben tener la misma nacionalidad.',
+    3: 'Oro limitado · Solo cartas de oro con un máximo de 82 de media por jugador.',
+    4: 'Liga exclusiva · Todos los jugadores deben pertenecer a la misma liga.',
+    5: 'El capitán · El capitán puede tener cualquier media. El resto de jugadores, como máximo 83 cada uno.',
+  };
+  const roundRule = r => roundRules[r]
+    ? roundRules[r] + ' Se aplica al once y al banquillo. <a href="#fichajes">Preparar equipo</a>'
+    : 'Plantilla libre, sin restricciones.';
   const jh = (r) => {
     const k = M.filter((m) => m.r === r && S.res[m.id]).length;
-    return `<div class="jh"><b>Jornada ${r}</b><span>${r <= 5 ? 'Ida' : 'Vuelta'} · ${k}/3 jugados</span></div><div class="round-rule"><strong>Reglas de la jornada ${r}</strong><br>${r===1?'Solo cartas de plata (65–74) en el once y el banquillo. Sin oros ni bronces. <a href="#fichajes">Preparar equipo</a>':'Pendientes de definir. Sin límite salarial anunciado.'}</div>`;
+    return `<div class="jh"><b>Jornada ${r}</b><span>${r <= 5 ? 'Ida' : 'Vuelta'} · ${k}/3 jugados</span></div><div class="round-rule"><strong>Reglas de la jornada ${r}</strong><br>${roundRule(r)}</div>`;
   };
   function champHTML(C) {
     const c = C.champ,
