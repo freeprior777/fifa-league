@@ -513,9 +513,12 @@
     3: 'Oro limitado · Solo cartas de oro con un máximo de 82 de media por jugador.',
     4: 'Liga exclusiva · Todos los jugadores deben pertenecer a la misma liga.',
     5: 'El capitán · El capitán puede tener cualquier media. El resto de jugadores, como máximo 85 cada uno.',
+    6: 'El veto + Vuelta al mundo · Tras ver las plantillas, cada rival puede vetar a dos jugadores del otro equipo. Los vetados no pueden jugar ese partido. El once definitivo debe tener 11 nacionalidades distintas. Máximo 86 de media por jugador, incluidos los suplentes.',
+    7: 'Sin velocistas · Ningún jugador puede superar los 85 de ritmo.',
+    8: 'Formación aleatoria + Jóvenes promesas · Se sortea una formación obligatoria para cada participante. Tanto los titulares como los suplentes deben tener 25 años o menos.',
   };
   const roundRule = r => roundRules[r]
-    ? roundRules[r] + ' Se aplica al once y al banquillo. <a href="#fichajes">Preparar equipo</a>'
+    ? roundRules[r] + (r === 6 || r === 8 ? '' : ' Se aplica al once y al banquillo.') + ' <a href="#fichajes">Preparar equipo</a>'
     : 'Plantilla libre, sin restricciones.';
   const jh = (r) => {
     const k = M.filter((m) => m.r === r && S.res[m.id]).length;
